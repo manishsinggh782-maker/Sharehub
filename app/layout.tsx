@@ -1,91 +1,12 @@
 import type { Metadata } from 'next';
-import {
-  Plus_Jakarta_Sans,
-  DM_Sans,
-  JetBrains_Mono,
-  Playfair_Display,
-  Fraunces,
-  Lora,
-  Outfit,
-  Oswald,
-  Dancing_Script,
-  Caveat,
-} from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site-config';
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-body',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
-  display: 'swap',
-});
-
-const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-card-playfair',
-  display: 'swap',
-});
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-card-fraunces',
-  display: 'swap',
-});
-
-const lora = Lora({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-card-lora',
-  display: 'swap',
-});
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-card-outfit',
-  display: 'swap',
-});
-
-const oswald = Oswald({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-card-oswald',
-  display: 'swap',
-});
-
-const dancingScript = Dancing_Script({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-card-script',
-  display: 'swap',
-});
-
-const caveat = Caveat({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-card-caveat',
-  display: 'swap',
-});
+const GOOGLE_FONTS_HREF =
+  'https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=Dancing+Script:wght@400;600;700&family=Fraunces:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;600;700&family=Oswald:wght@400;600;700&family=Outfit:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -95,6 +16,10 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  icons: {
+    icon: '/icon.svg',
+    apple: '/icon.svg',
+  },
   alternates: {
     canonical: '/',
   },
@@ -118,19 +43,6 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fontVariables = [
-    plusJakarta.variable,
-    dmSans.variable,
-    jetbrainsMono.variable,
-    playfairDisplay.variable,
-    fraunces.variable,
-    lora.variable,
-    outfit.variable,
-    oswald.variable,
-    dancingScript.variable,
-    caveat.variable,
-  ].join(' ');
-
   const siteSchema = [
     {
       '@context': 'https://schema.org',
@@ -155,7 +67,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   ];
 
   return (
-    <html lang="en" className={fontVariables} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
+      </head>
       <body
         suppressHydrationWarning
         className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900 dark:bg-[#0b0d14] dark:text-slate-100 antialiased"

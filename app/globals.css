@@ -9,6 +9,17 @@
     --surface-muted: #f1f5f9;
     --border: #e2e8f0;
     --accent: #4f46e5;
+
+    --font-display: 'Plus Jakarta Sans';
+    --font-body: 'DM Sans';
+    --font-mono: 'JetBrains Mono';
+    --font-card-playfair: 'Playfair Display';
+    --font-card-fraunces: 'Fraunces';
+    --font-card-lora: 'Lora';
+    --font-card-outfit: 'Outfit';
+    --font-card-oswald: 'Oswald';
+    --font-card-script: 'Dancing Script';
+    --font-card-caveat: 'Caveat';
   }
 
   .dark {

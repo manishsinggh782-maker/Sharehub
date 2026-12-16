@@ -4,11 +4,12 @@ import { LEGAL_LINKS, SITE_URL } from '@/lib/site-config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes = ['/', '/studio', '/templates', '/festivals', '/tools', '/faq'];
+  const primaryRoutes = ['/', '/studio', '/templates', '/festivals', '/tools', '/faq'];
+  const primarySet = new Set(primaryRoutes);
 
   const entries: MetadataRoute.Sitemap = [
-    ...staticRoutes.map((route) => ({
-      url: `${SITE_URL}${route}`,
+    ...primaryRoutes.map((route) => ({
+      url: route === '/' ? SITE_URL : `${SITE_URL}${route}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,
       priority: route === '/' ? 1.0 : route === '/faq' ? 0.85 : 0.9,
@@ -19,11 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.85,
     })),
-    ...LEGAL_LINKS.map((link) => ({
+    ...LEGAL_LINKS.filter((link) => !primarySet.has(link.href)).map((link) => ({
       url: `${SITE_URL}${link.href}`,
       lastModified: now,
       changeFrequency: 'yearly' as const,
-      priority: 0.4,
+      priority: 0.5,
     })),
   ];
 
