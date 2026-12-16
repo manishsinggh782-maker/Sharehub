@@ -5,21 +5,55 @@ export interface WishCategory {
 
 export const CURATED_WISHES: WishCategory[] = [
   {
-    category: 'Christmas',
-    wishes: [
-      'Wishing you warmth, laughter, and peaceful moments this Christmas season.',
-      'May your home be filled with festive cheer, bright lights, and cherished company.',
-      'Sending heartfelt holiday wishes from our family to yours across the miles.',
-      'Here’s to cozy evenings, timeless traditions, and joy all through December.',
-    ],
-  },
-  {
     category: 'New Year',
     wishes: [
       'Wishing you a brilliant New Year 2027 filled with bold dreams, calm mornings, and unforgettable victories.',
       'Cheers to fresh chapters, radiant health, and bright days ahead in 2027!',
       'May every month of 2027 bring steady progress, warm laughter, and moments worth celebrating.',
-      'Happy New Year 2027! Thank you for making the past twelve months truly unforgettable.',
+      'Happy New Year 2027! Selamat Tahun Baru 2027—semoga penuh berkah, kesehatan, dan kebahagiaan.',
+    ],
+  },
+  {
+    category: 'Christmas',
+    wishes: [
+      'Wishing you warmth, laughter, and peaceful moments this Christmas season.',
+      'May your home be filled with festive cheer, bright lights, and cherished company.',
+      'Sending heartfelt holiday wishes from our family to yours across the miles.',
+      'Selamat Hari Natal! Semoga damai dan sukacita Natal menyertai keluarga Anda.',
+    ],
+  },
+  {
+    category: 'International Festivals',
+    wishes: [
+      'Wishing you and your loved ones a proud, joyful celebration filled with heritage, music, and community spirit.',
+      'Happy National Day! May today bring unity, gratitude, and unforgettable memories with family and friends.',
+      'Dirgahayu Kemerdekaan! Wishing everyone in Indonesia a bright, united, and inspiring Independence Day.',
+      'Joyeux 14 Juillet / Frohe Festtage / Happy Canada & Australia Day—cheers to celebrating together!',
+    ],
+  },
+  {
+    category: 'Eid Mubarak & Idul Fitri',
+    wishes: [
+      'Eid Mubarak! May peace, gratitude, and abundant joy illuminate your home today and throughout the year.',
+      'Selamat Hari Raya Idul Fitri — Mohon Maaf Lahir dan Batin. Semoga keberkahan dan kedamaian menyertai keluarga Anda.',
+      'Wishing you warm family gatherings, forgiveness, and heartfelt blessings this Eid celebration.',
+      'Taqabbalallahu minna wa minkum. Sending warmest Eid al-Fitr greetings across the miles.',
+    ],
+  },
+  {
+    category: 'Lunar New Year',
+    wishes: [
+      'Happy Lunar New Year! Wishing you abundant health, wisdom, prosperity, and joyful reunions.',
+      'Gong Xi Fa Cai! Selamat Tahun Baru Imlek—semoga tahun ini membawa keberuntungan dan keharmonisan keluarga.',
+      'May bright red lanterns guide your path toward peace, creativity, and good fortune all year long.',
+    ],
+  },
+  {
+    category: "St. Patrick's Day",
+    wishes: [
+      'Wishing you emerald skies, warm laughter, and good fortune this St. Patrick’s Day!',
+      'May your pockets be heavy and your heart be light—Happy St. Patrick’s Day!',
+      'Raising a glass to heritage, friendship, and good luck wherever you celebrate today.',
     ],
   },
   {
@@ -28,7 +62,7 @@ export const CURATED_WISHES: WishCategory[] = [
       'Wishing you a birthday filled with good food, great company, and effortless joy.',
       'Another year wiser, kinder, and more inspiring. Have the happiest birthday!',
       'Here’s to celebrating you today and every milestone coming your way this year.',
-      'May your day be as thoughtful, bright, and memorable as you are.',
+      'Selamat Ulang Tahun! Semoga panjang umur, sehat selalu, dan segala impian tercapai.',
     ],
   },
   {
@@ -77,7 +111,7 @@ export const CURATED_WISHES: WishCategory[] = [
     wishes: [
       'Thank you for every lesson, every warm meal, and every quiet act of love.',
       'To the heart of our family—wishing you a peaceful and deeply appreciated Mother’s Day.',
-      'Your patience, strength, and care inspire us every single day. Happy Mother’s Day!',
+      'Selamat Hari Ibu! Terima kasih atas kasih sayang, kesabaran, dan doa yang tak pernah putus.',
     ],
   },
   {
@@ -121,11 +155,15 @@ export const STUDIO_STICKERS = [
   { emoji: '🎁', label: 'Gift Box' },
   { emoji: '🥂', label: 'Celebration' },
   { emoji: '🎆', label: 'Fireworks' },
+  { emoji: '🏮', label: 'Festive Lantern' },
+  { emoji: '🌙', label: 'Crescent Moon' },
+  { emoji: '🍀', label: 'Lucky Clover' },
   { emoji: '🎂', label: 'Birthday Cake' },
   { emoji: '🎈', label: 'Balloon' },
   { emoji: '🎉', label: 'Party Popper' },
   { emoji: '❤️', label: 'Heart' },
   { emoji: '💐', label: 'Bouquet' },
+  { emoji: '🌺', label: 'Hibiscus' },
   { emoji: '🍂', label: 'Autumn Leaf' },
   { emoji: '🎃', label: 'Pumpkin' },
   { emoji: '👻', label: 'Friendly Ghost' },

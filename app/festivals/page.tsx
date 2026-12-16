@@ -3,35 +3,56 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { FestivalStudioClient } from '@/components/festivals/festival-studio';
+import { AdBanner } from '@/components/ad-banner';
+import { PageHeadingText } from '@/components/localized-text';
 import type { CountryCode } from '@/data/holidays';
+import {
+  buildLanguageAlternates,
+  LANGUAGE_MAP,
+  normalizeLang,
+  SEO_BY_LANG,
+  SUPPORTED_LANGUAGES,
+} from '@/lib/i18n';
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 
-export const metadata: Metadata = {
-  title: 'International Festival & Holiday Card Studio',
-  description:
-    'Live countdowns, regional holiday dates, and customizable greeting card templates for the United States, Canada, United Kingdom, Australia, New Zealand, Ireland, Germany, and France.',
-  alternates: { canonical: '/festivals' },
-  openGraph: {
-    title: `International Festival & Holiday Card Studio — ${SITE_NAME}`,
-    description:
-      'Live countdowns, accurate holiday calendars, and regional card makers across North America, Europe, and Oceania.',
-    url: `${SITE_URL}/festivals`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `International Festival & Holiday Studio — ${SITE_NAME}`,
-    description:
-      'Regional holiday calendars & custom card makers for US, Canada, UK, Australia, NZ, Ireland, Germany, and France.',
-  },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const lang = normalizeLang(sp.lang);
+  const seo = SEO_BY_LANG[lang];
 
-const VALID_CODES = new Set<CountryCode>(['US', 'CA', 'GB', 'AU', 'NZ', 'IE', 'DE', 'FR']);
+  return {
+    title: seo.festivalsTitle,
+    description: seo.festivalsDescription,
+    keywords: seo.festivalsKeywords,
+    alternates: buildLanguageAlternates('/festivals', 'query'),
+    openGraph: {
+      title: `${seo.festivalsTitle} — ${SITE_NAME}`,
+      description: seo.festivalsDescription,
+      url: lang === 'en' ? `${SITE_URL}/festivals` : `${SITE_URL}/festivals?lang=${lang}`,
+      locale: LANGUAGE_MAP[lang].ogLocale,
+      alternateLocale: SUPPORTED_LANGUAGES.filter((l) => l !== lang).map(
+        (l) => LANGUAGE_MAP[l].ogLocale
+      ),
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${seo.festivalsTitle} — ${SITE_NAME}`,
+      description: seo.festivalsDescription,
+    },
+  };
+}
+
+const VALID_CODES = new Set<CountryCode>(['US', 'CA', 'GB', 'AU', 'NZ', 'IE', 'DE', 'FR', 'ID']);
 
 export default async function FestivalsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ country?: string }>;
+  searchParams: Promise<{ country?: string; lang?: string }>;
 }) {
   const params = await searchParams;
   const code = params.country?.toUpperCase() as CountryCode | undefined;
@@ -42,8 +63,9 @@ export default async function FestivalsPage({
     '@type': 'CollectionPage',
     name: 'International Festival & Holiday Studio',
     url: `${SITE_URL}/festivals`,
+    inLanguage: [...SUPPORTED_LANGUAGES],
     description:
-      'Live upcoming holiday calendar and custom card makers for USA, Canada, UK, Australia, New Zealand, Ireland, Germany, and France.',
+      'Live upcoming international holiday calendar, ready greetings, and custom card makers for USA, Canada, UK, Australia, New Zealand, Ireland, Germany, France, and Indonesia.',
   };
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -69,14 +91,9 @@ export default async function FestivalsPage({
         <span className="font-medium text-slate-900 dark:text-white">Festival Studio</span>
       </nav>
 
-      <div className="space-y-2">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          International Festival &amp; Holiday Studio
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-          Explore accurate upcoming public holidays and cultural celebrations across the USA, Canada, UK, Australia, New Zealand, Ireland, Germany, and France—and launch a matching card maker in one click.
-        </p>
-      </div>
+      <PageHeadingText page="festivals" />
+
+      <AdBanner slot="festivals-top" variant="top" />
 
       <FestivalStudioClient initialCountry={initialCountry} />
     </main>

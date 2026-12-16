@@ -3,28 +3,49 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { TemplateGallery } from '@/components/templates/template-gallery';
+import { AdBanner } from '@/components/ad-banner';
+import { PageHeadingText } from '@/components/localized-text';
 import { ALL_TEMPLATES } from '@/data/templates';
+import {
+  buildLanguageAlternates,
+  LANGUAGE_MAP,
+  normalizeLang,
+  SEO_BY_LANG,
+  SUPPORTED_LANGUAGES,
+} from '@/lib/i18n';
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 
-export const metadata: Metadata = {
-  title: `${ALL_TEMPLATES.length}+ Editable Card & Invitation Templates`,
-  description:
-    'Browse 250+ original, multi-layer editable templates for New Year 2027, Christmas, Birthday, Valentine’s Day, Boxing Day, Thanksgiving, Halloween, Easter, Graduation, and Weddings.',
-  alternates: { canonical: '/templates' },
-  openGraph: {
-    title: `${ALL_TEMPLATES.length}+ Editable Card & Invitation Templates — ${SITE_NAME}`,
-    description:
-      'Browse multi-layer editable templates for international holidays, birthdays, weddings, and social graphics.',
-    url: `${SITE_URL}/templates`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${ALL_TEMPLATES.length}+ Editable Card & Invitation Templates — ${SITE_NAME}`,
-    description:
-      'Open any editable greeting card or holiday design directly inside ShareTara Studio.',
-  },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const lang = normalizeLang(sp.lang);
+  const seo = SEO_BY_LANG[lang];
+
+  return {
+    title: seo.templatesTitle,
+    description: seo.templatesDescription,
+    keywords: seo.templatesKeywords,
+    alternates: buildLanguageAlternates('/templates', 'query'),
+    openGraph: {
+      title: `${seo.templatesTitle} — ${SITE_NAME}`,
+      description: seo.templatesDescription,
+      url: lang === 'en' ? `${SITE_URL}/templates` : `${SITE_URL}/templates?lang=${lang}`,
+      locale: LANGUAGE_MAP[lang].ogLocale,
+      alternateLocale: SUPPORTED_LANGUAGES.filter((l) => l !== lang).map(
+        (l) => LANGUAGE_MAP[l].ogLocale
+      ),
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${seo.templatesTitle} — ${SITE_NAME}`,
+      description: seo.templatesDescription,
+    },
+  };
+}
 
 export default function TemplatesPage() {
   const collectionSchema = {
@@ -32,6 +53,7 @@ export default function TemplatesPage() {
     '@type': 'CollectionPage',
     name: `${ALL_TEMPLATES.length}+ Editable Card & Design Templates`,
     url: `${SITE_URL}/templates`,
+    inLanguage: [...SUPPORTED_LANGUAGES],
     description:
       'Curated international library of multi-layer editable greeting card and invitation templates.',
   };
@@ -59,14 +81,9 @@ export default function TemplatesPage() {
         <span className="font-medium text-slate-900 dark:text-white">Editable Templates</span>
       </nav>
 
-      <div className="space-y-2">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          Editable Card &amp; Design Templates ({ALL_TEMPLATES.length})
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-          Every template opens directly in ShareTara Studio with customizable text blocks, replaceable photo frames, shapes, patterns, and local PNG/JPG/PDF/GIF export.
-        </p>
-      </div>
+      <PageHeadingText page="templates" countSuffix={`(${ALL_TEMPLATES.length})`} />
+
+      <AdBanner slot="templates-top" variant="top" />
 
       <TemplateGallery />
     </main>

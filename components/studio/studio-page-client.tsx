@@ -18,14 +18,17 @@ const DynamicCardStudio = dynamic(
 export function StudioPageClient({
   initialTemplateId,
   initialCategory,
+  initialGreeting,
 }: {
   initialTemplateId?: string;
   initialCategory?: string;
+  initialGreeting?: string;
 }) {
   return (
     <DynamicCardStudio
       initialTemplateId={initialTemplateId}
       initialTemplateCategory={initialCategory || 'All'}
+      initialGreeting={initialGreeting}
     />
   );
 }

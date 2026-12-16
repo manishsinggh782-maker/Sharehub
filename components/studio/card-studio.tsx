@@ -94,6 +94,7 @@ interface CardStudioProps {
   initialToolSlug?: string;
   initialTemplateCategory?: string;
   initialTemplateId?: string;
+  initialGreeting?: string;
   initialWidth?: number;
   initialHeight?: number;
 }
@@ -136,6 +137,7 @@ export function CardStudio({
   initialToolSlug,
   initialTemplateCategory = 'All',
   initialTemplateId,
+  initialGreeting,
   initialWidth,
   initialHeight,
 }: CardStudioProps) {
@@ -155,7 +157,8 @@ export function CardStudio({
     return ALL_TEMPLATES[0];
   }, [initialTemplateId, initialToolSlug, initialTemplateCategory]);
 
-  const [activeTab, setActiveTab] = useState<EditorTab>('templates');
+  const trimmedInitialGreeting = initialGreeting?.trim();
+  const [activeTab, setActiveTab] = useState<EditorTab>(trimmedInitialGreeting ? 'info' : 'templates');
   const [projectTitle, setProjectTitle] = useState(startingTemplate.title);
   const [activeTemplateId, setActiveTemplateId] = useState(startingTemplate.id);
 
@@ -164,9 +167,18 @@ export function CardStudio({
   const [background, setBackground] = useState<CanvasBackground>(() =>
     JSON.parse(JSON.stringify(startingTemplate.background))
   );
-  const [layers, setLayers] = useState<CanvasLayer[]>(() =>
-    JSON.parse(JSON.stringify(startingTemplate.layers))
-  );
+  const [layers, setLayers] = useState<CanvasLayer[]>(() => {
+    const cloned = JSON.parse(JSON.stringify(startingTemplate.layers)) as CanvasLayer[];
+    if (trimmedInitialGreeting) {
+      const msgLayer =
+        cloned.find((l): l is TextLayer => l.type === 'text' && l.name === 'Message') ??
+        cloned.find((l): l is TextLayer => l.type === 'text');
+      if (msgLayer) {
+        msgLayer.text = trimmedInitialGreeting;
+      }
+    }
+    return cloned;
+  });
 
   const [selectedLayerId, setSelectedLayerId] = useState<string | null>(
     startingTemplate.layers[0]?.id ?? null
@@ -919,10 +931,11 @@ export function CardStudio({
             <span className="font-medium text-slate-500 dark:text-slate-400 mr-1">Ready Presets:</span>
             {[
               { id: 'new-year-card-maker-01', label: 'New Year 2027 Royal Gold' },
-              { id: 'new-year-card-maker-02', label: 'Golden Skyline Champagne' },
-              { id: 'new-year-card-maker-03', label: 'Midnight Fireworks 2027' },
+              { id: 'international-festival-card-maker-01', label: 'International Festival Crest' },
+              { id: 'eid-mubarak-card-maker-01', label: 'Eid / Idul Fitri Gold' },
+              { id: 'lunar-new-year-card-maker-01', label: 'Lunar New Year Lantern' },
+              { id: 'st-patricks-day-card-maker-01', label: "St. Patrick's Emerald" },
               { id: 'christmas-card-maker-01', label: 'Evergreen & Gold Xmas' },
-              { id: 'christmas-card-maker-02', label: 'Crimson Velvet Xmas' },
               { id: 'birthday-card-maker-01', label: 'Birthday Indigo Pop' },
             ].map((preset) => {
               const tpl = getTemplateById(preset.id);

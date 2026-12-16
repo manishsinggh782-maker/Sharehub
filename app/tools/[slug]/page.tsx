@@ -6,9 +6,18 @@ import { CheckCircle2, ChevronRight, ShieldCheck } from 'lucide-react';
 import { ALL_TOOLS, getToolBySlug } from '@/data/tools';
 import { getTemplatesForTool } from '@/data/templates';
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
+import {
+  buildLanguageAlternates,
+  buildToolLocalizedSeo,
+  LANGUAGE_MAP,
+  normalizeLang,
+  SUPPORTED_LANGUAGES,
+} from '@/lib/i18n';
 import { ToolRenderer } from '@/components/tools/tool-renderer';
 import { ToolCard } from '@/components/tool-card';
 import { TemplateThumbnail } from '@/components/studio/template-thumbnail';
+import { AdBanner } from '@/components/ad-banner';
+import { ToolHeadingText } from '@/components/localized-text';
 
 export function generateStaticParams() {
   return ALL_TOOLS.map((tool) => ({ slug: tool.slug }));
@@ -16,29 +25,42 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ lang?: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const sp = await searchParams;
   const tool = getToolBySlug(slug);
   if (!tool) return {};
 
+  const lang = normalizeLang(sp.lang);
+  const localized = buildToolLocalizedSeo(tool, lang);
+  const ogLocale = LANGUAGE_MAP[lang].ogLocale;
+
   return {
-    title: tool.seoTitle,
-    description: tool.seoDescription,
-    alternates: {
-      canonical: `/tools/${tool.slug}`,
-    },
+    title: localized.title,
+    description: localized.description,
+    keywords: localized.keywords,
+    alternates: buildLanguageAlternates(`/tools/${tool.slug}`, 'query'),
     openGraph: {
-      title: tool.seoTitle,
-      description: tool.seoDescription,
-      url: `${SITE_URL}/tools/${tool.slug}`,
+      title: `${localized.title} — ${SITE_NAME}`,
+      description: localized.description,
+      url:
+        lang === 'en'
+          ? `${SITE_URL}/tools/${tool.slug}`
+          : `${SITE_URL}/tools/${tool.slug}?lang=${lang}`,
+      locale: ogLocale,
+      alternateLocale: SUPPORTED_LANGUAGES.filter((l) => l !== lang).map(
+        (l) => LANGUAGE_MAP[l].ogLocale
+      ),
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: tool.seoTitle,
-      description: tool.seoDescription,
+      title: `${localized.title} — ${SITE_NAME}`,
+      description: localized.description,
     },
   };
 }
@@ -48,12 +70,15 @@ export default async function ToolDetailPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ template?: string }>;
+  searchParams: Promise<{ template?: string; lang?: string }>;
 }) {
   const { slug } = await params;
   const sp = await searchParams;
   const tool = getToolBySlug(slug);
   if (!tool) notFound();
+
+  const lang = normalizeLang(sp.lang);
+  const localizedSeo = buildToolLocalizedSeo(tool, lang);
 
   const relatedTools = tool.relatedToolSlugs
     .map((s) => getToolBySlug(s))
@@ -68,7 +93,9 @@ export default async function ToolDetailPage({
     url: `${SITE_URL}/tools/${tool.slug}`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
-    description: tool.seoDescription,
+    inLanguage: [...SUPPORTED_LANGUAGES],
+    description: localizedSeo.description,
+    keywords: localizedSeo.keywords.join(', '),
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -100,7 +127,7 @@ export default async function ToolDetailPage({
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-12">
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -108,14 +135,20 @@ export default async function ToolDetailPage({
         }}
       />
 
-      {/* 13. Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+      {/* Breadcrumb Navigation */}
+      <nav
+        aria-label="Breadcrumb"
+        className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400"
+      >
+        <Link href={lang === 'en' ? '/' : `/${lang}`} className="hover:text-indigo-600 dark:hover:text-indigo-400">
           {SITE_NAME}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        <Link href="/tools" className="hover:text-indigo-600 dark:hover:text-indigo-400">
-          Tools
+        <Link
+          href={lang === 'en' ? '/tools' : `/tools?lang=${lang}`}
+          className="hover:text-indigo-600 dark:hover:text-indigo-400"
+        >
+          <ToolHeadingText kind="allTools" serverLang={lang} />
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         <span className="font-medium text-slate-900 dark:text-white">{tool.name}</span>
@@ -124,7 +157,7 @@ export default async function ToolDetailPage({
       {/* 1. Tool Name and H1 */}
       <header className="space-y-2">
         <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-          {tool.categoryLabel} · 100% Browser-Based
+          {tool.categoryLabel} · <ToolHeadingText kind="browserBased" serverLang={lang} />
         </p>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
           {tool.name}
@@ -134,21 +167,30 @@ export default async function ToolDetailPage({
         </p>
       </header>
 
+      {/* Top Ad Placement (above interactive tool workspace, matching reference layout) */}
+      <AdBanner slot={`tool-top-${tool.slug}`} variant="top" />
+
       {/* 2. Functional Tool Interface */}
       <section aria-label={`${tool.name} Interactive Workspace`}>
         <ToolRenderer tool={tool} initialTemplateId={sp.template} />
       </section>
 
+      {/* Mid Ad Placement (below workspace & quick info, above About This Tool) */}
+      <AdBanner slot={`tool-mid-${tool.slug}`} variant="mid" />
+
       {/* Editorial & SEO Guidance Grid */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 pt-4">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 pt-2">
         <div className="space-y-10 lg:col-span-8">
           {/* 3. About This Tool */}
           <section className="space-y-3">
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-              About {tool.name}
+              <ToolHeadingText kind="about" toolName={tool.name} serverLang={lang} />
             </h2>
             {tool.about.map((para, idx) => (
-              <p key={idx} className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+              <p
+                key={idx}
+                className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300"
+              >
                 {para}
               </p>
             ))}
@@ -157,7 +199,7 @@ export default async function ToolDetailPage({
           {/* 4 & 5. How to Use + Step-by-Step Instructions */}
           <section className="space-y-4">
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-              How to Use {tool.name}
+              <ToolHeadingText kind="howToUse" toolName={tool.name} serverLang={lang} />
             </h2>
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
               {tool.howToUseIntro}
@@ -177,10 +219,13 @@ export default async function ToolDetailPage({
             </ol>
           </section>
 
+          {/* In-Content Ad Placement (between How to Use and Main Features, matching reference layout) */}
+          <AdBanner slot={`tool-incontent-${tool.slug}`} variant="in-content" />
+
           {/* 6. Main Features */}
           <section className="space-y-4">
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-              Main Features
+              <ToolHeadingText kind="mainFeatures" serverLang={lang} />
             </h2>
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {tool.features.map((feat, idx) => (
@@ -199,7 +244,7 @@ export default async function ToolDetailPage({
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#131622]">
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                Common Use Cases
+                <ToolHeadingText kind="commonUseCases" serverLang={lang} />
               </h2>
               <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 {tool.useCases.map((uc, idx) => (
@@ -210,7 +255,7 @@ export default async function ToolDetailPage({
 
             <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#131622]">
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                Practical Examples
+                <ToolHeadingText kind="practicalExamples" serverLang={lang} />
               </h2>
               <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 {tool.examples.map((ex, idx) => (
@@ -223,7 +268,7 @@ export default async function ToolDetailPage({
           {/* 9. Frequently Asked Questions */}
           <section className="space-y-4">
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-              Frequently Asked Questions
+              <ToolHeadingText kind="faqsHeading" serverLang={lang} />
             </h2>
             <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#131622]">
               {tool.faqs.map((faq, idx) => (
@@ -240,30 +285,34 @@ export default async function ToolDetailPage({
           </section>
         </div>
 
-        {/* Sidebar: Privacy + Related Templates */}
+        {/* Sidebar: Privacy + Sidebar Ad + Related Templates */}
         <aside className="space-y-6 lg:col-span-4">
           {/* 12. Privacy Information */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 dark:border-slate-800 dark:bg-[#131622]">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
               <ShieldCheck className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
-              <h2>Privacy &amp; Local Processing</h2>
+              <h2>
+                <ToolHeadingText kind="privacyHeading" serverLang={lang} />
+              </h2>
             </div>
             <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               {tool.privacyNote}
             </p>
           </section>
 
+          <AdBanner slot={`tool-sidebar-${tool.slug}`} variant="sidebar" />
+
           {/* 11. Related Templates */}
           <section className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                Related Templates
+                <ToolHeadingText kind="relatedTemplates" serverLang={lang} />
               </h2>
               <Link
-                href="/templates"
+                href={lang === 'en' ? '/templates' : `/templates?lang=${lang}`}
                 className="text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
               >
-                Browse all
+                <ToolHeadingText kind="browseAll" serverLang={lang} />
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -288,7 +337,7 @@ export default async function ToolDetailPage({
       {relatedTools.length > 0 && (
         <section className="space-y-5 border-t border-slate-200 pt-10 dark:border-slate-800">
           <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-            Related Tools
+            <ToolHeadingText kind="relatedTools" serverLang={lang} />
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {relatedTools.map((rt) => (

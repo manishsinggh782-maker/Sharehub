@@ -2,10 +2,10 @@ export const SITE_URL = 'https://www.sharetara.pdftara.com';
 export const SITE_NAME = 'ShareTara';
 export const SITE_TAGLINE = 'Create. Customize. Share.';
 export const SITE_DESCRIPTION =
-  'Create, customize, and share international greeting cards, festival designs, social graphics, and 45+ browser-based utility tools with complete local privacy.';
+  'Create, customize, and share international greeting cards, festival designs, social graphics, and 50+ browser-based utility tools with complete local privacy.';
 
 export interface CountryInfo {
-  code: 'US' | 'CA' | 'GB' | 'AU' | 'NZ' | 'IE' | 'DE' | 'FR';
+  code: 'US' | 'CA' | 'GB' | 'AU' | 'NZ' | 'IE' | 'DE' | 'FR' | 'ID';
   name: string;
   shortName: string;
   regionLabel: string;
@@ -85,6 +85,15 @@ export const INTERNATIONAL_COUNTRIES: CountryInfo[] = [
     description:
       'Bastille Day, Fête de la Musique, Valentine’s Day, Mother’s Day (Fête des Mères), and Noël.',
     highlightOccasions: ['Bastille Day', 'Fête de la Musique', 'Noël', 'Fête des Mères'],
+  },
+  {
+    code: 'ID',
+    name: 'Indonesia',
+    shortName: 'Indonesia',
+    regionLabel: 'Southeast Asia',
+    description:
+      'Independence Day (17 Agustus), Eid al-Fitr / Lebaran greetings, Lunar New Year (Imlek), Hari Batik, Hari Ibu, and New Year.',
+    highlightOccasions: ['Hari Kemerdekaan', 'Idul Fitri / Lebaran', 'Imlek', 'Hari Ibu'],
   },
 ];
 

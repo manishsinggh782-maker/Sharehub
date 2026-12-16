@@ -13,6 +13,7 @@ export interface HolidayDefinition {
   regionalNote: string;
   toolSlug: string;
   templateCategory: string;
+  defaultGreeting?: string;
   computeDate: (year: number) => Date;
 }
 
@@ -95,8 +96,8 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
     dateLabel: 'March 17',
     description: 'Irish-American heritage celebration featuring parades, green attire, and community gatherings.',
     regionalNote: 'Observed on March 17 across major US cities.',
-    toolSlug: 'greeting-card-maker',
-    templateCategory: 'Birthday',
+    toolSlug: 'st-patricks-day-card-maker',
+    templateCategory: "St. Patrick's Day",
     computeDate: (y) => new Date(y, 2, 17),
   },
   {
@@ -160,8 +161,8 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
     dateLabel: 'July 4',
     description: 'Commemorating the Declaration of Independence with fireworks, backyard cookouts, and party invitations.',
     regionalNote: 'US federal holiday every July 4.',
-    toolSlug: 'party-invitation-maker',
-    templateCategory: 'New Year',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
     computeDate: (y) => new Date(y, 6, 4),
   },
   {
@@ -331,8 +332,8 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
     dateLabel: 'July 1',
     description: 'Canada’s national day celebrating Confederation with fireworks, concerts, and community cards.',
     regionalNote: 'Statutory national holiday on July 1.',
-    toolSlug: 'holiday-poster-maker',
-    templateCategory: 'New Year',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
     computeDate: (y) => new Date(y, 6, 1),
   },
   {
@@ -595,8 +596,8 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
     dateLabel: 'January 26',
     description: 'National public holiday across Australia during peak summer.',
     regionalNote: 'Observed January 26 across all Australian states and territories.',
-    toolSlug: 'holiday-poster-maker',
-    templateCategory: 'New Year',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
     computeDate: (y) => new Date(y, 0, 26),
   },
   {
@@ -807,8 +808,8 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
     dateLabel: 'March 17',
     description: 'Ireland’s national day celebrated with parades, music, and festive invitations worldwide.',
     regionalNote: 'National public holiday on March 17.',
-    toolSlug: 'party-invitation-maker',
-    templateCategory: 'New Year',
+    toolSlug: 'st-patricks-day-card-maker',
+    templateCategory: "St. Patrick's Day",
     computeDate: (y) => new Date(y, 2, 17),
   },
   {
@@ -874,9 +875,23 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
     dateLabel: 'October 3',
     description: 'Germany’s national holiday commemorating reunification on October 3, 1990.',
     regionalNote: 'Federal public holiday every October 3.',
-    toolSlug: 'holiday-poster-maker',
-    templateCategory: 'New Year',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
     computeDate: (y) => new Date(y, 9, 3),
+  },
+  {
+    id: 'de-oktoberfest',
+    name: 'Oktoberfest Opening',
+    country: 'DE',
+    countryName: 'Germany',
+    category: 'Cultural',
+    dateLabel: 'September 19',
+    description: 'Iconic Bavarian autumn folk festival celebrating music, hospitality, and community.',
+    regionalNote: 'Celebrated in Munich and German communities worldwide each late September.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Prost & Frohes Oktoberfest! Wishing you joyful autumn celebrations and great company.',
+    computeDate: (y) => new Date(y, 8, 19),
   },
   {
     id: 'de-christmas',
@@ -894,6 +909,20 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
 
   // FRANCE
   {
+    id: 'fr-new-year',
+    name: "Jour de l'An (New Year)",
+    country: 'FR',
+    countryName: 'France',
+    category: 'National',
+    dateLabel: 'January 1',
+    description: 'French New Year celebration with Bonne Année cards and wishes throughout January.',
+    regionalNote: 'Bonne Année greetings are exchanged across France.',
+    toolSlug: 'new-year-card-maker',
+    templateCategory: 'New Year',
+    defaultGreeting: 'Bonne Année 2027 ! Je vous souhaite bonheur, santé et réussite pour cette nouvelle année.',
+    computeDate: (y) => new Date(y, 0, 1),
+  },
+  {
     id: 'fr-fete-musique',
     name: 'Fête de la Musique',
     country: 'FR',
@@ -902,8 +931,8 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
     dateLabel: 'June 21',
     description: 'Annual summer solstice music celebration held across streets and parks in France.',
     regionalNote: 'Every June 21.',
-    toolSlug: 'party-invitation-maker',
-    templateCategory: 'New Year',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
     computeDate: (y) => new Date(y, 5, 21),
   },
   {
@@ -915,8 +944,9 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
     dateLabel: 'July 14',
     description: 'French National Day (La Fête Nationale) celebrated with fireworks and community festivities.',
     regionalNote: 'July 14 nationwide.',
-    toolSlug: 'holiday-poster-maker',
-    templateCategory: 'New Year',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Joyeux 14 Juillet ! Wishing you bright fireworks, music, and a wonderful Bastille Day.',
     computeDate: (y) => new Date(y, 6, 14),
   },
   {
@@ -932,12 +962,173 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
     templateCategory: 'Christmas',
     computeDate: (y) => new Date(y, 11, 25),
   },
+
+  // INDONESIA
+  {
+    id: 'id-new-year',
+    name: 'Tahun Baru (New Year Indonesia)',
+    country: 'ID',
+    countryName: 'Indonesia',
+    category: 'National',
+    dateLabel: 'January 1',
+    description: 'National New Year celebration across Indonesia with family gatherings and greeting cards.',
+    regionalNote: 'Hari libur nasional setiap tanggal 1 Januari di seluruh Indonesia.',
+    toolSlug: 'new-year-card-maker',
+    templateCategory: 'New Year',
+    defaultGreeting: 'Selamat Tahun Baru 2027! Semoga tahun ini membawa kesehatan, kedamaian, dan kesuksesan bagi Anda dan keluarga.',
+    computeDate: (y) => new Date(y, 0, 1),
+  },
+  {
+    id: 'id-imlek',
+    name: 'Tahun Baru Imlek (Lunar New Year)',
+    country: 'ID',
+    countryName: 'Indonesia',
+    category: 'Cultural',
+    dateLabel: 'February 6',
+    description: 'Indonesian national holiday celebrating Lunar New Year with lanterns, red envelopes, and family reunions.',
+    regionalNote: 'Celebrated in Indonesia (Imlek) and international communities worldwide.',
+    toolSlug: 'lunar-new-year-card-maker',
+    templateCategory: 'Lunar New Year',
+    defaultGreeting: 'Gong Xi Fa Cai! Selamat Tahun Baru Imlek—semoga keberuntungan, keharmonisan, dan kesehatan menyertai Anda.',
+    computeDate: (y) => new Date(y, 1, 6),
+  },
+  {
+    id: 'id-eid-fitr',
+    name: 'Hari Raya Idul Fitri (Eid al-Fitr / Lebaran)',
+    country: 'ID',
+    countryName: 'Indonesia',
+    category: 'Cultural',
+    dateLabel: 'March 10',
+    description: 'Major joyous festival celebrating gratitude, forgiveness, family mudik reunions, and Eid Mubarak greeting cards.',
+    regionalNote: 'National holiday across Indonesia (Lebaran) and celebrated by communities worldwide.',
+    toolSlug: 'eid-mubarak-card-maker',
+    templateCategory: 'Eid Mubarak',
+    defaultGreeting: 'Selamat Hari Raya Idul Fitri — Mohon Maaf Lahir dan Batin! Eid Mubarak from our family to yours.',
+    computeDate: (y) => new Date(y, 2, 10),
+  },
+  {
+    id: 'id-kartini-day',
+    name: 'Hari Kartini (Kartini Day)',
+    country: 'ID',
+    countryName: 'Indonesia',
+    category: 'Cultural',
+    dateLabel: 'April 21',
+    description: 'Indonesian celebration honoring education pioneer R.A. Kartini, empowerment, and traditional kebaya heritage.',
+    regionalNote: 'Observed every April 21 across Indonesia.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Selamat Hari Kartini! Teruslah bersinar, berkarya, dan menginspirasi generasi masa depan.',
+    computeDate: (y) => new Date(y, 3, 21),
+  },
+  {
+    id: 'id-independence-day',
+    name: 'Hari Kemerdekaan Indonesia (17 Agustus)',
+    country: 'ID',
+    countryName: 'Indonesia',
+    category: 'National',
+    dateLabel: 'August 17',
+    description: 'Indonesia’s Independence Day celebrated with red-and-white flags, parades, and patriotic greeting cards.',
+    regionalNote: 'Observed every August 17 nationwide across the archipelago.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Dirgahayu Republik Indonesia! Selamat Hari Kemerdekaan 17 Agustus—merdeka, bersatu, dan terus maju!',
+    computeDate: (y) => new Date(y, 7, 17),
+  },
+  {
+    id: 'id-batik-day',
+    name: 'Hari Batik Nasional (National Batik Day)',
+    country: 'ID',
+    countryName: 'Indonesia',
+    category: 'Cultural',
+    dateLabel: 'October 2',
+    description: 'UNESCO-recognized cultural day celebrating Indonesian Batik craftsmanship and textile heritage.',
+    regionalNote: 'Celebrated across Indonesia every October 2.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Selamat Hari Batik Nasional! Bangga melestarikan warisan budaya Nusantara yang mendunia.',
+    computeDate: (y) => new Date(y, 9, 2),
+  },
+  {
+    id: 'id-sumpah-pemuda',
+    name: 'Hari Sumpah Pemuda (Youth Pledge Day)',
+    country: 'ID',
+    countryName: 'Indonesia',
+    category: 'National',
+    dateLabel: 'October 28',
+    description: 'National milestone honoring the 1928 Youth Pledge of unity in language and nationhood.',
+    regionalNote: 'Observed annually on October 28 in Indonesia.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Selamat Hari Sumpah Pemuda! Satu Nusa, Satu Bangsa, Satu Bahasa—bersama memajukan negeri.',
+    computeDate: (y) => new Date(y, 9, 28),
+  },
+  {
+    id: 'id-mothers-day',
+    name: 'Hari Ibu (Indonesian Mother’s Day)',
+    country: 'ID',
+    countryName: 'Indonesia',
+    category: 'Family',
+    dateLabel: 'December 22',
+    description: 'Indonesian Mother’s Day celebrated every December 22 honoring mothers and women across the nation.',
+    regionalNote: 'Unlike US/Australia (May) or UK (March), Indonesia celebrates Hari Ibu on December 22.',
+    toolSlug: 'mothers-day-card-maker',
+    templateCategory: "Mother's Day",
+    defaultGreeting: 'Selamat Hari Ibu! Terima kasih atas kasih sayang, kekuatan, dan doa tulus Ibu sepanjang waktu.',
+    computeDate: (y) => new Date(y, 11, 22),
+  },
+  {
+    id: 'id-christmas',
+    name: 'Hari Raya Natal (Christmas Indonesia)',
+    country: 'ID',
+    countryName: 'Indonesia',
+    category: 'Seasonal',
+    dateLabel: 'December 25',
+    description: 'Public holiday in Indonesia celebrated with church services, family feasts, and warm Christmas greeting cards.',
+    regionalNote: 'Hari libur nasional tanggal 25 Desember.',
+    toolSlug: 'christmas-card-maker',
+    templateCategory: 'Christmas',
+    defaultGreeting: 'Selamat Hari Natal! Semoga damai, sukacita, dan kasih Natal selalu menyertai Anda dan keluarga.',
+    computeDate: (y) => new Date(y, 11, 25),
+  },
 ];
 
 export interface ResolvedHoliday extends HolidayDefinition {
   nextDate: Date;
   formattedDate: string;
   daysUntil: number;
+  greetingText: string;
+}
+
+export function getHolidayGreeting(h: HolidayDefinition): string {
+  if (h.defaultGreeting) return h.defaultGreeting;
+  switch (h.templateCategory) {
+    case 'Christmas':
+      return 'Wishing you warmth, laughter, and peaceful moments this Christmas season!';
+    case 'New Year':
+      return 'Happy New Year 2027! Wishing you bright horizons, great health, and unforgettable joy.';
+    case 'Boxing Day':
+      return 'Happy Boxing Day! Wishing you a relaxed, cozy afternoon with family and friends.';
+    case 'Thanksgiving':
+      return 'Happy Thanksgiving! Grateful for your kindness, friendship, and warm company today.';
+    case 'Halloween':
+      return 'Happy Halloween! Wishing you a delightfully spooky evening filled with autumn fun.';
+    case 'Easter':
+      return 'Happy Easter! Wishing you bright spring mornings, renewal, and time with loved ones.';
+    case "Mother's Day":
+      return `Happy ${h.name}! Thank you for every act of love, patience, and warmth.`;
+    case "Father's Day":
+      return `Happy ${h.name}! Thank you for your steady wisdom, support, and great humor.`;
+    case "Valentine's Day":
+      return "Happy Valentine's Day! Sending all my love and gratitude to you today and always.";
+    case "St. Patrick's Day":
+      return "Happy St. Patrick's Day! May emerald skies and good fortune follow you everywhere.";
+    case 'Lunar New Year':
+      return 'Happy Lunar New Year! Wishing your family prosperity, harmony, and good health.';
+    case 'Eid Mubarak':
+      return 'Eid Mubarak! May peace, gratitude, and warm blessings fill your home today.';
+    default:
+      return `Happy ${h.name}! Wishing you a proud, joyful celebration with family and friends.`;
+  }
 }
 
 export function getUpcomingHolidays(country?: CountryCode | 'ALL', now = new Date()): ResolvedHoliday[] {
@@ -962,6 +1153,7 @@ export function getUpcomingHolidays(country?: CountryCode | 'ALL', now = new Dat
         nextDate: candidate,
         formattedDate,
         daysUntil,
+        greetingText: getHolidayGreeting(h),
       };
     })
     .sort((a, b) => a.daysUntil - b.daysUntil);

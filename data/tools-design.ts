@@ -806,6 +806,284 @@ export const DESIGN_TOOLS: ToolDefinition[] = [
   ),
 
   makeStudioTool(
+    'international-festival-card-maker',
+    'International Festival Card Maker',
+    'Design custom greeting cards for global national days, Bastille Day, Canada Day, Australia Day, German Unity Day, and Indonesia 17 Agustus.',
+    'festival-cards',
+    'Festival & Holiday Cards',
+    'Sparkles',
+    1200,
+    1600,
+    'International Festivals',
+    {
+      popular: true,
+      recentlyAdded: true,
+      seoTitle: 'International Festival Card Maker – Free Global Holiday Cards & Wishes',
+      seoDescription:
+        'Create personalized greeting cards for international festivals, national days, Bastille Day, Canada Day, Australia Day, German Unity Day, and Indonesia Independence Day with ready greetings and 15 templates.',
+      about: [
+        'ShareTara’s International Festival Card Maker brings together 15 multi-layer editable templates and pre-written greetings for major public holidays and cultural celebrations around the world—including the US, Canada, UK, Ireland, Australia, New Zealand, Germany, France, and Indonesia.',
+        'Pick a celebration template, insert an authentic local or international greeting in one click from the Wishes tab, upload your community or family photo, and export lossless PNG, JPG, printable PDF, animated celebration GIF, or video.',
+      ],
+      howToUseIntro: 'Create a custom international festival greeting card with ready wishes in four steps.',
+      steps: [
+        'Choose from 15 International Festival templates featuring Royal Sapphire, Crimson Gold, Pacific Teal, and Ivory Tricolor themes.',
+        'Open the Wishes tab and click any ready-to-use festival greeting in English, French, German, or Indonesian.',
+        'Upload your event photo or customize typography, borders, and celebratory firework stickers.',
+        'Download instantly as PNG, JPG, print-ready PDF, or animated GIF with zero watermarks.',
+      ],
+      features: [
+        '15 dedicated International Festival card templates with layered typography and photo slots',
+        'Pre-written festival greetings covering Canada Day, 4th of July, Bastille Day, German Unity Day, Australia Day, Waitangi Day & Indonesia 17 Agustus',
+        'Tap-to-open animated envelope reveal and firework/confetti particle mode',
+        'High-resolution PNG, JPG, PDF, and animated GIF export—100% private in browser',
+      ],
+      useCases: [
+        'Patriotic national-day community invitations and greeting cards',
+        'International embassy, school, and cultural club celebration flyers',
+        'Digital greetings for friends and relatives celebrating abroad',
+        'Bilingual social media festival posts in 7 supported international languages',
+      ],
+      examples: [
+        'Royal Sapphire & Gold card for Bastille Day or 4th of July celebrations',
+        'Crimson Heritage Gold greeting reading "Dirgahayu Kemerdekaan Indonesia"',
+        'Pacific Teal & Sun invitation for Waitangi Day or Australia Day gatherings',
+      ],
+      faqs: [
+        {
+          question: 'Which countries and festivals does this maker support?',
+          answer: 'It supports international national days and cultural celebrations across the USA, Canada, UK, Ireland, Australia, New Zealand, Germany, France, and Indonesia.',
+        },
+        {
+          question: 'Can I write greetings in Indonesian, French, German, Spanish, Italian, or Portuguese?',
+          answer: 'Yes. All text layers support full UTF-8 accents and characters, plus ready-made multilingual greetings in the Wishes panel.',
+        },
+        {
+          question: 'Can I export my festival card as an animated GIF or video?',
+          answer: 'Yes. Click GIF or Video in the studio export bar to render sparkles, fireworks, or confetti locally.',
+        },
+        {
+          question: 'Are uploaded event or family photos kept private?',
+          answer: 'Yes. All editing and rendering happens inside your browser with zero server uploads.',
+        },
+        {
+          question: 'Is this tool completely free for events and schools?',
+          answer: 'Yes. Create unlimited cards and printables for personal, school, or community celebrations with zero watermarks.',
+        },
+      ],
+      relatedToolSlugs: ['eid-mubarak-card-maker', 'lunar-new-year-card-maker', 'st-patricks-day-card-maker', 'new-year-card-maker'],
+    }
+  ),
+
+  makeStudioTool(
+    'eid-mubarak-card-maker',
+    'Eid Mubarak & Idul Fitri Card Maker',
+    'Design luxury Eid al-Fitr and Lebaran greeting cards with crescent gold templates and instant greetings.',
+    'festival-cards',
+    'Festival & Holiday Cards',
+    'Sparkles',
+    1200,
+    1600,
+    'Eid Mubarak',
+    {
+      popular: true,
+      recentlyAdded: true,
+      seoTitle: 'Eid Mubarak Card Maker – Free Idul Fitri & Lebaran Greeting Cards',
+      seoDescription:
+        'Create elegant Eid Mubarak and Selamat Idul Fitri greeting cards with 12 crescent gold & emerald templates, ready wishes, and instant PNG/PDF/GIF export.',
+      about: [
+        'Celebrate Eid al-Fitr and Lebaran across Indonesia, the UK, USA, Canada, Australia, France, and Germany with 12 refined emerald-arch, crescent-ivory, and starry-night templates.',
+        'Insert heartfelt English or Indonesian (Mohon Maaf Lahir & Batin) greetings in one click, add a family portrait, and share an animated envelope reveal or printable PDF card.',
+      ],
+      howToUseIntro: 'Design a personalized Eid Mubarak or Idul Fitri greeting card in under two minutes.',
+      steps: [
+        'Select one of 12 Eid Mubarak crescent & arch templates from the Templates tab.',
+        'Click a ready-written Eid or Selamat Idul Fitri wish inside the Wishes panel.',
+        'Optionally upload a family photo and choose subtle sparkle particles in Surprise.',
+        'Export watermark-free PNG, JPG, PDF, or animated GIF.',
+      ],
+      features: [
+        '12 luxury emerald, pearl ivory, and night-sky Eid card layouts',
+        'Pre-written English and Indonesian (Idul Fitri / Lebaran) greeting library',
+        'Tap-to-open digital envelope reveal for sharing via WhatsApp and email',
+        '100% browser-based privacy with zero file uploads',
+      ],
+      useCases: [
+        'Digital Eid Mubarak & Lebaran greetings sent to family worldwide',
+        'Printed Eid gift cards paired with hampers and cookies',
+        'Community Eid open-house invitations',
+        'Corporate holiday appreciation cards for diverse international teams',
+      ],
+      examples: [
+        'Emerald Arch & Gold card reading "Selamat Hari Raya Idul Fitri · Mohon Maaf Lahir & Batin"',
+        'Crescent Pearl Ivory portrait family Eid photo card',
+        'Animated golden sparkle Eid Mubarak e-card GIF',
+      ],
+      faqs: [
+        {
+          question: 'Does this include Indonesian Selamat Idul Fitri greetings?',
+          answer: 'Yes. Both English Eid Mubarak wishes and Indonesian Selamat Hari Raya Idul Fitri templates and wishes are included.',
+        },
+        {
+          question: 'Can I share the card directly on WhatsApp as an image or GIF?',
+          answer: 'Yes. Export high-resolution PNG, JPG, or animated GIF directly to your phone or desktop.',
+        },
+        {
+          question: 'Can I upload a family Lebaran photo into the template?',
+          answer: 'Yes. Use the Photo tab to replace any placeholder frame locally in your browser.',
+        },
+        {
+          question: 'Are the templates editable for Eid al-Adha as well?',
+          answer: 'Yes. Every headline and message block is 100% editable for any Eid occasion.',
+        },
+        {
+          question: 'Are there any watermarks or signup requirements?',
+          answer: 'No. ShareTara is completely free with zero watermarks.',
+        },
+      ],
+      relatedToolSlugs: ['international-festival-card-maker', 'new-year-card-maker', 'christmas-card-maker', 'thank-you-card-maker'],
+    }
+  ),
+
+  makeStudioTool(
+    'lunar-new-year-card-maker',
+    'Lunar New Year & Imlek Card Maker',
+    'Create vibrant scarlet & gold Lunar New Year and Tahun Baru Imlek cards with lantern templates.',
+    'festival-cards',
+    'Festival & Holiday Cards',
+    'PartyPopper',
+    1200,
+    1600,
+    'Lunar New Year',
+    {
+      recentlyAdded: true,
+      seoTitle: 'Lunar New Year Card Maker – Free Imlek & Prosperity Greeting Cards',
+      seoDescription:
+        'Design custom Lunar New Year and Selamat Tahun Baru Imlek cards with 10 imperial scarlet & gold templates, wishes, and PNG/PDF/GIF download.',
+      about: [
+        'Celebrate Lunar New Year and Tahun Baru Imlek across Indonesia, Australia, Canada, the US, UK, and Europe with 10 radiant imperial scarlet, lantern gold, and midnight ink templates.',
+        'Customize Gong Xi Fa Cai and prosperity wishes, add family reunion photos, and export animated firework GIFs or crisp printable PDFs.',
+      ],
+      howToUseIntro: 'Customize a scarlet & gold Lunar New Year greeting card in four simple steps.',
+      steps: [
+        'Choose from 10 Lunar New Year & Imlek templates in the studio.',
+        'Pick a prosperity wish in English or Indonesian from the Wishes tab.',
+        'Add red lantern stickers, family photos, or custom border accents.',
+        'Download PNG, JPG, printable PDF, or animated GIF.',
+      ],
+      features: [
+        '10 scarlet & gold Lunar New Year layouts with lantern stickers',
+        'Supports Gong Xi Fa Cai, Happy Lunar New Year, and Selamat Tahun Baru Imlek phrasing',
+        'Animated fireworks and gold-sparkle GIF/video export',
+        'Completely free and browser-private',
+      ],
+      useCases: [
+        'Digital New Year greetings for family, elders, and colleagues',
+        'Printed cards tucked into festive hampers and red envelopes',
+        'Community Lunar New Year dinner invitations',
+        'Small-business seasonal customer greeting banners',
+      ],
+      examples: [
+        'Imperial Scarlet & Gold arch card reading "Gong Xi Fa Cai · Prosperity & Health"',
+        'Selamat Tahun Baru Imlek family photo card with glowing lanterns',
+        'Animated midnight firework Lunar New Year GIF',
+      ],
+      faqs: [
+        {
+          question: 'Can I type Selamat Tahun Baru Imlek or custom characters?',
+          answer: 'Yes. The canvas text editor supports Latin, Indonesian, and Unicode characters cleanly.',
+        },
+        {
+          question: 'Can I insert a QR code link on the card?',
+          answer: 'Yes. Use the Surprise tab to embed a scannable QR code on any card layout.',
+        },
+        {
+          question: 'Are my photos kept private?',
+          answer: 'Yes. Zero uploads leave your browser.',
+        },
+        {
+          question: 'What sizes are available?',
+          answer: 'Default cards are 1200 x 1600 px, with 1-click resizing for Instagram Stories and wide banners.',
+        },
+        {
+          question: 'Is there any cost to download animated GIFs?',
+          answer: 'No. Animated GIF, PNG, JPG, and PDF downloads are all free.',
+        },
+      ],
+      relatedToolSlugs: ['international-festival-card-maker', 'new-year-card-maker', 'eid-mubarak-card-maker', 'party-invitation-maker'],
+    }
+  ),
+
+  makeStudioTool(
+    'st-patricks-day-card-maker',
+    'St. Patrick’s Day Card Maker',
+    'Craft emerald & gold St. Patrick’s Day greeting cards, Irish blessings, and party invites.',
+    'festival-cards',
+    'Festival & Holiday Cards',
+    'Leaf',
+    1200,
+    1600,
+    "St. Patrick's Day",
+    {
+      recentlyAdded: true,
+      seoTitle: 'St. Patrick’s Day Card Maker – Free Irish Blessings & Party Invites',
+      seoDescription:
+        'Create festive St. Patrick’s Day cards and March 17 party invitations with 10 emerald & clover templates, blessings, and instant PNG/PDF export.',
+      about: [
+        'Celebrate March 17 in Ireland, the United States, Canada, the UK, Australia, and beyond with 10 crisp emerald-velvet and clover-linen templates.',
+        'Customize traditional Irish blessings, Sláinte toasts, or March 17 party details and download print-ready PDFs or animated sparkle cards directly from your browser.',
+      ],
+      howToUseIntro: 'Build a St. Patrick’s Day greeting or March 17 invite in minutes.',
+      steps: [
+        'Select one of 10 St. Patrick’s Day layouts from the Templates tab.',
+        'Insert a classic Irish blessing or edit the headline and party details.',
+        'Drop in clover stickers, a group photo, or gold accent frames.',
+        'Download PNG, JPG, printable PDF, or animated GIF.',
+      ],
+      features: [
+        '10 emerald velvet and linen St. Patrick’s Day templates',
+        'Curated March 17 blessings and cheerful greetings',
+        'Custom typography and clover/gold sparkle stickers',
+        '100% client-side privacy with zero watermarks',
+      ],
+      useCases: [
+        'March 17 parade brunch and gathering invitations',
+        'Handwritten or digital Irish blessing greeting cards',
+        'Community center and pub trivia event flyers',
+        'Festive green social media stories',
+      ],
+      examples: [
+        'Emerald Velvet Gold card reading "Sláinte & Happy St. Patrick’s Day"',
+        'Clover Linen March 17 neighborhood brunch invitation',
+        'Animated gold-sparkle St. Patrick’s Day GIF',
+      ],
+      faqs: [
+        {
+          question: 'Can I turn a card template into a March 17 party invite?',
+          answer: 'Yes. Update the subtitle and message layers with your time, address, and RSVP link.',
+        },
+        {
+          question: 'Can I switch the layout to an Instagram Story size?',
+          answer: 'Yes. Open the Design tab and select Instagram Story (1080 x 1920) with one click.',
+        },
+        {
+          question: 'Can I print St. Patrick’s Day cards at home?',
+          answer: 'Yes. Export as PDF for sharp home or local print shop reproduction.',
+        },
+        {
+          question: 'Are photos uploaded anywhere?',
+          answer: 'Never—all image editing runs locally inside your browser.',
+        },
+        {
+          question: 'Is it free with no watermarks?',
+          answer: 'Yes. Every export is free and unwatermarked.',
+        },
+      ],
+      relatedToolSlugs: ['international-festival-card-maker', 'party-invitation-maker', 'easter-card-maker', 'holiday-poster-maker'],
+    }
+  ),
+
+  makeStudioTool(
     'graduation-card-maker',
     'Graduation Card Maker',
     'Celebrate high school, college, and university graduates with 15 editable templates.',

@@ -3,32 +3,53 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { StudioPageClient } from '@/components/studio/studio-page-client';
+import { AdBanner } from '@/components/ad-banner';
+import { PageHeadingText } from '@/components/localized-text';
+import {
+  buildLanguageAlternates,
+  LANGUAGE_MAP,
+  normalizeLang,
+  SEO_BY_LANG,
+  SUPPORTED_LANGUAGES,
+} from '@/lib/i18n';
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 
-export const metadata: Metadata = {
-  title: `Greeting Card & Design Studio`,
-  description:
-    'Design custom New Year 2027 & holiday greeting cards, invitations, posters, and social graphics with 250+ editable templates, tap-to-open reveals, local photo uploads, and PNG/JPG/PDF/GIF export.',
-  alternates: { canonical: '/studio' },
-  openGraph: {
-    title: `Greeting Card & Design Studio — ${SITE_NAME}`,
-    description:
-      'Design animated tap-to-open greeting cards, invitations, and holiday posters with PNG, JPG, PDF, GIF & video export.',
-    url: `${SITE_URL}/studio`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `Greeting Card & Design Studio — ${SITE_NAME}`,
-    description:
-      'Customize 250+ multi-layer holiday card templates locally in your browser.',
-  },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const lang = normalizeLang(sp.lang);
+  const seo = SEO_BY_LANG[lang];
+
+  return {
+    title: seo.studioTitle,
+    description: seo.studioDescription,
+    keywords: seo.studioKeywords,
+    alternates: buildLanguageAlternates('/studio', 'query'),
+    openGraph: {
+      title: `${seo.studioTitle} — ${SITE_NAME}`,
+      description: seo.studioDescription,
+      url: lang === 'en' ? `${SITE_URL}/studio` : `${SITE_URL}/studio?lang=${lang}`,
+      locale: LANGUAGE_MAP[lang].ogLocale,
+      alternateLocale: SUPPORTED_LANGUAGES.filter((l) => l !== lang).map(
+        (l) => LANGUAGE_MAP[l].ogLocale
+      ),
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${seo.studioTitle} — ${SITE_NAME}`,
+      description: seo.studioDescription,
+    },
+  };
+}
 
 export default async function StudioPage({
   searchParams,
 }: {
-  searchParams: Promise<{ template?: string; category?: string }>;
+  searchParams: Promise<{ template?: string; category?: string; greeting?: string; lang?: string }>;
 }) {
   const params = await searchParams;
 
@@ -39,6 +60,7 @@ export default async function StudioPage({
     url: `${SITE_URL}/studio`,
     applicationCategory: 'DesignApplication',
     operatingSystem: 'All',
+    inLanguage: [...SUPPORTED_LANGUAGES],
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
   const breadcrumbSchema = {
@@ -65,21 +87,17 @@ export default async function StudioPage({
         <span className="font-medium text-slate-900 dark:text-white">Greeting Card Studio</span>
       </nav>
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Greeting Card &amp; Design Studio
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Browse 250+ editable templates, upload local photos, edit every layer, and download PNG, JPG, PDF, GIF, or Video.
-          </p>
-        </div>
-      </div>
+      <PageHeadingText page="studio" />
+
+      <AdBanner slot="studio-top" variant="top" />
 
       <StudioPageClient
         initialTemplateId={params.template}
         initialCategory={params.category}
+        initialGreeting={params.greeting}
       />
+
+      <AdBanner slot="studio-bottom" variant="mid" />
     </main>
   );
 }

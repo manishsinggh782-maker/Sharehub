@@ -3,39 +3,66 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { ToolsDirectory } from '@/components/tools/tools-directory';
+import { AdBanner } from '@/components/ad-banner';
+import { PageHeadingText } from '@/components/localized-text';
 import { ALL_TOOLS } from '@/data/tools';
+import {
+  buildLanguageAlternates,
+  LANGUAGE_MAP,
+  normalizeLang,
+  SEO_BY_LANG,
+  SUPPORTED_LANGUAGES,
+} from '@/lib/i18n';
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 
-export const metadata: Metadata = {
-  title: `All ${ALL_TOOLS.length} Creative & Utility Tools`,
-  description: `Browse all ${ALL_TOOLS.length} browser-based tools on ShareTara: holiday card makers, photo collages, image compressor, social formatters, QR codes, games, and worksheets.`,
-  alternates: { canonical: '/tools' },
-  openGraph: {
-    title: `All ${ALL_TOOLS.length} Creative & Utility Tools — ${SITE_NAME}`,
-    description: `Explore ${ALL_TOOLS.length} free browser-based design, image, social, QR, game, and worksheet tools.`,
-    url: `${SITE_URL}/tools`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `All ${ALL_TOOLS.length} Creative & Utility Tools — ${SITE_NAME}`,
-    description: `Every browser-based tool on ${SITE_NAME}, completely free and local.`,
-  },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const lang = normalizeLang(sp.lang);
+  const seo = SEO_BY_LANG[lang];
+
+  return {
+    title: seo.toolsTitle,
+    description: seo.toolsDescription,
+    keywords: seo.toolsKeywords,
+    alternates: buildLanguageAlternates('/tools', 'query'),
+    openGraph: {
+      title: `${seo.toolsTitle} — ${SITE_NAME}`,
+      description: seo.toolsDescription,
+      url: lang === 'en' ? `${SITE_URL}/tools` : `${SITE_URL}/tools?lang=${lang}`,
+      locale: LANGUAGE_MAP[lang].ogLocale,
+      alternateLocale: SUPPORTED_LANGUAGES.filter((l) => l !== lang).map(
+        (l) => LANGUAGE_MAP[l].ogLocale
+      ),
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${seo.toolsTitle} — ${SITE_NAME}`,
+      description: seo.toolsDescription,
+    },
+  };
+}
 
 export default async function ToolsIndexPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; lang?: string }>;
 }) {
   const sp = await searchParams;
+  const lang = normalizeLang(sp.lang);
+  const seo = SEO_BY_LANG[lang];
 
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: `${SITE_NAME} Creative & Utility Tools Directory`,
     url: `${SITE_URL}/tools`,
-    description: metadata.description,
+    inLanguage: [...SUPPORTED_LANGUAGES],
+    description: seo.toolsDescription,
   };
   const itemListSchema = {
     '@context': 'https://schema.org',
@@ -73,14 +100,9 @@ export default async function ToolsIndexPage({
         <span className="font-medium text-slate-900 dark:text-white">All Tools</span>
       </nav>
 
-      <div className="space-y-2">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          All Creative &amp; Utility Tools ({ALL_TOOLS.length})
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-          Every ShareTara tool runs directly in your browser without file uploads, watermarks, or forced signups.
-        </p>
-      </div>
+      <PageHeadingText page="tools" countSuffix={`(${ALL_TOOLS.length})`} />
+
+      <AdBanner slot="tools-directory-top" variant="top" />
 
       <ToolsDirectory initialQuery={sp.q ?? ''} />
     </main>

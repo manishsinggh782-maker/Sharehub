@@ -1,11 +1,16 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
 import { BrandLogo } from '@/components/brand-logo';
+import { useLanguage } from '@/components/language-provider';
+import { LANGUAGE_LIST } from '@/lib/i18n';
 import { INTERNATIONAL_COUNTRIES, LEGAL_LINKS, SITE_TAGLINE } from '@/lib/site-config';
 
 export function SiteFooter() {
-  const currentYear = new Date().getFullYear();
+  const { lang, setLang, t } = useLanguage();
+  const currentYear = 2026;
 
   return (
     <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0b0d14]">
@@ -13,25 +18,25 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link href="/" className="inline-block">
+            <Link href={lang === 'en' ? '/' : `/${lang}`} className="inline-block">
               <BrandLogo />
             </Link>
             <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400">
               {SITE_TAGLINE}
             </p>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              An international creative studio and browser-based utility suite built for everyday celebrations, design, and formatting across North America, Europe, and Oceania.
+              {t.footer.description}
             </p>
             <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
               <ShieldCheck className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
-              <span>100% browser-based processing · No file uploads</span>
+              <span>{t.footer.privacyBadge}</span>
             </div>
           </div>
 
           {/* Creative Studios */}
           <div>
             <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
-              Creative Studios
+              {t.footer.creativeStudios}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
@@ -50,13 +55,13 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/tools/christmas-card-maker" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                  Christmas Card Maker
+                <Link href="/tools/new-year-card-maker" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  New Year 2027 Card Maker
                 </Link>
               </li>
               <li>
-                <Link href="/tools/birthday-card-maker" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                  Birthday Card Maker
+                <Link href="/tools/christmas-card-maker" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  Christmas Card Maker
                 </Link>
               </li>
               <li>
@@ -70,12 +75,12 @@ export function SiteFooter() {
           {/* Popular Utilities */}
           <div>
             <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
-              Popular Utilities
+              {t.footer.popularUtilities}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
                 <Link href="/tools" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                  All 45+ Tools
+                  All 46+ Tools
                 </Link>
               </li>
               <li>
@@ -106,10 +111,10 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Legal & Regions */}
+          {/* Legal, Languages & Regions */}
           <div>
             <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
-              Company & Legal
+              {t.footer.companyLegal}
             </h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               {LEGAL_LINKS.map((link) => (
@@ -123,20 +128,43 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-            <div className="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800/70">
-              <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
-                Supported Regions
-              </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                {INTERNATIONAL_COUNTRIES.map((c) => c.shortName).join(' · ')}
-              </p>
+            <div className="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800/70 space-y-3">
+              <div>
+                <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                  {t.footer.supportedRegions}
+                </p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  {INTERNATIONAL_COUNTRIES.map((c) => c.shortName).join(' · ')}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                  {t.nav.language}
+                </p>
+                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                  {LANGUAGE_LIST.map((item) => (
+                    <Link
+                      key={item.code}
+                      href={item.code === 'en' ? '/' : `/${item.code}`}
+                      onClick={() => setLang(item.code)}
+                      className={
+                        lang === item.code
+                          ? 'font-semibold text-indigo-600 dark:text-indigo-400 underline underline-offset-4'
+                          : 'text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400'
+                      }
+                    >
+                      {item.nativeName}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center dark:border-slate-800 dark:text-slate-400">
-          <p>© {currentYear} ShareTara (sharetara.pdftara.com). All rights reserved.</p>
-          <p>Create. Customize. Share. · Zero server uploads</p>
+          <p>© {currentYear} ShareTara (www.sharetara.pdftara.com). {t.footer.rightsReserved}</p>
+          <p>{t.footer.zeroUploads}</p>
         </div>
       </div>
     </footer>

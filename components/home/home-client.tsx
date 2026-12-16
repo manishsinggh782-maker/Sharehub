@@ -24,9 +24,12 @@ import {
 } from '@/data/tools';
 import { ALL_TEMPLATES } from '@/data/templates';
 import { getUpcomingHolidays, type CountryCode } from '@/data/holidays';
-import { INTERNATIONAL_COUNTRIES, SITE_TAGLINE } from '@/lib/site-config';
+import { INTERNATIONAL_COUNTRIES } from '@/lib/site-config';
+import { UI_COPY, type SupportedLang } from '@/lib/i18n';
+import { useLanguage } from '@/components/language-provider';
 import { ToolCard } from '@/components/tool-card';
 import { TemplateThumbnail } from '@/components/studio/template-thumbnail';
+import { AdBanner } from '@/components/ad-banner';
 import { cn } from '@/lib/utils';
 
 const HOME_FAQS = [
@@ -35,12 +38,12 @@ const HOME_FAQS = [
     a: 'No. Every card editor, photo collage, image resizer, and text utility runs locally inside your web browser. Your personal photos, WiFi QR codes, and drafts stay strictly on your own device.',
   },
   {
-    q: 'Are all 250+ templates genuinely editable?',
+    q: 'Are all 290+ templates genuinely editable?',
     a: 'Yes. Every template is built from layered text blocks, shapes, backgrounds, borders, stickers, and photo slots. You can move layers, swap fonts, upload personal photos, and change any color.',
   },
   {
     q: 'Which international holidays and countries does ShareTara cover?',
-    a: 'ShareTara is built specifically for international users across the United States, Canada, United Kingdom, Australia, New Zealand, Ireland, Germany, and France—including regional distinctions such as UK Mothering Sunday, Canadian vs. US Thanksgiving, ANZAC Day, and Boxing Day.',
+    a: 'ShareTara is built for international users across the United States, Canada, United Kingdom, Australia, New Zealand, Ireland, Germany, France, and Indonesia—including UK Mothering Sunday, Canadian vs. US Thanksgiving, ANZAC Day, Bastille Day, Indonesian Hari Kemerdekaan & Idul Fitri, Lunar New Year, and St. Patrick’s Day.',
   },
   {
     q: 'Which file formats can I download from the Card Studio?',
@@ -52,7 +55,8 @@ const HOME_FAQS = [
   },
 ];
 
-export function HomeClient() {
+export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
+  const { lang, setLang, t: contextCopy } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<ToolCategoryId | 'all'>('all');
   const [selectedCountry, setSelectedCountry] = useState<CountryCode | 'ALL'>('ALL');
@@ -60,23 +64,32 @@ export function HomeClient() {
   const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
+    if (initialLang && initialLang !== lang) {
+      Promise.resolve().then(() => setLang(initialLang));
+    }
+  }, [initialLang, lang, setLang]);
+
+  useEffect(() => {
     Promise.resolve().then(() => setNowMs(Date.now()));
     const timer = setInterval(() => setNowMs(Date.now()), 60000);
     return () => clearInterval(timer);
   }, []);
+
+  const activeLang = initialLang && nowMs === null ? initialLang : lang;
+  const t = initialLang && nowMs === null ? UI_COPY[initialLang] : contextCopy;
 
   const popularTools = useMemo(() => getPopularTools(), []);
   const recentTools = useMemo(() => getRecentlyAddedTools(), []);
 
   const filteredTools = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return ALL_TOOLS.filter((t) => {
-      const catOk = selectedCategory === 'all' || t.category === selectedCategory;
+    return ALL_TOOLS.filter((tool) => {
+      const catOk = selectedCategory === 'all' || tool.category === selectedCategory;
       const qOk =
         !q ||
-        t.name.toLowerCase().includes(q) ||
-        t.shortDescription.toLowerCase().includes(q) ||
-        t.categoryLabel.toLowerCase().includes(q);
+        tool.name.toLowerCase().includes(q) ||
+        tool.shortDescription.toLowerCase().includes(q) ||
+        tool.categoryLabel.toLowerCase().includes(q);
       return catOk && qOk;
     });
   }, [searchQuery, selectedCategory]);
@@ -87,23 +100,23 @@ export function HomeClient() {
   );
 
   const festivalCardTools = useMemo(
-    () => ALL_TOOLS.filter((t) => t.category === 'festival-cards').slice(0, 8),
+    () => ALL_TOOLS.filter((tool) => tool.category === 'festival-cards').slice(0, 8),
     []
   );
   const imageTools = useMemo(
-    () => ALL_TOOLS.filter((t) => t.category === 'image-tools'),
+    () => ALL_TOOLS.filter((tool) => tool.category === 'image-tools'),
     []
   );
   const socialTools = useMemo(
-    () => ALL_TOOLS.filter((t) => t.category === 'social-design'),
+    () => ALL_TOOLS.filter((tool) => tool.category === 'social-design'),
     []
   );
   const textTools = useMemo(
-    () => ALL_TOOLS.filter((t) => t.category === 'text-formatting'),
+    () => ALL_TOOLS.filter((tool) => tool.category === 'text-formatting'),
     []
   );
   const generatorTools = useMemo(
-    () => ALL_TOOLS.filter((t) => t.category === 'generators-fun'),
+    () => ALL_TOOLS.filter((tool) => tool.category === 'generators-fun'),
     []
   );
 
@@ -113,7 +126,7 @@ export function HomeClient() {
   }, []);
 
   const newYearSpotlight = useMemo(
-    () => ALL_TEMPLATES.find((t) => t.category === 'New Year') ?? ALL_TEMPLATES[0],
+    () => ALL_TEMPLATES.find((tpl) => tpl.category === 'New Year') ?? ALL_TEMPLATES[0],
     []
   );
 
@@ -127,6 +140,9 @@ export function HomeClient() {
     return { days, hours, mins };
   }, [nowMs]);
 
+  const withLang = (path: string) =>
+    activeLang === 'en' ? path : `${path}${path.includes('?') ? '&' : '?'}lang=${activeLang}`;
+
   return (
     <main className="pb-20">
       {/* 1B. SEASONAL HOME BANNER — NEW YEAR 2027 & HOLIDAY STUDIO */}
@@ -136,43 +152,49 @@ export function HomeClient() {
             <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-amber-300">
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>NEW YEAR 2027 &amp; HOLIDAY SEASON SPOTLIGHT</span>
+                <span>{t.banner.spotlight}</span>
               </span>
               <span className="text-indigo-200/70" aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1.5 font-mono text-indigo-100 tabular-nums">
                 <Clock className="h-3.5 w-3.5 text-amber-300" />
                 {nowMs === null
-                  ? 'Countdown to January 1, 2027'
-                  : `${newYearCountdown.days}d ${newYearCountdown.hours}h ${newYearCountdown.mins}m until 2027`}
+                  ? t.banner.countdownFallback
+                  : `${newYearCountdown.days}d ${newYearCountdown.hours}h ${newYearCountdown.mins}m ${t.banner.countdownUntil}`}
               </span>
             </div>
 
             <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Craft Animated New Year 2027 &amp; Holiday Greeting Cards
+              {t.banner.title}
             </h2>
             <p className="max-w-2xl text-sm leading-relaxed text-indigo-100/90">
-              Customize royal gold &amp; midnight templates with tap-to-open envelope reveals, personal photos, wishes, and instant PNG, JPG, PDF, GIF, or video export—free and 100% browser-private.
+              {t.banner.desc}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
-                href="/tools/new-year-card-maker"
+                href={withLang('/tools/new-year-card-maker')}
                 className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-950 shadow-sm transition-colors hover:bg-amber-300"
               >
-                <span>Open New Year 2027 Maker</span>
+                <span>{t.banner.ctaNewYear}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/tools/christmas-card-maker"
+                href={withLang('/tools/international-festival-card-maker')}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-white/20"
               >
-                Christmas Card Maker
+                International Festivals
               </Link>
               <Link
-                href="/festivals"
+                href={withLang('/tools/christmas-card-maker')}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-white/20"
+              >
+                {t.banner.ctaChristmas}
+              </Link>
+              <Link
+                href={withLang('/festivals')}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-4 py-2.5 text-xs sm:text-sm font-medium text-indigo-100 transition-colors hover:border-white/40 hover:text-white"
               >
-                International Calendar
+                {t.banner.ctaCalendar}
               </Link>
             </div>
           </div>
@@ -180,7 +202,7 @@ export function HomeClient() {
           <div className="lg:col-span-4">
             {newYearSpotlight && (
               <Link
-                href={`/studio?template=${newYearSpotlight.id}`}
+                href={withLang(`/studio?template=${newYearSpotlight.id}`)}
                 className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm transition-colors hover:border-amber-300/60 hover:bg-white/15"
               >
                 <div className="w-24 shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-md">
@@ -188,16 +210,16 @@ export function HomeClient() {
                 </div>
                 <div className="min-w-0 space-y-1">
                   <p className="text-[11px] font-semibold text-amber-300">
-                    Featured 2027 Design
+                    {t.banner.featured}
                   </p>
                   <p className="truncate font-display text-sm font-bold text-white">
                     {newYearSpotlight.title}
                   </p>
                   <p className="text-xs text-indigo-100/80 line-clamp-2">
-                    Tap to open envelope &amp; edit layers in Studio
+                    {t.banner.tapToOpen}
                   </p>
                   <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-amber-300 group-hover:underline">
-                    Customize Card <ArrowRight className="h-3 w-3" />
+                    {t.banner.customizeCard} <ArrowRight className="h-3 w-3" />
                   </span>
                 </div>
               </Link>
@@ -216,37 +238,43 @@ export function HomeClient() {
             className="space-y-6 lg:col-span-7"
           >
             <p className="text-xs font-semibold tracking-wider text-indigo-600 dark:text-indigo-400">
-              {SITE_TAGLINE} · USA · Canada · UK · Australia · NZ · Ireland · Europe
+              {t.hero.tagline}
             </p>
             <h1 className="font-display text-4xl font-bold tracking-tight text-slate-900 text-balance sm:text-5xl dark:text-white">
-              International Creative Studio &amp; Browser Utility Suite
+              {t.hero.title}
             </h1>
             <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-              Design personalized greeting cards, explore 250+ editable holiday templates, format social posts, and run 45+ creative tools completely inside your browser—with zero server uploads and zero watermarks.
+              {t.hero.desc}
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="/studio"
+                href={withLang('/studio')}
                 className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600"
               >
-                <span>Open Greeting Card Studio</span>
+                <span>{t.hero.primaryCta}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/tools"
+                href={withLang('/tools')}
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-indigo-400 dark:border-slate-700 dark:bg-[#131622] dark:text-slate-100"
               >
-                <span>Explore All {ALL_TOOLS.length} Tools</span>
+                <span>
+                  {t.hero.secondaryCta} ({ALL_TOOLS.length})
+                </span>
               </Link>
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-slate-500 dark:text-slate-400">
-              <span>{ALL_TOOLS.length} Working Tools</span>
+              <span>
+                {ALL_TOOLS.length} {t.hero.workingTools}
+              </span>
               <span aria-hidden="true">·</span>
-              <span>{ALL_TEMPLATES.length}+ Editable Templates</span>
+              <span>
+                {ALL_TEMPLATES.length}+ {t.hero.editableTemplates}
+              </span>
               <span aria-hidden="true">·</span>
-              <span>PNG, JPG, PDF &amp; GIF Export</span>
+              <span>{t.hero.exports}</span>
               <span aria-hidden="true">·</span>
-              <span>100% Local Privacy</span>
+              <span>{t.hero.localPrivacy}</span>
             </div>
           </motion.div>
 
@@ -262,7 +290,7 @@ export function HomeClient() {
                 {trendingTemplates.slice(0, 4).map((tpl) => (
                   <Link
                     key={tpl.id}
-                    href={`/studio?template=${tpl.id}`}
+                    href={withLang(`/studio?template=${tpl.id}`)}
                     className="group overflow-hidden rounded-xl border border-slate-200 bg-white transition-transform duration-150 hover:-translate-y-0.5 dark:border-slate-800 dark:bg-[#0b0d14]"
                   >
                     <TemplateThumbnail template={tpl} />
@@ -280,16 +308,18 @@ export function HomeClient() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-16 px-4 pt-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-16 px-4 pt-10 sm:px-6 lg:px-8">
+        <AdBanner slot="home-top" variant="top" />
+
         {/* 3. SEARCH ALL TOOLS */}
         <section id="search-tools" className="space-y-6">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-                Search All Tools
+                {t.home.searchTitle}
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Filter across {ALL_TOOLS.length} browser-based card makers, formatters, generators, and utilities.
+                {t.home.searchDesc}
               </p>
             </div>
             <div className="relative w-full md:w-96">
@@ -298,8 +328,8 @@ export function HomeClient() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search tools (e.g. Christmas, QR, Discord, Collage)..."
-                aria-label="Search all tools"
+                placeholder={t.home.searchPlaceholder}
+                aria-label={t.home.searchTitle}
                 className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 shadow-xs focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-[#131622] dark:text-white"
               />
             </div>
@@ -316,7 +346,7 @@ export function HomeClient() {
                   : 'bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 dark:border-slate-800 dark:bg-[#131622] dark:text-slate-300'
               )}
             >
-              All ({ALL_TOOLS.length})
+              {t.home.allLabel} ({ALL_TOOLS.length})
             </button>
             {TOOL_CATEGORIES.map((cat) => (
               <button
@@ -342,7 +372,7 @@ export function HomeClient() {
               ))}
               {filteredTools.length === 0 && (
                 <p className="col-span-full rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-[#131622]">
-                  No tools matched &ldquo;{searchQuery}&rdquo;. Try searching &ldquo;card&rdquo;, &ldquo;QR&rdquo;, or &ldquo;text&rdquo;.
+                  {t.home.noMatch}
                 </p>
               )}
             </div>
@@ -354,17 +384,17 @@ export function HomeClient() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-                Popular Tools
+                {t.home.popularTitle}
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Most-used studios and creators’ utilities across North America, Europe, and Oceania.
+                {t.home.popularDesc}
               </p>
             </div>
             <Link
-              href="/tools"
+              href={withLang('/tools')}
               className="text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400 whitespace-nowrap"
             >
-              View all tools →
+              {t.home.viewAllTools}
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -379,17 +409,17 @@ export function HomeClient() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-                Festival Card Studio
+                {t.home.festivalTitle}
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Dedicated card makers for Christmas, New Year, Boxing Day, Thanksgiving, Halloween, Easter, Mother’s Day, and Father’s Day.
+                {t.home.festivalDesc}
               </p>
             </div>
             <Link
-              href="/festivals"
+              href={withLang('/festivals')}
               className="text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400 whitespace-nowrap"
             >
-              Open Festival Studio →
+              {t.home.openFestivalStudio}
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -405,17 +435,17 @@ export function HomeClient() {
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                 <CalendarClock className="h-4 w-4" />
-                <span>Live Regional Holiday Calendar</span>
+                <span>{t.home.liveCalendar}</span>
               </div>
               <h2 className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-                Upcoming International Festivals
+                {t.home.upcomingTitle}
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Accurate regional dates distinguishing US vs. Canadian Thanksgiving, UK Mothering Sunday, ANZAC Day, and Boxing Day.
+                {t.home.upcomingDesc}
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {(['ALL', 'US', 'CA', 'GB', 'AU', 'NZ', 'IE', 'DE', 'FR'] as const).map((code) => (
+              {(['ALL', 'US', 'CA', 'GB', 'AU', 'NZ', 'IE', 'DE', 'FR', 'ID'] as const).map((code) => (
                 <button
                   key={code}
                   type="button"
@@ -427,7 +457,7 @@ export function HomeClient() {
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-[#0b0d14] dark:text-slate-300'
                   )}
                 >
-                  {code === 'ALL' ? 'All Regions' : code}
+                  {code === 'ALL' ? t.home.allRegions : code}
                 </button>
               ))}
             </div>
@@ -445,7 +475,7 @@ export function HomeClient() {
                       {h.countryName} · {h.formattedDate}
                     </span>
                     <span className="font-mono font-semibold text-indigo-600 tabular-nums dark:text-indigo-400">
-                      {h.daysUntil === 0 ? 'Today' : `In ${h.daysUntil}d`}
+                      {h.daysUntil === 0 ? t.home.today : `${t.home.inDays} ${h.daysUntil}d`}
                     </span>
                   </div>
                   <h3 className="mt-1.5 font-display text-base font-semibold text-slate-900 dark:text-white">
@@ -454,13 +484,22 @@ export function HomeClient() {
                   <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                     {h.regionalNote}
                   </p>
+                  <p className="mt-2 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] italic text-slate-600 line-clamp-2 dark:bg-[#0b0d14] dark:text-slate-300">
+                    “{h.greetingText}”
+                  </p>
                 </div>
-                <div className="mt-3 pt-2">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2">
                   <Link
-                    href={`/tools/${h.toolSlug}`}
+                    href={withLang(`/tools/${h.toolSlug}`)}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
                   >
-                    Create {h.name} Card <ArrowRight className="h-3 w-3" />
+                    {t.home.createCard}: {h.name} <ArrowRight className="h-3 w-3" />
+                  </Link>
+                  <Link
+                    href={withLang(`/studio?category=${encodeURIComponent(h.templateCategory)}&greeting=${encodeURIComponent(h.greetingText)}`)}
+                    className="text-xs font-medium text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+                  >
+                    Prefill Greeting →
                   </Link>
                 </div>
               </div>
@@ -472,26 +511,26 @@ export function HomeClient() {
         <section className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-indigo-200 bg-indigo-50/50 p-6 sm:p-10 lg:grid-cols-12 dark:border-indigo-900/60 dark:bg-indigo-950/20">
           <div className="space-y-4 lg:col-span-7">
             <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-              Flagship Browser Design Engine
+              {t.home.spotlightTag}
             </p>
             <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-              Advanced Greeting Card Maker
+              {t.home.spotlightTitle}
             </h2>
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-              Edit every layer directly in your browser: upload family photos, arrange shapes and stickers, pair serif and script fonts, toggle shadows and patterns, save drafts locally, and export crisp PNG, JPG, PDF, or animated GIF cards.
+              {t.home.spotlightDesc}
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
-                href="/studio"
+                href={withLang('/studio')}
                 className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
               >
-                Launch Full Studio <ArrowRight className="h-4 w-4" />
+                {t.home.launchStudio} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/templates"
+                href={withLang('/templates')}
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:border-indigo-400 dark:border-slate-700 dark:bg-[#131622] dark:text-white"
               >
-                Browse {ALL_TEMPLATES.length}+ Templates
+                {t.home.browseTemplates} ({ALL_TEMPLATES.length}+)
               </Link>
             </div>
           </div>
@@ -519,10 +558,10 @@ export function HomeClient() {
         <section className="space-y-6">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-              Image Editing Tools
+              {t.home.imageTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Create multi-photo collages, resize dimensions, and compress PNG/JPG/WebP locally.
+              {t.home.imageDesc}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -536,10 +575,10 @@ export function HomeClient() {
         <section className="space-y-6">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-              Social Media Design Tools
+              {t.home.socialTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Exact-ratio graphics for Instagram Stories, Facebook Covers, Pinterest Pins, YouTube Thumbnails, Posters, and Banners.
+              {t.home.socialDesc}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -549,14 +588,16 @@ export function HomeClient() {
           </div>
         </section>
 
+        <AdBanner slot="home-mid" variant="mid" />
+
         {/* 10. TEXT AND UTILITY TOOLS */}
         <section className="space-y-6">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-              Text &amp; Utility Tools
+              {t.home.textTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Unicode font converters, LinkedIn &amp; X formatters, Discord timestamps, diff checks, and list cleaners.
+              {t.home.textDesc}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -570,10 +611,10 @@ export function HomeClient() {
         <section className="space-y-6">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-              Random Generators &amp; Interactive Games
+              {t.home.generatorsTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Height comparison charts, birthday &amp; nickname generators, word puzzles, and tap-to-fill digital coloring pages.
+              {t.home.generatorsDesc}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -588,24 +629,24 @@ export function HomeClient() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-                Trending Editable Templates
+                {t.home.trendingTitle}
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Click any template to open its editable layers directly in ShareTara Studio.
+                {t.home.trendingDesc}
               </p>
             </div>
             <Link
-              href="/templates"
+              href={withLang('/templates')}
               className="text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400 whitespace-nowrap"
             >
-              All {ALL_TEMPLATES.length}+ templates →
+              {t.home.allTemplatesLink}
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {trendingTemplates.map((tpl) => (
               <Link
                 key={tpl.id}
-                href={`/studio?template=${tpl.id}`}
+                href={withLang(`/studio?template=${tpl.id}`)}
                 className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-[#131622]"
               >
                 <TemplateThumbnail template={tpl} />
@@ -626,10 +667,10 @@ export function HomeClient() {
         <section className="space-y-6">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-              Recently Added Tools
+              {t.home.recentTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Newest interactive studios, classroom tools, and regional holiday makers.
+              {t.home.recentDesc}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -643,17 +684,17 @@ export function HomeClient() {
         <section className="space-y-6">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-              International Country Categories
+              {t.home.countriesTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Tailored holidays and card templates built specifically for international regions.
+              {t.home.countriesDesc}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {INTERNATIONAL_COUNTRIES.map((country) => (
               <Link
                 key={country.code}
-                href={`/festivals?country=${country.code}`}
+                href={withLang(`/festivals?country=${country.code}`)}
                 className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-indigo-400 hover:shadow-sm dark:border-slate-800 dark:bg-[#131622]"
               >
                 <div>
@@ -680,35 +721,35 @@ export function HomeClient() {
         <section className="space-y-6">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-              Why Choose ShareTara?
+              {t.home.whyTitle}
             </h2>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#131622]">
               <ShieldCheck className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
               <h3 className="mt-3 font-display text-lg font-semibold text-slate-900 dark:text-white">
-                Zero Server Uploads
+                {t.home.why1Title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Every photo, card design, image resize, and QR code is processed natively inside your browser. Nothing leaves your device.
+                {t.home.why1Desc}
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#131622]">
               <Layers className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
               <h3 className="mt-3 font-display text-lg font-semibold text-slate-900 dark:text-white">
-                250+ Real Editable Layers
+                {t.home.why2Title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Never static image placeholders—every template opens with draggable text, photo slots, shapes, patterns, and local draft saving.
+                {t.home.why2Desc}
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#131622]">
               <Sparkles className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
               <h3 className="mt-3 font-display text-lg font-semibold text-slate-900 dark:text-white">
-                Built for International Dates
+                {t.home.why3Title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Dedicated calendars and templates for the US, Canada, UK, Australia, New Zealand, Ireland, Germany, and France.
+                {t.home.why3Desc}
               </p>
             </div>
           </div>
@@ -719,17 +760,17 @@ export function HomeClient() {
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-                Frequently Asked Questions
+                {t.home.faqTitle}
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Answers about browser privacy, card exports, templates, and regional holiday dates.
+                {t.home.faqDesc}
               </p>
             </div>
             <Link
-              href="/faq"
+              href={withLang('/faq')}
               className="text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400 whitespace-nowrap"
             >
-              View Complete FAQ &amp; Policy Guide →
+              {t.home.viewFullFaq}
             </Link>
           </div>
           <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#131622]">

@@ -3,33 +3,55 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { FaqClient } from '@/components/faq-client';
+import { AdBanner } from '@/components/ad-banner';
+import { PageHeadingText } from '@/components/localized-text';
 import { FAQ_ITEMS } from '@/data/faqs';
+import {
+  buildLanguageAlternates,
+  LANGUAGE_MAP,
+  normalizeLang,
+  SEO_BY_LANG,
+  SUPPORTED_LANGUAGES,
+} from '@/lib/i18n';
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 
-export const metadata: Metadata = {
-  title: `Frequently Asked Questions (FAQ) — ${SITE_NAME}`,
-  description:
-    'Find answers about ShareTara’s New Year 2027 & festival card maker, editable templates, PNG/JPG/PDF/GIF exports, browser-local privacy, and Google AdSense cookie policies.',
-  alternates: { canonical: '/faq' },
-  openGraph: {
-    title: `Frequently Asked Questions — ${SITE_NAME}`,
-    description:
-      'Answers covering ShareTara Card Studio, 250+ editable templates, international holiday dates, offline privacy, and advertising transparency.',
-    url: `${SITE_URL}/faq`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `Frequently Asked Questions — ${SITE_NAME}`,
-    description:
-      'Answers covering ShareTara Card Studio, international holiday tools, browser privacy, and policy compliance.',
-  },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const lang = normalizeLang(sp.lang);
+  const seo = SEO_BY_LANG[lang];
+
+  return {
+    title: seo.faqTitle,
+    description: seo.faqDescription,
+    keywords: seo.faqKeywords,
+    alternates: buildLanguageAlternates('/faq', 'query'),
+    openGraph: {
+      title: seo.faqTitle,
+      description: seo.faqDescription,
+      url: lang === 'en' ? `${SITE_URL}/faq` : `${SITE_URL}/faq?lang=${lang}`,
+      locale: LANGUAGE_MAP[lang].ogLocale,
+      alternateLocale: SUPPORTED_LANGUAGES.filter((l) => l !== lang).map(
+        (l) => LANGUAGE_MAP[l].ogLocale
+      ),
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: seo.faqTitle,
+      description: seo.faqDescription,
+    },
+  };
+}
 
 export default function FaqPage() {
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    inLanguage: [...SUPPORTED_LANGUAGES],
     mainEntity: FAQ_ITEMS.map((item) => ({
       '@type': 'Question',
       name: item.question,
@@ -66,14 +88,11 @@ export default function FaqPage() {
         <span className="font-medium text-slate-900 dark:text-white">FAQ</span>
       </nav>
 
-      <header className="space-y-2 border-b border-slate-200 pb-6 dark:border-slate-800">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          Frequently Asked Questions
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-          Everything you need to know about designing New Year 2027 &amp; holiday cards, exporting GIF/PDF/PNG files, international calendars, local browser privacy, and advertising policies on {SITE_NAME}.
-        </p>
+      <header className="border-b border-slate-200 pb-6 dark:border-slate-800">
+        <PageHeadingText page="faq" />
       </header>
+
+      <AdBanner slot="faq-top" variant="top" />
 
       <FaqClient />
     </main>
