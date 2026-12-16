@@ -4,24 +4,44 @@ import React, { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { ALL_TOOLS, TOOL_CATEGORIES, type ToolCategoryId } from '@/data/tools';
 import { ToolCard } from '@/components/tool-card';
+import { useLanguage } from '@/components/language-provider';
+import { getLocalizedToolMeta } from '@/lib/tool-i18n';
+import { CATEGORY_LABELS_BY_LANG } from '@/lib/tool-i18n-europe';
+import type { SupportedLang } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
-export function ToolsDirectory({ initialQuery = '' }: { initialQuery?: string }) {
+export function ToolsDirectory({
+  initialQuery = '',
+  serverLang = 'en',
+}: {
+  initialQuery?: string;
+  serverLang?: SupportedLang;
+}) {
+  const { lang, t } = useLanguage();
+  const activeLang = lang || serverLang;
   const [query, setQuery] = useState(initialQuery);
   const [cat, setCat] = useState<ToolCategoryId | 'all'>('all');
 
+  const getCategoryLabel = (catId: ToolCategoryId, fallback: string) =>
+    activeLang === 'en' ? fallback : CATEGORY_LABELS_BY_LANG[activeLang]?.[catId] ?? fallback;
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ALL_TOOLS.filter((t) => {
-      const catOk = cat === 'all' || t.category === cat;
+    return ALL_TOOLS.filter((tool) => {
+      const catOk = cat === 'all' || tool.category === cat;
+      if (!q) return catOk;
+      const meta = getLocalizedToolMeta(tool, activeLang);
       const qOk =
-        !q ||
-        t.name.toLowerCase().includes(q) ||
-        t.shortDescription.toLowerCase().includes(q) ||
-        t.categoryLabel.toLowerCase().includes(q);
+        tool.name.toLowerCase().includes(q) ||
+        tool.shortDescription.toLowerCase().includes(q) ||
+        tool.categoryLabel.toLowerCase().includes(q) ||
+        meta.name.toLowerCase().includes(q) ||
+        meta.shortDescription.toLowerCase().includes(q) ||
+        meta.categoryLabel.toLowerCase().includes(q) ||
+        meta.keywords.some((kw) => kw.toLowerCase().includes(q));
       return catOk && qOk;
     });
-  }, [query, cat]);
+  }, [query, cat, activeLang]);
 
   return (
     <div className="space-y-8">
@@ -32,13 +52,13 @@ export function ToolsDirectory({ initialQuery = '' }: { initialQuery?: string })
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter tools by name or use case..."
-            aria-label="Filter all ShareTara tools"
+            placeholder={t.home.searchPlaceholder}
+            aria-label={t.home.searchTitle}
             className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 dark:border-slate-800 dark:bg-[#131622] dark:text-white"
           />
         </div>
         <span className="text-xs font-mono text-slate-500 tabular-nums">
-          {filtered.length} of {ALL_TOOLS.length} tools
+          {filtered.length} / {ALL_TOOLS.length}
         </span>
       </div>
 
@@ -53,7 +73,7 @@ export function ToolsDirectory({ initialQuery = '' }: { initialQuery?: string })
               : 'border border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-[#131622] dark:text-slate-300'
           )}
         >
-          All Categories ({ALL_TOOLS.length})
+          {t.home.allLabel} ({ALL_TOOLS.length})
         </button>
         {TOOL_CATEGORIES.map((c) => (
           <button
@@ -67,7 +87,7 @@ export function ToolsDirectory({ initialQuery = '' }: { initialQuery?: string })
                 : 'border border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-[#131622] dark:text-slate-300'
             )}
           >
-            {c.label}
+            {getCategoryLabel(c.id, c.label)}
           </button>
         ))}
       </div>
@@ -75,12 +95,12 @@ export function ToolsDirectory({ initialQuery = '' }: { initialQuery?: string })
       {cat === 'all' && query.trim() === '' ? (
         <div className="space-y-12">
           {TOOL_CATEGORIES.map((category) => {
-            const list = ALL_TOOLS.filter((t) => t.category === category.id);
+            const list = ALL_TOOLS.filter((tItem) => tItem.category === category.id);
             return (
               <section key={category.id} className="space-y-4">
                 <div>
                   <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                    {category.label}
+                    {getCategoryLabel(category.id, category.label)}
                   </h2>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                     {category.description}
@@ -88,7 +108,7 @@ export function ToolsDirectory({ initialQuery = '' }: { initialQuery?: string })
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {list.map((tool) => (
-                    <ToolCard key={tool.slug} tool={tool} />
+                    <ToolCard key={tool.slug} tool={tool} serverLang={serverLang} />
                   ))}
                 </div>
               </section>
@@ -98,7 +118,7 @@ export function ToolsDirectory({ initialQuery = '' }: { initialQuery?: string })
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {filtered.map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
+            <ToolCard key={tool.slug} tool={tool} serverLang={serverLang} />
           ))}
         </div>
       )}

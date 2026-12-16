@@ -28,11 +28,11 @@ export async function generateMetadata({
     title: seo.festivalsTitle,
     description: seo.festivalsDescription,
     keywords: seo.festivalsKeywords,
-    alternates: buildLanguageAlternates('/festivals', 'query'),
+    alternates: buildLanguageAlternates('/festivals', 'path', lang, false),
     openGraph: {
       title: `${seo.festivalsTitle} — ${SITE_NAME}`,
       description: seo.festivalsDescription,
-      url: lang === 'en' ? `${SITE_URL}/festivals` : `${SITE_URL}/festivals?lang=${lang}`,
+      url: `${SITE_URL}/festivals`,
       locale: LANGUAGE_MAP[lang].ogLocale,
       alternateLocale: SUPPORTED_LANGUAGES.filter((l) => l !== lang).map(
         (l) => LANGUAGE_MAP[l].ogLocale

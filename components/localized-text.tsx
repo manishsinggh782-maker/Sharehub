@@ -1,8 +1,16 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
 import { UI_COPY, type SupportedLang } from '@/lib/i18n';
+
+function useMountedFlag() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    Promise.resolve().then(() => setMounted(true));
+  }, []);
+  return mounted;
+}
 
 export function ToolHeadingText({
   kind,
@@ -25,8 +33,9 @@ export function ToolHeadingText({
   toolName?: string;
   serverLang?: SupportedLang;
 }) {
-  const { t, lang } = useLanguage();
-  const copy = lang ? t.tool : UI_COPY[serverLang].tool;
+  const { t } = useLanguage();
+  const mounted = useMountedFlag();
+  const copy = mounted ? t.tool : UI_COPY[serverLang].tool;
 
   switch (kind) {
     case 'browserBased':
@@ -69,17 +78,22 @@ export function ToolHeadingText({
 export function PageHeadingText({
   page,
   countSuffix,
+  serverLang = 'en',
 }: {
   page: 'studio' | 'templates' | 'festivals' | 'tools' | 'faq';
   countSuffix?: string;
+  serverLang?: SupportedLang;
 }) {
   const { t } = useLanguage();
+  const mounted = useMountedFlag();
+  const pages = mounted ? t.pages : UI_COPY[serverLang].pages;
+
   const map = {
-    studio: { title: t.pages.studioTitle, subtitle: t.pages.studioSubtitle },
-    templates: { title: t.pages.templatesTitle, subtitle: t.pages.templatesSubtitle },
-    festivals: { title: t.pages.festivalsTitle, subtitle: t.pages.festivalsSubtitle },
-    tools: { title: t.pages.toolsTitle, subtitle: t.pages.toolsSubtitle },
-    faq: { title: t.pages.faqTitle, subtitle: t.pages.faqSubtitle },
+    studio: { title: pages.studioTitle, subtitle: pages.studioSubtitle },
+    templates: { title: pages.templatesTitle, subtitle: pages.templatesSubtitle },
+    festivals: { title: pages.festivalsTitle, subtitle: pages.festivalsSubtitle },
+    tools: { title: pages.toolsTitle, subtitle: pages.toolsSubtitle },
+    faq: { title: pages.faqTitle, subtitle: pages.faqSubtitle },
   }[page];
 
   return (

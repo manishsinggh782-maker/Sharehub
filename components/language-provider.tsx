@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   isSupportedLang,
   UI_COPY,
@@ -29,11 +30,20 @@ export function LanguageProvider({
   children: React.ReactNode;
   initialLang?: SupportedLang;
 }) {
+  const pathname = usePathname();
   const [lang, setLangState] = useState<SupportedLang>(initialLang);
 
   useEffect(() => {
     Promise.resolve().then(() => {
       try {
+        const pathSeg = (pathname || window.location.pathname).split('/')[1]?.toLowerCase();
+        if (isSupportedLang(pathSeg)) {
+          setLangState(pathSeg);
+          localStorage.setItem(STORAGE_KEY, pathSeg);
+          document.documentElement.lang = pathSeg;
+          return;
+        }
+
         const params = new URLSearchParams(window.location.search);
         const queryLang = params.get('lang')?.toLowerCase();
         if (isSupportedLang(queryLang)) {
@@ -43,27 +53,20 @@ export function LanguageProvider({
           return;
         }
 
-        const pathSeg = window.location.pathname.split('/')[1]?.toLowerCase();
-        if (isSupportedLang(pathSeg)) {
-          setLangState(pathSeg);
-          localStorage.setItem(STORAGE_KEY, pathSeg);
-          document.documentElement.lang = pathSeg;
-          return;
-        }
-
         const stored = localStorage.getItem(STORAGE_KEY)?.toLowerCase();
-        if (isSupportedLang(stored)) {
+        if (isSupportedLang(stored) && pathname === '/') {
           setLangState(stored);
           document.documentElement.lang = stored;
           return;
         }
 
+        setLangState(initialLang);
         document.documentElement.lang = initialLang;
       } catch {
         document.documentElement.lang = initialLang;
       }
     });
-  }, [initialLang]);
+  }, [initialLang, pathname]);
 
   const setLang = useCallback((next: SupportedLang) => {
     setLangState(next);

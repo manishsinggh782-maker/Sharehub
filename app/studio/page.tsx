@@ -27,11 +27,11 @@ export async function generateMetadata({
     title: seo.studioTitle,
     description: seo.studioDescription,
     keywords: seo.studioKeywords,
-    alternates: buildLanguageAlternates('/studio', 'query'),
+    alternates: buildLanguageAlternates('/studio', 'path', lang, false),
     openGraph: {
       title: `${seo.studioTitle} — ${SITE_NAME}`,
       description: seo.studioDescription,
-      url: lang === 'en' ? `${SITE_URL}/studio` : `${SITE_URL}/studio?lang=${lang}`,
+      url: `${SITE_URL}/studio`,
       locale: LANGUAGE_MAP[lang].ogLocale,
       alternateLocale: SUPPORTED_LANGUAGES.filter((l) => l !== lang).map(
         (l) => LANGUAGE_MAP[l].ogLocale

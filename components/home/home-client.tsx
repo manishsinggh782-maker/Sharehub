@@ -25,7 +25,9 @@ import {
 import { ALL_TEMPLATES } from '@/data/templates';
 import { getUpcomingHolidays, type CountryCode } from '@/data/holidays';
 import { INTERNATIONAL_COUNTRIES } from '@/lib/site-config';
-import { UI_COPY, type SupportedLang } from '@/lib/i18n';
+import { localizedPath, UI_COPY, type SupportedLang } from '@/lib/i18n';
+import { getLocalizedToolMeta } from '@/lib/tool-i18n';
+import { CATEGORY_LABELS_BY_LANG } from '@/lib/tool-i18n-europe';
 import { useLanguage } from '@/components/language-provider';
 import { ToolCard } from '@/components/tool-card';
 import { TemplateThumbnail } from '@/components/studio/template-thumbnail';
@@ -85,14 +87,19 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
     const q = searchQuery.trim().toLowerCase();
     return ALL_TOOLS.filter((tool) => {
       const catOk = selectedCategory === 'all' || tool.category === selectedCategory;
+      if (!q) return catOk;
+      const meta = getLocalizedToolMeta(tool, activeLang);
       const qOk =
-        !q ||
         tool.name.toLowerCase().includes(q) ||
         tool.shortDescription.toLowerCase().includes(q) ||
-        tool.categoryLabel.toLowerCase().includes(q);
+        tool.categoryLabel.toLowerCase().includes(q) ||
+        meta.name.toLowerCase().includes(q) ||
+        meta.shortDescription.toLowerCase().includes(q) ||
+        meta.categoryLabel.toLowerCase().includes(q) ||
+        meta.keywords.some((kw) => kw.toLowerCase().includes(q));
       return catOk && qOk;
     });
-  }, [searchQuery, selectedCategory]);
+  }, [searchQuery, selectedCategory, activeLang]);
 
   const upcomingHolidays = useMemo(
     () => getUpcomingHolidays(selectedCountry).slice(0, 8),
@@ -140,8 +147,11 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
     return { days, hours, mins };
   }, [nowMs]);
 
-  const withLang = (path: string) =>
-    activeLang === 'en' ? path : `${path}${path.includes('?') ? '&' : '?'}lang=${activeLang}`;
+  const withLang = (path: string) => {
+    const [base, query] = path.split('?');
+    const prefixed = localizedPath(base, activeLang);
+    return query ? `${prefixed}?${query}` : prefixed;
+  };
 
   return (
     <main className="pb-20">
@@ -360,7 +370,9 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
                     : 'bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 dark:border-slate-800 dark:bg-[#131622] dark:text-slate-300'
                 )}
               >
-                {cat.label}
+                {activeLang === 'en'
+                  ? cat.label
+                  : CATEGORY_LABELS_BY_LANG[activeLang]?.[cat.id] ?? cat.label}
               </button>
             ))}
           </div>
@@ -368,7 +380,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
           {(searchQuery.trim() !== '' || selectedCategory !== 'all') && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {filteredTools.map((tool) => (
-                <ToolCard key={tool.slug} tool={tool} />
+                <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />
               ))}
               {filteredTools.length === 0 && (
                 <p className="col-span-full rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-[#131622]">
@@ -399,7 +411,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {popularTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
+              <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />
             ))}
           </div>
         </section>
@@ -424,7 +436,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {festivalCardTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
+              <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />
             ))}
           </div>
         </section>
@@ -566,7 +578,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {imageTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
+              <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />
             ))}
           </div>
         </section>
@@ -583,7 +595,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {socialTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
+              <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />
             ))}
           </div>
         </section>
@@ -602,7 +614,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {textTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
+              <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />
             ))}
           </div>
         </section>
@@ -619,7 +631,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {generatorTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
+              <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />
             ))}
           </div>
         </section>
@@ -675,7 +687,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {recentTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
+              <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />
             ))}
           </div>
         </section>

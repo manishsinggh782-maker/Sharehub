@@ -11,6 +11,8 @@ import {
   isSupportedLang,
   LANGUAGE_LIST,
   LANGUAGE_MAP,
+  localizedPath,
+  stripLangPrefix,
   type SupportedLang,
 } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
@@ -51,32 +53,36 @@ export function SiteHeader() {
     { label: t.nav.about, href: '/about' },
   ];
 
+  const basePathname = stripLangPrefix(pathname || '/');
+  const localizedSections = new Set(['/', '/tools', '/studio', '/templates', '/festivals', '/faq']);
+  const supportsLocalizedSubpath =
+    localizedSections.has(basePathname) || basePathname.startsWith('/tools/');
+
   const handleSelectLanguage = (next: SupportedLang) => {
     setLang(next);
     setLangMenuOpen(false);
     setMobileOpen(false);
 
-    const segments = pathname.split('/').filter(Boolean);
-    const isHomeOrLocaleHome =
-      pathname === '/' || (segments.length === 1 && isSupportedLang(segments[0]));
+    const params = new URLSearchParams(searchParams?.toString() ?? '');
+    params.delete('lang');
+    const qs = params.toString();
 
-    if (isHomeOrLocaleHome) {
-      router.push(next === 'en' ? '/' : `/${next}`);
+    if (supportsLocalizedSubpath) {
+      const targetPath = localizedPath(basePathname, next);
+      router.push(qs ? `${targetPath}?${qs}` : targetPath);
       return;
     }
 
-    const params = new URLSearchParams(searchParams?.toString() ?? '');
-    if (next === 'en') {
-      params.delete('lang');
-    } else {
-      params.set('lang', next);
-    }
-    const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
 
-  const homeHref = lang === 'en' ? '/' : `/${lang}`;
+  const homeHref = localizedPath('/', lang);
   const currentMeta = LANGUAGE_MAP[lang];
+  const isNavItemActive = (href: string) =>
+    href === '/' ? basePathname === '/' : basePathname.startsWith(href);
+
+  const navTarget = (href: string) =>
+    href === '/about' ? '/about' : localizedPath(href, lang);
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0b0d14]/95">
@@ -93,12 +99,11 @@ export function SiteHeader() {
         {/* Zone 2: Single-line navigation links */}
         <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-6">
           {navItems.map((item) => {
-            const active =
-              item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            const active = isNavItemActive(item.href);
             return (
               <Link
                 key={item.href}
-                href={lang === 'en' ? item.href : `${item.href}?lang=${lang}`}
+                href={navTarget(item.href)}
                 className={cn(
                   'text-sm font-medium transition-colors whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-sm py-1',
                   active
@@ -176,7 +181,7 @@ export function SiteHeader() {
           </button>
 
           <Link
-            href={lang === 'en' ? '/studio' : `/studio?lang=${lang}`}
+            href={localizedPath('/studio', lang)}
             className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             <span>{t.nav.openStudio}</span>
@@ -200,12 +205,11 @@ export function SiteHeader() {
         <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden dark:border-slate-800 dark:bg-[#0b0d14]">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {navItems.map((item) => {
-              const active =
-                item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+              const active = isNavItemActive(item.href);
               return (
                 <Link
                   key={item.href}
-                  href={lang === 'en' ? item.href : `${item.href}?lang=${lang}`}
+                  href={navTarget(item.href)}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     'flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium transition-colors',
@@ -245,7 +249,7 @@ export function SiteHeader() {
             </div>
 
             <Link
-              href={lang === 'en' ? '/studio' : `/studio?lang=${lang}`}
+              href={localizedPath('/studio', lang)}
               onClick={() => setMobileOpen(false)}
               className="mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700"
             >

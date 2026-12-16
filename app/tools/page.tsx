@@ -28,11 +28,11 @@ export async function generateMetadata({
     title: seo.toolsTitle,
     description: seo.toolsDescription,
     keywords: seo.toolsKeywords,
-    alternates: buildLanguageAlternates('/tools', 'query'),
+    alternates: buildLanguageAlternates('/tools', 'path', lang, false),
     openGraph: {
       title: `${seo.toolsTitle} — ${SITE_NAME}`,
       description: seo.toolsDescription,
-      url: lang === 'en' ? `${SITE_URL}/tools` : `${SITE_URL}/tools?lang=${lang}`,
+      url: `${SITE_URL}/tools`,
       locale: LANGUAGE_MAP[lang].ogLocale,
       alternateLocale: SUPPORTED_LANGUAGES.filter((l) => l !== lang).map(
         (l) => LANGUAGE_MAP[l].ogLocale
@@ -100,11 +100,11 @@ export default async function ToolsIndexPage({
         <span className="font-medium text-slate-900 dark:text-white">All Tools</span>
       </nav>
 
-      <PageHeadingText page="tools" countSuffix={`(${ALL_TOOLS.length})`} />
+      <PageHeadingText page="tools" countSuffix={`(${ALL_TOOLS.length})`} serverLang={lang} />
 
       <AdBanner slot="tools-directory-top" variant="top" />
 
-      <ToolsDirectory initialQuery={sp.q ?? ''} />
+      <ToolsDirectory initialQuery={sp.q ?? ''} serverLang={lang} />
     </main>
   );
 }

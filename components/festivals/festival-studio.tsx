@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { getUpcomingHolidays, type CountryCode } from '@/data/holidays';
 import { ALL_TEMPLATES } from '@/data/templates';
+import { useLanguage } from '@/components/language-provider';
+import { localizedPath } from '@/lib/i18n';
 import { INTERNATIONAL_COUNTRIES } from '@/lib/site-config';
 import { cn } from '@/lib/utils';
 
@@ -29,6 +31,7 @@ function findBestTemplateId(toolSlug: string, templateCategory: string): string 
 }
 
 export function FestivalStudioClient({ initialCountry = 'ALL' }: { initialCountry?: CountryCode | 'ALL' }) {
+  const { lang } = useLanguage();
   const [country, setCountry] = useState<CountryCode | 'ALL'>(initialCountry);
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -111,7 +114,7 @@ export function FestivalStudioClient({ initialCountry = 'ALL' }: { initialCountr
 
             <div className="flex shrink-0 flex-wrap gap-2.5 lg:flex-col">
               <Link
-                href={`/studio?template=${findBestTemplateId(
+                href={`${localizedPath('/studio', lang)}?template=${findBestTemplateId(
                   spotlightHoliday.toolSlug,
                   spotlightHoliday.templateCategory
                 )}&greeting=${encodeURIComponent(spotlightHoliday.greetingText)}`}
@@ -121,7 +124,7 @@ export function FestivalStudioClient({ initialCountry = 'ALL' }: { initialCountr
                 <span>Customize Card + Greeting</span>
               </Link>
               <Link
-                href={`/tools/${spotlightHoliday.toolSlug}`}
+                href={localizedPath(`/tools/${spotlightHoliday.toolSlug}`, lang)}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap"
               >
                 <span>Open {spotlightHoliday.countryName === 'Indonesia' ? 'Card Maker' : 'Festival Maker'}</span>
@@ -220,7 +223,7 @@ export function FestivalStudioClient({ initialCountry = 'ALL' }: { initialCountr
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {holidays.map((h) => {
           const tplId = findBestTemplateId(h.toolSlug, h.templateCategory);
-          const studioHref = `/studio?template=${tplId}&greeting=${encodeURIComponent(
+          const studioHref = `${localizedPath('/studio', lang)}?template=${tplId}&greeting=${encodeURIComponent(
             h.greetingText
           )}`;
           const isCopied = copiedId === h.id;
@@ -285,7 +288,7 @@ export function FestivalStudioClient({ initialCountry = 'ALL' }: { initialCountr
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5 dark:border-slate-800">
                 <Link
-                  href={`/tools/${h.toolSlug}`}
+                  href={localizedPath(`/tools/${h.toolSlug}`, lang)}
                   className="text-xs font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 whitespace-nowrap"
                 >
                   Open Maker Tool

@@ -1,15 +1,32 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { ToolDefinition } from '@/data/tools';
 import { ToolIcon } from '@/components/tool-icon';
 import { useLanguage } from '@/components/language-provider';
+import { localizedPath, UI_COPY, type SupportedLang } from '@/lib/i18n';
+import { getLocalizedToolMeta } from '@/lib/tool-i18n';
 
-export function ToolCard({ tool }: { tool: ToolDefinition }) {
+export function ToolCard({
+  tool,
+  serverLang = 'en',
+}: {
+  tool: ToolDefinition;
+  serverLang?: SupportedLang;
+}) {
   const { lang, t } = useLanguage();
-  const href = lang === 'en' ? `/tools/${tool.slug}` : `/tools/${tool.slug}?lang=${lang}`;
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    Promise.resolve().then(() => setMounted(true));
+  }, []);
+
+  const activeLang = mounted ? lang : serverLang;
+  const openLabel = mounted ? t.tool.openTool : UI_COPY[serverLang].tool.openTool;
+  const meta = getLocalizedToolMeta(tool, activeLang);
+  const href = localizedPath(`/tools/${tool.slug}`, activeLang);
 
   return (
     <Link
@@ -22,20 +39,20 @@ export function ToolCard({ tool }: { tool: ToolDefinition }) {
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            {tool.categoryLabel}
+            {meta.categoryLabel}
           </p>
           <h3 className="mt-1 font-display text-base font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
-            {tool.name}
+            {meta.name}
           </h3>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            {tool.shortDescription}
+            {meta.shortDescription}
           </p>
         </div>
       </div>
 
       <div className="mt-4 flex items-center justify-end border-t border-slate-100 pt-3 dark:border-slate-800/70">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-          {t.tool.openTool}
+          {openLabel}
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
         </span>
       </div>

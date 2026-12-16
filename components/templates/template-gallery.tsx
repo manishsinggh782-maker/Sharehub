@@ -6,9 +6,12 @@ import { Heart, Search } from 'lucide-react';
 import { ALL_TEMPLATES, TEMPLATE_CATEGORIES } from '@/data/templates';
 import { getFavoriteTemplateIds, toggleFavoriteTemplateId } from '@/lib/studio-storage';
 import { TemplateThumbnail } from '@/components/studio/template-thumbnail';
+import { useLanguage } from '@/components/language-provider';
+import { localizedPath } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 export function TemplateGallery() {
+  const { lang } = useLanguage();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
@@ -50,7 +53,7 @@ export function TemplateGallery() {
               setSearch(e.target.value);
               setVisibleCount(32);
             }}
-            placeholder="Search 250+ templates by occasion, palette, or font..."
+            placeholder={`Search ${ALL_TEMPLATES.length}+ templates by occasion, palette, or font...`}
             aria-label="Search templates"
             className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 dark:border-slate-800 dark:bg-[#131622] dark:text-white"
           />
@@ -89,7 +92,7 @@ export function TemplateGallery() {
               key={tpl.id}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-[#131622]"
             >
-              <Link href={`/studio?template=${tpl.id}`} className="flex-1">
+              <Link href={`${localizedPath('/studio', lang)}?template=${tpl.id}`} className="flex-1">
                 <TemplateThumbnail template={tpl} />
                 <div className="p-3.5">
                   <p className="truncate text-sm font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">

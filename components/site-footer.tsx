@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
 import { BrandLogo } from '@/components/brand-logo';
 import { useLanguage } from '@/components/language-provider';
-import { LANGUAGE_LIST } from '@/lib/i18n';
+import { LANGUAGE_LIST, localizedPath } from '@/lib/i18n';
 import { INTERNATIONAL_COUNTRIES, LEGAL_LINKS, SITE_TAGLINE } from '@/lib/site-config';
 
 export function SiteFooter() {
@@ -18,7 +18,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link href={lang === 'en' ? '/' : `/${lang}`} className="inline-block">
+            <Link href={localizedPath('/', lang)} className="inline-block">
               <BrandLogo />
             </Link>
             <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400">
@@ -40,33 +40,33 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
-                <Link href="/studio" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <Link href={localizedPath('/studio', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   Greeting Card Studio
                 </Link>
               </li>
               <li>
-                <Link href="/festivals" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <Link href={localizedPath('/festivals', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   International Festival Studio
                 </Link>
               </li>
               <li>
-                <Link href="/templates" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                  250+ Editable Templates
+                <Link href={localizedPath('/templates', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  290+ Editable Templates
                 </Link>
               </li>
               <li>
-                <Link href="/tools/new-year-card-maker" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <Link href={localizedPath('/tools/new-year-card-maker', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   New Year 2027 Card Maker
                 </Link>
               </li>
               <li>
-                <Link href="/tools/christmas-card-maker" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                  Christmas Card Maker
+                <Link href={localizedPath('/tools/international-festival-card-maker', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  International Festival Card Maker
                 </Link>
               </li>
               <li>
-                <Link href="/tools/photo-collage-maker" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                  Photo Collage Maker
+                <Link href={localizedPath('/tools/christmas-card-maker', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  Christmas Card Maker
                 </Link>
               </li>
             </ul>
@@ -79,32 +79,32 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
-                <Link href="/tools" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                  All 46+ Tools
+                <Link href={localizedPath('/tools', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  All 50+ Tools
                 </Link>
               </li>
               <li>
-                <Link href="/tools/qr-code-generator" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <Link href={localizedPath('/tools/qr-code-generator', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   QR Code Generator
                 </Link>
               </li>
               <li>
-                <Link href="/tools/fancy-text-generator" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <Link href={localizedPath('/tools/fancy-text-generator', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   Fancy Text Generator
                 </Link>
               </li>
               <li>
-                <Link href="/tools/discord-timestamp-builder" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <Link href={localizedPath('/tools/discord-timestamp-builder', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   Discord Timestamp Builder
                 </Link>
               </li>
               <li>
-                <Link href="/tools/digital-coloring-book" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <Link href={localizedPath('/tools/digital-coloring-book', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   Digital Coloring Book
                 </Link>
               </li>
               <li>
-                <Link href="/tools/teacher-worksheet-studio" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <Link href={localizedPath('/tools/teacher-worksheet-studio', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   Teacher Worksheet Studio
                 </Link>
               </li>
@@ -120,7 +120,7 @@ export function SiteFooter() {
               {LEGAL_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
-                    href={link.href}
+                    href={link.href === '/faq' ? localizedPath('/faq', lang) : link.href}
                     className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                   >
                     {link.label}
@@ -145,7 +145,7 @@ export function SiteFooter() {
                   {LANGUAGE_LIST.map((item) => (
                     <Link
                       key={item.code}
-                      href={item.code === 'en' ? '/' : `/${item.code}`}
+                      href={localizedPath('/', item.code)}
                       onClick={() => setLang(item.code)}
                       className={
                         lang === item.code

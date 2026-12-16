@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 import type { ToolDefinition } from '@/data/tools';
+import { getLocalizedToolMeta } from '@/lib/tool-i18n';
 
 export const SUPPORTED_LANGUAGES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'id'] as const;
 export type SupportedLang = (typeof SUPPORTED_LANGUAGES)[number];
@@ -1753,11 +1754,28 @@ const TOOL_TITLE_PREFIX: Record<SupportedLang, string> = {
   id: 'Gratis online:',
 };
 
+export function localizedPath(basePath: string, lang: SupportedLang): string {
+  const clean = basePath.startsWith('/') ? basePath : `/${basePath}`;
+  if (lang === 'en') return clean;
+  return clean === '/' ? `/${lang}` : `/${lang}${clean}`;
+}
+
+export function stripLangPrefix(pathname: string): string {
+  const segments = pathname.split('/').filter(Boolean);
+  if (segments.length > 0 && isSupportedLang(segments[0])) {
+    const rest = segments.slice(1).join('/');
+    return rest ? `/${rest}` : '/';
+  }
+  return pathname || '/';
+}
+
 export function buildLanguageAlternates(
   basePath: string,
-  mode: 'home' | 'query' = 'query'
+  mode: 'home' | 'path' | 'query' = 'path',
+  currentLang: SupportedLang = 'en',
+  isLocalizedRoute = false
 ): Metadata['alternates'] {
-  const cleanPath = basePath === '/' ? '' : basePath;
+  const cleanPath = basePath === '/' ? '' : basePath.startsWith('/') ? basePath : `/${basePath}`;
   const languages: Record<string, string> = {};
 
   if (mode === 'home') {
@@ -1766,55 +1784,60 @@ export function buildLanguageAlternates(
       languages[lang] = `${SITE_URL}/${lang}`;
     }
     return {
-      canonical: cleanPath || '/',
+      canonical: isLocalizedRoute ? `/${currentLang}` : cleanPath || '/',
       languages,
     };
   }
 
   languages['x-default'] = `${SITE_URL}${cleanPath}`;
   for (const lang of SUPPORTED_LANGUAGES) {
-    languages[lang] =
-      lang === 'en' ? `${SITE_URL}${cleanPath}` : `${SITE_URL}${cleanPath}?lang=${lang}`;
+    languages[lang] = `${SITE_URL}/${lang}${cleanPath}`;
   }
   return {
-    canonical: cleanPath || '/',
+    canonical: isLocalizedRoute ? `/${currentLang}${cleanPath}` : cleanPath || '/',
     languages,
   };
 }
 
 export function buildToolLocalizedSeo(tool: ToolDefinition, lang: SupportedLang) {
+  const meta = getLocalizedToolMeta(tool, lang);
   const seo = SEO_BY_LANG[lang];
-  const baseKeywords = [
-    tool.name,
-    `${tool.name} free`,
-    `${tool.name} online`,
-    tool.categoryLabel,
-    'ShareTara',
-    'sharetara.pdftara.com',
-    'no upload browser tool',
-    'PNG JPG PDF GIF export',
-    ...tool.useCases.slice(0, 3),
-  ];
-
-  const langKeywords = [
-    `${TOOL_TITLE_PREFIX[lang]} ${tool.name}`,
-    ...seo.homeKeywords.slice(0, 6),
-    seo.toolFreeModifier,
-  ];
-
-  const keywords = Array.from(new Set([...baseKeywords, ...langKeywords]));
 
   if (lang === 'en') {
     return {
-      title: tool.seoTitle,
-      description: tool.seoDescription,
-      keywords,
+      name: meta.name,
+      categoryLabel: meta.categoryLabel,
+      shortDescription: meta.shortDescription,
+      title: meta.seoTitle,
+      description: meta.seoDescription,
+      keywords: Array.from(
+        new Set([
+          ...meta.keywords,
+          'PNG JPG PDF GIF export',
+          seo.toolFreeModifier,
+        ])
+      ),
     };
   }
 
+  const keywords = Array.from(
+    new Set([
+      ...meta.keywords,
+      meta.name,
+      `${TOOL_TITLE_PREFIX[lang]} ${meta.name}`,
+      meta.categoryLabel,
+      seo.toolFreeModifier,
+      SITE_NAME,
+      ...seo.homeKeywords.slice(0, 4),
+    ])
+  );
+
   return {
-    title: `${tool.name} — ${seo.toolSuffix}`,
-    description: `${tool.shortDescription} (${seo.toolFreeModifier} · ${SITE_NAME})`,
+    name: meta.name,
+    categoryLabel: meta.categoryLabel,
+    shortDescription: meta.shortDescription,
+    title: meta.seoTitle,
+    description: meta.seoDescription,
     keywords,
   };
 }
