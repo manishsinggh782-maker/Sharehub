@@ -1,0 +1,110 @@
+export const SITE_URL = 'https://www.sharetara.pdftara.com';
+export const SITE_NAME = 'ShareTara';
+export const SITE_TAGLINE = 'Create. Customize. Share.';
+export const SITE_DESCRIPTION =
+  'Create, customize, and share international greeting cards, festival designs, social graphics, and 45+ browser-based utility tools with complete local privacy.';
+
+export interface CountryInfo {
+  code: 'US' | 'CA' | 'GB' | 'AU' | 'NZ' | 'IE' | 'DE' | 'FR';
+  name: string;
+  shortName: string;
+  regionLabel: string;
+  description: string;
+  highlightOccasions: string[];
+}
+
+export const INTERNATIONAL_COUNTRIES: CountryInfo[] = [
+  {
+    code: 'US',
+    name: 'United States',
+    shortName: 'USA',
+    regionLabel: 'North America',
+    description:
+      'Federal holidays, Thanksgiving, Independence Day, Mother’s Day, Father’s Day, Halloween, and seasonal celebrations.',
+    highlightOccasions: ['Independence Day', 'Thanksgiving', 'Memorial Day', 'Halloween'],
+  },
+  {
+    code: 'CA',
+    name: 'Canada',
+    shortName: 'Canada',
+    regionLabel: 'North America',
+    description:
+      'Canada Day, Victoria Day, Family Day, Canadian Thanksgiving in October, Remembrance Day, and Boxing Day.',
+    highlightOccasions: ['Canada Day', 'Victoria Day', 'Thanksgiving (Oct)', 'Boxing Day'],
+  },
+  {
+    code: 'GB',
+    name: 'United Kingdom',
+    shortName: 'UK',
+    regionLabel: 'Europe',
+    description:
+      'Mothering Sunday, Burns Night, Pancake Day, Bonfire Night, Remembrance Day, Christmas, and Boxing Day.',
+    highlightOccasions: ['Mothering Sunday', 'Bonfire Night', 'Burns Night', 'Boxing Day'],
+  },
+  {
+    code: 'AU',
+    name: 'Australia',
+    shortName: 'Australia',
+    regionLabel: 'Oceania',
+    description:
+      'Australia Day, ANZAC Day, King’s Birthday, summer Christmas traditions, Boxing Day, and New Year’s Eve.',
+    highlightOccasions: ['Australia Day', 'ANZAC Day', 'King’s Birthday', 'Boxing Day'],
+  },
+  {
+    code: 'NZ',
+    name: 'New Zealand',
+    shortName: 'New Zealand',
+    regionLabel: 'Oceania',
+    description:
+      'Waitangi Day, Matariki celebrations, ANZAC Day, King’s Birthday, Labour Day, and Boxing Day.',
+    highlightOccasions: ['Waitangi Day', 'Matariki', 'ANZAC Day', 'Boxing Day'],
+  },
+  {
+    code: 'IE',
+    name: 'Ireland',
+    shortName: 'Ireland',
+    regionLabel: 'Europe',
+    description:
+      'St. Patrick’s Day, St. Brigid’s Day, Mother’s Day, bank holiday weekends, Halloween (Samhain), and St. Stephen’s Day.',
+    highlightOccasions: ['St. Patrick’s Day', 'St. Brigid’s Day', 'Halloween', 'St. Stephen’s Day'],
+  },
+  {
+    code: 'DE',
+    name: 'Germany',
+    shortName: 'Germany',
+    regionLabel: 'Europe',
+    description:
+      'German Unity Day, Christmas Markets & Advent, Easter, Mother’s Day, and New Year’s Eve (Silvester).',
+    highlightOccasions: ['German Unity Day', 'Advent & Christmas', 'Silvester', 'Easter'],
+  },
+  {
+    code: 'FR',
+    name: 'France',
+    shortName: 'France',
+    regionLabel: 'Europe',
+    description:
+      'Bastille Day, Fête de la Musique, Valentine’s Day, Mother’s Day (Fête des Mères), and Noël.',
+    highlightOccasions: ['Bastille Day', 'Fête de la Musique', 'Noël', 'Fête des Mères'],
+  },
+];
+
+export const HEADER_NAV_LINKS = [
+  { label: 'Tools', href: '/tools' },
+  { label: 'Card Studio', href: '/studio' },
+  { label: 'Templates', href: '/templates' },
+  { label: 'Festivals', href: '/festivals' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'About', href: '/about' },
+];
+
+export const LEGAL_LINKS = [
+  { label: 'FAQ', href: '/faq' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Contact Us', href: '/contact' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms & Conditions', href: '/terms' },
+  { label: 'Cookie Policy', href: '/cookie-policy' },
+  { label: 'Disclaimer', href: '/disclaimer' },
+  { label: 'Copyright Policy', href: '/copyright' },
+  { label: 'Accessibility', href: '/accessibility' },
+];
