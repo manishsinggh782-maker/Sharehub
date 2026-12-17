@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { INTERNATIONAL_HOLIDAYS } from '@/data/holidays';
 import { ALL_TOOLS } from '@/data/tools';
 import { SUPPORTED_LANGUAGES } from '@/lib/i18n';
 import { LEGAL_LINKS, SITE_URL } from '@/lib/site-config';
@@ -75,6 +76,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
           lastModified: now,
           changeFrequency: 'weekly' as const,
           priority: 0.8,
+          alternates,
+        })),
+      ];
+    }),
+
+    // Every individual festival page (root + all 7 language URLs per festival)
+    ...INTERNATIONAL_HOLIDAYS.flatMap((holiday) => {
+      const festivalPath = `/festivals/${holiday.id}`;
+      const alternates = buildPathAlternates(festivalPath);
+      return [
+        {
+          url: `${SITE_URL}${festivalPath}`,
+          lastModified: now,
+          changeFrequency: 'weekly' as const,
+          priority: 0.82,
+          alternates,
+        },
+        ...SUPPORTED_LANGUAGES.map((lang) => ({
+          url: `${SITE_URL}/${lang}${festivalPath}`,
+          lastModified: now,
+          changeFrequency: 'weekly' as const,
+          priority: 0.78,
           alternates,
         })),
       ];

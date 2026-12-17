@@ -34,6 +34,8 @@ import { TemplateThumbnail } from '@/components/studio/template-thumbnail';
 import { AdBanner } from '@/components/ad-banner';
 import { cn } from '@/lib/utils';
 
+const SSR_SAFE_BASELINE_DATE = new Date(2026, 11, 17);
+
 const HOME_FAQS = [
   {
     q: 'Does ShareTara upload my photos or designs to a server?',
@@ -45,7 +47,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Which international holidays and countries does ShareTara cover?',
-    a: 'ShareTara is built for international users across the United States, Canada, United Kingdom, Australia, New Zealand, Ireland, Germany, France, and Indonesia—including UK Mothering Sunday, Canadian vs. US Thanksgiving, ANZAC Day, Bastille Day, Indonesian Hari Kemerdekaan & Idul Fitri, Lunar New Year, and St. Patrick’s Day.',
+    a: 'ShareTara is built for international users across the United States, Canada, United Kingdom, Switzerland, Netherlands, Sweden, Australia, New Zealand, Ireland, Germany, France, and Indonesia—including Swiss National Day & Basler Fasnacht, Dutch Koningsdag & Sinterklaas, Swedish Midsommar & Saint Lucia, UK Mothering Sunday, Canadian vs. US Thanksgiving, ANZAC Day, Bastille Day, Indonesian Idul Fitri, Lunar New Year, and St. Patrick’s Day.',
   },
   {
     q: 'Which file formats can I download from the Card Studio?',
@@ -102,8 +104,12 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
   }, [searchQuery, selectedCategory, activeLang]);
 
   const upcomingHolidays = useMemo(
-    () => getUpcomingHolidays(selectedCountry).slice(0, 8),
-    [selectedCountry]
+    () =>
+      getUpcomingHolidays(
+        selectedCountry,
+        nowMs === null ? SSR_SAFE_BASELINE_DATE : new Date(nowMs)
+      ).slice(0, 8),
+    [selectedCountry, nowMs]
   );
 
   const festivalCardTools = useMemo(
@@ -457,7 +463,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {(['ALL', 'US', 'CA', 'GB', 'AU', 'NZ', 'IE', 'DE', 'FR', 'ID'] as const).map((code) => (
+              {(['ALL', 'US', 'CA', 'GB', 'CH', 'NL', 'SE', 'AU', 'NZ', 'IE', 'DE', 'FR', 'ID'] as const).map((code) => (
                 <button
                   key={code}
                   type="button"
@@ -491,7 +497,12 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
                     </span>
                   </div>
                   <h3 className="mt-1.5 font-display text-base font-semibold text-slate-900 dark:text-white">
-                    {h.name}
+                    <Link
+                      href={withLang(`/festivals/${h.id}`)}
+                      className="hover:text-indigo-600 dark:hover:text-indigo-400"
+                    >
+                      {h.name}
+                    </Link>
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                     {h.regionalNote}
@@ -502,7 +513,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
                 </div>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2">
                   <Link
-                    href={withLang(`/tools/${h.toolSlug}`)}
+                    href={withLang(`/festivals/${h.id}`)}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
                   >
                     {t.home.createCard}: {h.name} <ArrowRight className="h-3 w-3" />

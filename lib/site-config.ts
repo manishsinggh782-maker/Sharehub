@@ -5,7 +5,7 @@ export const SITE_DESCRIPTION =
   'Create, customize, and share international greeting cards, festival designs, social graphics, and 50+ browser-based utility tools with complete local privacy.';
 
 export interface CountryInfo {
-  code: 'US' | 'CA' | 'GB' | 'AU' | 'NZ' | 'IE' | 'DE' | 'FR' | 'ID';
+  code: 'US' | 'CA' | 'GB' | 'AU' | 'NZ' | 'IE' | 'DE' | 'FR' | 'ID' | 'CH' | 'NL' | 'SE';
   name: string;
   shortName: string;
   regionLabel: string;
@@ -42,6 +42,33 @@ export const INTERNATIONAL_COUNTRIES: CountryInfo[] = [
     highlightOccasions: ['Mothering Sunday', 'Bonfire Night', 'Burns Night', 'Boxing Day'],
   },
   {
+    code: 'CH',
+    name: 'Switzerland',
+    shortName: 'Switzerland',
+    regionLabel: 'Central Europe',
+    description:
+      'Swiss National Day (1 August), Basler Fasnacht, Sechseläuten Zürich, Samichlaus, Muttertag, and Alpine Christmas.',
+    highlightOccasions: ['Swiss National Day', 'Basler Fasnacht', 'Sechseläuten', 'Samichlaus'],
+  },
+  {
+    code: 'NL',
+    name: 'Netherlands',
+    shortName: 'Netherlands',
+    regionLabel: 'Western Europe',
+    description:
+      'King’s Day (Koningsdag), Sinterklaas Pakjesavond, Liberation Day (Bevrijdingsdag), Moederdag, and Kerstmis.',
+    highlightOccasions: ['King’s Day', 'Sinterklaas', 'Bevrijdingsdag', 'Kerstmis'],
+  },
+  {
+    code: 'SE',
+    name: 'Sweden',
+    shortName: 'Sweden',
+    regionLabel: 'Nordics',
+    description:
+      'Midsommar, Swedish National Day (6 June), Saint Lucia’s Day, Walpurgis Night (Valborg), Mors dag, and Jul.',
+    highlightOccasions: ['Midsommar', 'Saint Lucia', 'Sveriges nationaldag', 'Valborg'],
+  },
+  {
     code: 'AU',
     name: 'Australia',
     shortName: 'Australia',
@@ -74,8 +101,8 @@ export const INTERNATIONAL_COUNTRIES: CountryInfo[] = [
     shortName: 'Germany',
     regionLabel: 'Europe',
     description:
-      'German Unity Day, Christmas Markets & Advent, Easter, Mother’s Day, and New Year’s Eve (Silvester).',
-    highlightOccasions: ['German Unity Day', 'Advent & Christmas', 'Silvester', 'Easter'],
+      'German Unity Day, Christmas Markets & Advent, Oktoberfest, Mother’s Day, and New Year’s Eve (Silvester).',
+    highlightOccasions: ['German Unity Day', 'Oktoberfest', 'Advent & Christmas', 'Silvester'],
   },
   {
     code: 'FR',

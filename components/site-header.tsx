@@ -56,7 +56,9 @@ export function SiteHeader() {
   const basePathname = stripLangPrefix(pathname || '/');
   const localizedSections = new Set(['/', '/tools', '/studio', '/templates', '/festivals', '/faq']);
   const supportsLocalizedSubpath =
-    localizedSections.has(basePathname) || basePathname.startsWith('/tools/');
+    localizedSections.has(basePathname) ||
+    basePathname.startsWith('/tools/') ||
+    basePathname.startsWith('/festivals/');
 
   const handleSelectLanguage = (next: SupportedLang) => {
     setLang(next);

@@ -23,6 +23,17 @@ export const CURATED_WISHES: WishCategory[] = [
     ],
   },
   {
+    category: 'Switzerland, Netherlands & Sweden',
+    wishes: [
+      'Happy 1st of August! Alles Gueti zum Nationalfeiertag! Joyeux 1er Août! Buon 1° Agosto!',
+      'Scheeni Basler Fasnacht! May glowing Morgenstraich lanterns and joyful melodies brighten your week.',
+      'Fijne Koningsdag! Oranje boven! Wishing you sunny Dutch canal festivities, music, and warm company.',
+      'Fijne Sinterklaasavond! May your Pakjesavond be full of clever poems, sweet pepernoten, and laughter.',
+      'Glad Midsommar! Wishing you wildflower crowns, endless Nordic summer light, and warm celebration nights.',
+      'Glad Lucia! May gentle candlelight, golden saffron buns, and peaceful warmth fill your home.',
+    ],
+  },
+  {
     category: 'International Festivals',
     wishes: [
       'Wishing you and your loved ones a proud, joyful celebration filled with heritage, music, and community spirit.',

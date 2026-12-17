@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { ALL_TOOLS, TOOL_CATEGORIES, type ToolCategoryId } from '@/data/tools';
 import { ToolCard } from '@/components/tool-card';
 import { useLanguage } from '@/components/language-provider';
 import { getLocalizedToolMeta } from '@/lib/tool-i18n';
 import { CATEGORY_LABELS_BY_LANG } from '@/lib/tool-i18n-europe';
-import type { SupportedLang } from '@/lib/i18n';
+import { UI_COPY, type SupportedLang } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 export function ToolsDirectory({
@@ -17,8 +17,15 @@ export function ToolsDirectory({
   initialQuery?: string;
   serverLang?: SupportedLang;
 }) {
-  const { lang, t } = useLanguage();
-  const activeLang = lang || serverLang;
+  const { lang, t: contextT } = useLanguage();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    Promise.resolve().then(() => setMounted(true));
+  }, []);
+
+  const activeLang = mounted ? lang : serverLang;
+  const t = mounted ? contextT : UI_COPY[serverLang];
   const [query, setQuery] = useState(initialQuery);
   const [cat, setCat] = useState<ToolCategoryId | 'all'>('all');
 

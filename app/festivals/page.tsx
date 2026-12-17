@@ -47,7 +47,20 @@ export async function generateMetadata({
   };
 }
 
-const VALID_CODES = new Set<CountryCode>(['US', 'CA', 'GB', 'AU', 'NZ', 'IE', 'DE', 'FR', 'ID']);
+const VALID_CODES = new Set<CountryCode>([
+  'US',
+  'CA',
+  'GB',
+  'CH',
+  'NL',
+  'SE',
+  'AU',
+  'NZ',
+  'IE',
+  'DE',
+  'FR',
+  'ID',
+]);
 
 export default async function FestivalsPage({
   searchParams,
@@ -65,7 +78,7 @@ export default async function FestivalsPage({
     url: `${SITE_URL}/festivals`,
     inLanguage: [...SUPPORTED_LANGUAGES],
     description:
-      'Live upcoming international holiday calendar, ready greetings, and custom card makers for USA, Canada, UK, Australia, New Zealand, Ireland, Germany, France, and Indonesia.',
+      'Live upcoming international holiday calendar, ready greetings, and custom card makers for USA, Canada, UK, Switzerland, Netherlands, Sweden, Australia, New Zealand, Ireland, Germany, France, and Indonesia.',
   };
   const breadcrumbSchema = {
     '@context': 'https://schema.org',

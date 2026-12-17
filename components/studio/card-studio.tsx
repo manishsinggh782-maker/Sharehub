@@ -21,8 +21,10 @@ import {
   FlipVertical,
   FolderOpen,
   Gift,
+  Grid3X3,
   Heart,
   ImagePlus,
+  Italic,
   Layers,
   LayoutTemplate,
   Lock,
@@ -129,6 +131,71 @@ const DEFAULT_SHADOW = {
   offsetY: 6,
 };
 
+const PRO_COLOR_THEMES: {
+  id: string;
+  label: string;
+  gradFrom: string;
+  gradTo: string;
+  accent: string;
+  ink: string;
+  mutedInk: string;
+}[] = [
+  {
+    id: 'swiss-crimson',
+    label: 'Swiss Crimson',
+    gradFrom: '#7f1d1d',
+    gradTo: '#dc2626',
+    accent: '#fbbf24',
+    ink: '#ffffff',
+    mutedInk: '#fee2e2',
+  },
+  {
+    id: 'dutch-orange',
+    label: 'Dutch Orange',
+    gradFrom: '#c2410c',
+    gradTo: '#f97316',
+    accent: '#1d4ed8',
+    ink: '#ffffff',
+    mutedInk: '#ffedd5',
+  },
+  {
+    id: 'nordic-midsummer',
+    label: 'Nordic Summer',
+    gradFrom: '#0c4a6e',
+    gradTo: '#0284c7',
+    accent: '#facc15',
+    ink: '#f8fafc',
+    mutedInk: '#e0f2fe',
+  },
+  {
+    id: 'royal-indigo',
+    label: 'Royal Indigo',
+    gradFrom: '#0f1021',
+    gradTo: '#312e81',
+    accent: '#f59e0b',
+    ink: '#ffffff',
+    mutedInk: '#c7d2fe',
+  },
+  {
+    id: 'emerald-gold',
+    label: 'Emerald Gold',
+    gradFrom: '#022c22',
+    gradTo: '#065f46',
+    accent: '#facc15',
+    ink: '#ecfdf5',
+    mutedInk: '#a7f3d0',
+  },
+  {
+    id: 'ivory-editorial',
+    label: 'Ivory Classic',
+    gradFrom: '#fcfbf8',
+    gradTo: '#f1f5f9',
+    accent: '#4f46e5',
+    ink: '#0f172a',
+    mutedInk: '#475569',
+  },
+];
+
 function cloneSnapshot(snap: StudioSnapshot): StudioSnapshot {
   return JSON.parse(JSON.stringify(snap)) as StudioSnapshot;
 }
@@ -189,6 +256,7 @@ export function CardStudio({
   const [zoomMode, setZoomMode] = useState<'fit' | number>('fit');
   const [previewMode, setPreviewMode] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  const [showGrid, setShowGrid] = useState(false);
   const [stageView, setStageView] = useState<'cover' | 'opened'>('opened');
   const [surpriseEffect, setSurpriseEffect] = useState<SurpriseEffect>('sparkles');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -548,6 +616,77 @@ export function CardStudio({
       next.splice(target, 0, item);
       return next;
     });
+  };
+
+  const alignSelectedLayer = (mode: 'left' | 'centerX' | 'right' | 'top' | 'centerY' | 'bottom') => {
+    if (!selectedLayer) return;
+    pushHistory();
+    const margin = 48;
+    const patch: Partial<CanvasLayer> = {};
+    if (mode === 'left') patch.x = margin;
+    if (mode === 'centerX') patch.x = Math.round((canvasW - selectedLayer.width) / 2);
+    if (mode === 'right') patch.x = Math.round(canvasW - selectedLayer.width - margin);
+    if (mode === 'top') patch.y = margin;
+    if (mode === 'centerY') patch.y = Math.round((canvasH - selectedLayer.height) / 2);
+    if (mode === 'bottom') patch.y = Math.round(canvasH - selectedLayer.height - margin);
+    updateLayer(selectedLayer.id, patch);
+  };
+
+  const applyProTheme = (theme: (typeof PRO_COLOR_THEMES)[number]) => {
+    pushHistory();
+    setBackground((prev) => ({
+      ...prev,
+      type: 'gradient',
+      color: theme.gradFrom,
+      gradientFrom: theme.gradFrom,
+      gradientTo: theme.gradTo,
+      borderColor: theme.accent,
+    }));
+    setLayers((prev) =>
+      prev.map((layer) => {
+        if (layer.type === 'text') {
+          const isAccent =
+            layer.name === 'Kicker' ||
+            layer.name === 'Eyebrow' ||
+            layer.name === 'Signature' ||
+            layer.name === 'Date / Occasion';
+          return {
+            ...layer,
+            color: isAccent ? theme.accent : layer.name === 'Message' ? theme.mutedInk : theme.ink,
+          };
+        }
+        if (layer.type === 'shape') {
+          return {
+            ...layer,
+            fill: layer.fill === 'transparent' ? 'transparent' : theme.accent,
+            stroke: layer.stroke === 'transparent' ? 'transparent' : theme.accent,
+          };
+        }
+        return layer;
+      })
+    );
+    notify(`Applied ${theme.label} palette.`);
+  };
+
+  const resizeCanvasWithReflow = (nextW: number, nextH: number) => {
+    if (nextW === canvasW && nextH === canvasH) return;
+    pushHistory();
+    const scaleX = nextW / canvasW;
+    const scaleY = nextH / canvasH;
+    const uni = Math.min(scaleX, scaleY);
+    setLayers((prev) =>
+      prev.map((l) => ({
+        ...l,
+        x: Math.round(l.x * scaleX),
+        y: Math.round(l.y * scaleY),
+        width: Math.max(40, Math.round(l.width * scaleX)),
+        height: Math.max(24, Math.round(l.height * scaleY)),
+        ...(l.type === 'text' ? { fontSize: Math.max(12, Math.round(l.fontSize * uni)) } : {}),
+      }))
+    );
+    setCanvasW(nextW);
+    setCanvasH(nextH);
+    notify(`Smart-reflowed layout to ${nextW} × ${nextH}px.`);
   };
 
   // Keyboard shortcuts
@@ -930,13 +1069,13 @@ export function CardStudio({
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-medium text-slate-500 dark:text-slate-400 mr-1">Ready Presets:</span>
             {[
-              { id: 'new-year-card-maker-01', label: 'New Year 2027 Royal Gold' },
-              { id: 'international-festival-card-maker-01', label: 'International Festival Crest' },
-              { id: 'eid-mubarak-card-maker-01', label: 'Eid / Idul Fitri Gold' },
-              { id: 'lunar-new-year-card-maker-01', label: 'Lunar New Year Lantern' },
-              { id: 'st-patricks-day-card-maker-01', label: "St. Patrick's Emerald" },
-              { id: 'christmas-card-maker-01', label: 'Evergreen & Gold Xmas' },
-              { id: 'birthday-card-maker-01', label: 'Birthday Indigo Pop' },
+              { id: 'new-year-card-maker-01', label: 'New Year 2027 Gold' },
+              { id: 'international-festival-card-maker-01', label: 'Swiss 1. August' },
+              { id: 'international-festival-card-maker-02', label: 'Dutch Koningsdag' },
+              { id: 'international-festival-card-maker-03', label: 'Swedish Midsommar' },
+              { id: 'eid-mubarak-card-maker-01', label: 'Eid / Idul Fitri' },
+              { id: 'lunar-new-year-card-maker-01', label: 'Lunar New Year' },
+              { id: 'christmas-card-maker-01', label: 'Evergreen Xmas' },
             ].map((preset) => {
               const tpl = getTemplateById(preset.id);
               if (!tpl) return null;
@@ -1069,6 +1208,22 @@ export function CardStudio({
               <ZoomIn className="h-3.5 w-3.5" />
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setShowGrid((g) => !g)}
+            title="Toggle Safe-Zone & Rule-of-Thirds Grid"
+            aria-label="Toggle Grid Guides"
+            className={cn(
+              'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors whitespace-nowrap',
+              showGrid
+                ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                : 'border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'
+            )}
+          >
+            <Grid3X3 className="h-3.5 w-3.5" />
+            <span className="hidden md:inline">Guides</span>
+          </button>
 
           <button
             type="button"
@@ -1670,18 +1825,69 @@ export function CardStudio({
                               >
                                 <AlignRight className="h-3.5 w-3.5" />
                               </button>
+                              <button
+                                type="button"
+                                title="Toggle Italic"
+                                onClick={() =>
+                                  updateLayer(selectedLayer.id, {
+                                    fontStyle: selectedLayer.fontStyle === 'italic' ? 'normal' : 'italic',
+                                  })
+                                }
+                                className={cn(
+                                  'rounded border p-1.5',
+                                  selectedLayer.fontStyle === 'italic'
+                                    ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950'
+                                    : 'border-slate-200 dark:border-slate-700'
+                                )}
+                              >
+                                <Italic className="h-3.5 w-3.5" />
+                              </button>
                             </div>
                             <button
                               type="button"
-                              onClick={() =>
-                                updateLayer(selectedLayer.id, {
-                                  x: Math.round((canvasW - selectedLayer.width) / 2),
-                                })
-                              }
+                              onClick={() => alignSelectedLayer('centerX')}
                               className="rounded border border-slate-200 px-2 py-1 text-[11px] font-medium dark:border-slate-700"
                             >
-                              Center on Card
+                              Center H
                             </button>
+                          </div>
+
+                          {/* Pro Typography Tracking, Leading & Pill Highlight */}
+                          <div className="grid grid-cols-2 gap-2 pt-1">
+                            <label className="space-y-1">
+                              <span className="text-slate-500">
+                                Line Height ({selectedLayer.lineHeight.toFixed(2)})
+                              </span>
+                              <input
+                                type="range"
+                                min={0.9}
+                                max={2.0}
+                                step={0.05}
+                                value={selectedLayer.lineHeight}
+                                onChange={(e) =>
+                                  updateLayer(selectedLayer.id, { lineHeight: Number(e.target.value) })
+                                }
+                                className="w-full accent-indigo-600"
+                              />
+                            </label>
+                            <label className="space-y-1">
+                              <span className="text-slate-500">
+                                Letter Spacing ({selectedLayer.letterSpacing}px)
+                              </span>
+                              <input
+                                type="range"
+                                min={-2}
+                                max={14}
+                                step={1}
+                                value={selectedLayer.letterSpacing}
+                                onChange={(e) =>
+                                  updateLayer(selectedLayer.id, {
+                                    letterSpacing: Number(e.target.value),
+                                  })
+                                }
+                                className="w-full accent-indigo-600"
+                              />
+                            </label>
                           </div>
                         </div>
                       )}
@@ -1795,13 +2001,63 @@ export function CardStudio({
                           Shadow
                         </button>
                       </div>
+                      {/* Precision 6-Way Stage Alignment */}
+                      <div className="space-y-1 pt-1">
+                        <span className="text-[11px] font-medium text-slate-500">Quick Align on Canvas</span>
+                        <div className="grid grid-cols-6 gap-1 text-[11px]">
+                          {(
+                            [
+                              { id: 'left', label: 'Left' },
+                              { id: 'centerX', label: 'Center' },
+                              { id: 'right', label: 'Right' },
+                              { id: 'top', label: 'Top' },
+                              { id: 'centerY', label: 'Mid' },
+                              { id: 'bottom', label: 'Bottom' },
+                            ] as const
+                          ).map((btn) => (
+                            <button
+                              key={btn.id}
+                              type="button"
+                              onClick={() => alignSelectedLayer(btn.id)}
+                              className="rounded border border-slate-200 bg-white py-1 font-medium text-slate-700 hover:border-indigo-400 dark:border-slate-700 dark:bg-[#0b0d14] dark:text-slate-200"
+                            >
+                              {btn.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   )}
+
+                  {/* 1-Click Pro Color Theme Palettes */}
+                  <div className="space-y-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+                    <h4 className="text-xs font-semibold text-slate-900 dark:text-white">
+                      1-Click Pro Color Themes
+                    </h4>
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {PRO_COLOR_THEMES.map((theme) => (
+                        <button
+                          key={theme.id}
+                          type="button"
+                          onClick={() => applyProTheme(theme)}
+                          className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white p-1.5 text-left text-[11px] font-medium text-slate-800 hover:border-indigo-400 dark:border-slate-800 dark:bg-[#0b0d14] dark:text-slate-200"
+                        >
+                          <span
+                            className="h-4 w-4 shrink-0 rounded-full border border-white/40"
+                            style={{
+                              background: `linear-gradient(135deg, ${theme.gradFrom}, ${theme.gradTo})`,
+                            }}
+                          />
+                          <span className="truncate">{theme.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
                   {/* Background & Dimensions */}
                   <div className="space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
                     <h4 className="text-xs font-semibold text-slate-900 dark:text-white">
-                      Canvas Size & Background
+                      Canvas Size (Smart Reflow) &amp; Background
                     </h4>
                     <select
                       aria-label="Canvas Dimension Preset"
@@ -1811,9 +2067,7 @@ export function CardStudio({
                           (p) => `${p.w}x${p.h}` === e.target.value
                         );
                         if (found) {
-                          pushHistory();
-                          setCanvasW(found.w);
-                          setCanvasH(found.h);
+                          resizeCanvasWithReflow(found.w, found.h);
                         }
                       }}
                       className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-[#0b0d14]"
@@ -2328,12 +2582,23 @@ export function CardStudio({
                     />
                   )}
 
+                  {/* Rule-of-Thirds & Safe-Zone Grid Overlay (Non-exported editor helper) */}
+                  {showGrid && !previewMode && (
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
+                      <div className="absolute inset-[48px] border-2 border-dashed border-cyan-400/70" />
+                      <div className="absolute inset-y-0 left-1/3 w-px bg-cyan-400/45" />
+                      <div className="absolute inset-y-0 left-2/3 w-px bg-cyan-400/45" />
+                      <div className="absolute inset-x-0 top-1/3 h-px bg-cyan-400/45" />
+                      <div className="absolute inset-x-0 top-2/3 h-px bg-cyan-400/45" />
+                    </div>
+                  )}
+
                   {/* Snap Center Guides */}
                   {snapGuideX && (
-                    <div className="pointer-events-none absolute inset-y-0 left-1/2 w-[2px] bg-indigo-500/70" />
+                    <div className="pointer-events-none absolute inset-y-0 left-1/2 w-[2px] bg-indigo-500/70 z-30" />
                   )}
                   {snapGuideY && (
-                    <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[2px] bg-indigo-500/70" />
+                    <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[2px] bg-indigo-500/70 z-30" />
                   )}
 
                   {/* Render Interactive Layers */}

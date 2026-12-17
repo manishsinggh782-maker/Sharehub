@@ -496,16 +496,18 @@ export function InstagramBioTool() {
 
 // 29. DISCORD TIMESTAMP BUILDER
 export function DiscordTimestampTool() {
-  const [dateTimeLocal, setDateTimeLocal] = useState(() => {
-    const d = new Date(Date.now() + 3600 * 1000);
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  });
+  const [dateTimeLocal, setDateTimeLocal] = useState('2027-01-01T12:00');
   const [nowMs, setNowMs] = useState<number | null>(null);
   const { copiedKey, copy } = useCopyFeedback();
 
   useEffect(() => {
-    Promise.resolve().then(() => setNowMs(Date.now()));
+    const d = new Date(Date.now() + 3600 * 1000);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const localDefault = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    Promise.resolve().then(() => {
+      setDateTimeLocal(localDefault);
+      setNowMs(Date.now());
+    });
     const id = setInterval(() => setNowMs(Date.now()), 30000);
     return () => clearInterval(id);
   }, []);
@@ -518,8 +520,8 @@ export function DiscordTimestampTool() {
   const unix = Math.floor(targetDate.getTime() / 1000);
 
   const relativePreview = useMemo(() => {
-    const refMs = nowMs ?? targetDate.getTime();
-    const diffSec = Math.round((targetDate.getTime() - refMs) / 1000);
+    if (nowMs === null) return 'in 1 hour';
+    const diffSec = Math.round((targetDate.getTime() - nowMs) / 1000);
     const abs = Math.abs(diffSec);
     const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
     if (abs < 60) return rtf.format(diffSec, 'second');
@@ -529,12 +531,48 @@ export function DiscordTimestampTool() {
   }, [targetDate, nowMs]);
 
   const formats = [
-    { flag: 't', name: 'Short Time', preview: targetDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) },
-    { flag: 'T', name: 'Long Time', preview: targetDate.toLocaleTimeString('en-US') },
-    { flag: 'd', name: 'Short Date', preview: targetDate.toLocaleDateString('en-US') },
-    { flag: 'D', name: 'Long Date', preview: targetDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) },
-    { flag: 'f', name: 'Short Date/Time', preview: targetDate.toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) },
-    { flag: 'F', name: 'Full Date/Time', preview: targetDate.toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) },
+    {
+      flag: 't',
+      name: 'Short Time',
+      preview:
+        nowMs === null
+          ? '12:00 PM'
+          : targetDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
+    },
+    {
+      flag: 'T',
+      name: 'Long Time',
+      preview: nowMs === null ? '12:00:00 PM' : targetDate.toLocaleTimeString('en-US'),
+    },
+    {
+      flag: 'd',
+      name: 'Short Date',
+      preview: nowMs === null ? '1/1/2027' : targetDate.toLocaleDateString('en-US'),
+    },
+    {
+      flag: 'D',
+      name: 'Long Date',
+      preview:
+        nowMs === null
+          ? 'January 1, 2027'
+          : targetDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+    },
+    {
+      flag: 'f',
+      name: 'Short Date/Time',
+      preview:
+        nowMs === null
+          ? 'January 1, 2027 at 12:00 PM'
+          : targetDate.toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }),
+    },
+    {
+      flag: 'F',
+      name: 'Full Date/Time',
+      preview:
+        nowMs === null
+          ? 'Friday, January 1, 2027 at 12:00 PM'
+          : targetDate.toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }),
+    },
     { flag: 'R', name: 'Relative Countdown', preview: relativePreview },
   ];
 

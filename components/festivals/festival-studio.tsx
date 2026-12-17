@@ -30,8 +30,14 @@ function findBestTemplateId(toolSlug: string, templateCategory: string): string 
   return ALL_TEMPLATES[0]?.id ?? 'new-year-card-maker-01';
 }
 
-export function FestivalStudioClient({ initialCountry = 'ALL' }: { initialCountry?: CountryCode | 'ALL' }) {
-  const { lang } = useLanguage();
+export function FestivalStudioClient({
+  initialCountry = 'ALL',
+  serverLang = 'en',
+}: {
+  initialCountry?: CountryCode | 'ALL';
+  serverLang?: import('@/lib/i18n').SupportedLang;
+}) {
+  const { lang: contextLang } = useLanguage();
   const [country, setCountry] = useState<CountryCode | 'ALL'>(initialCountry);
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -41,6 +47,8 @@ export function FestivalStudioClient({ initialCountry = 'ALL' }: { initialCountr
   useEffect(() => {
     Promise.resolve().then(() => setLiveToday(new Date()));
   }, []);
+
+  const lang = liveToday === null ? serverLang : contextLang;
 
   const allUpcomingForCountry = useMemo(
     () => getUpcomingHolidays(country, liveToday ?? SSR_SAFE_BASELINE_DATE),
@@ -245,7 +253,12 @@ export function FestivalStudioClient({ initialCountry = 'ALL' }: { initialCountr
                 </div>
 
                 <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                  {h.name}
+                  <Link
+                    href={localizedPath(`/festivals/${h.id}`, lang)}
+                    className="hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    {h.name}
+                  </Link>
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {h.description}
@@ -287,12 +300,20 @@ export function FestivalStudioClient({ initialCountry = 'ALL' }: { initialCountr
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5 dark:border-slate-800">
-                <Link
-                  href={localizedPath(`/tools/${h.toolSlug}`, lang)}
-                  className="text-xs font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 whitespace-nowrap"
-                >
-                  Open Maker Tool
-                </Link>
+                <div className="flex items-center gap-3">
+                  <Link
+                    href={localizedPath(`/festivals/${h.id}`, lang)}
+                    className="text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400 whitespace-nowrap"
+                  >
+                    Wishes &amp; Guide
+                  </Link>
+                  <Link
+                    href={localizedPath(`/tools/${h.toolSlug}`, lang)}
+                    className="text-xs font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 whitespace-nowrap"
+                  >
+                    Maker Tool
+                  </Link>
+                </div>
                 <Link
                   href={studioHref}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 whitespace-nowrap"

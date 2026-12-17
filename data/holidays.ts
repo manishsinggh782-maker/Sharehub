@@ -14,6 +14,7 @@ export interface HolidayDefinition {
   toolSlug: string;
   templateCategory: string;
   defaultGreeting?: string;
+  alternateGreetings?: string[];
   computeDate: (year: number) => Date;
 }
 
@@ -57,6 +58,21 @@ function mondayOnOrBefore(year: number, monthIndex: number, day: number): Date {
   const target = new Date(year, monthIndex, day);
   const diff = (target.getDay() - 1 + 7) % 7;
   return new Date(year, monthIndex, day - diff);
+}
+
+function getDutchKingsDay(year: number): Date {
+  const april27 = new Date(year, 3, 27);
+  // In the Netherlands, if April 27 falls on a Sunday, Koningsdag is celebrated on Saturday April 26.
+  return april27.getDay() === 0 ? new Date(year, 3, 26) : april27;
+}
+
+function getSwedishMidsommar(year: number): Date {
+  // Midsummer Day in Sweden is always the Saturday between June 20 and June 26.
+  for (let day = 20; day <= 26; day++) {
+    const d = new Date(year, 5, day);
+    if (d.getDay() === 6) return d;
+  }
+  return new Date(year, 5, 20);
 }
 
 export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
@@ -1090,7 +1106,376 @@ export const INTERNATIONAL_HOLIDAYS: HolidayDefinition[] = [
     defaultGreeting: 'Selamat Hari Natal! Semoga damai, sukacita, dan kasih Natal selalu menyertai Anda dan keluarga.',
     computeDate: (y) => new Date(y, 11, 25),
   },
+
+  // SWITZERLAND
+  {
+    id: 'ch-new-year',
+    name: 'Neujahr & Berchtoldstag (Switzerland)',
+    country: 'CH',
+    countryName: 'Switzerland',
+    category: 'National',
+    dateLabel: 'January 1–2',
+    description: 'Swiss New Year celebration across German-, French-, and Italian-speaking cantons followed by Berchtoldstag traditions.',
+    regionalNote: 'Neujahr (Jan 1) is a nationwide Swiss holiday; Berchtoldstag (Jan 2) is observed across many cantons.',
+    toolSlug: 'new-year-card-maker',
+    templateCategory: 'New Year',
+    defaultGreeting: 'Es guets Neus! Bonne Année! Buon Anno! Wishing you health, alpine calm, and happiness in 2027.',
+    alternateGreetings: [
+      'Alles Gueti zum neui Jahr! May 2027 bring bright alpine mornings and lasting joy.',
+      'Meilleurs vœux pour la nouvelle année 2027 desde la Suisse!',
+    ],
+    computeDate: (y) => new Date(y, 0, 1),
+  },
+  {
+    id: 'ch-basler-fasnacht',
+    name: 'Basler Fasnacht (Switzerland)',
+    country: 'CH',
+    countryName: 'Switzerland',
+    category: 'Cultural',
+    dateLabel: 'Monday after Ash Wednesday',
+    description: 'UNESCO-listed Swiss carnival starting at 4:00 AM with Morgenstraich lanterns, piccolo music, and costumed cliques.',
+    regionalNote: 'Celebrated in Basel for 72 hours starting Monday after Ash Wednesday.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Scheeni Fasnacht! Wishing you glowing Morgenstraich lanterns, joyful melodies, and unforgettable carnival days in Basel.',
+    alternateGreetings: [
+      'Happy Basler Fasnacht! May bright lanterns, confetti, and festive Swiss spirit light up your week.',
+    ],
+    computeDate: (y) => addDays(getEasterSunday(y), -41),
+  },
+  {
+    id: 'ch-sechselaeuten',
+    name: 'Sechseläuten Zürich (Switzerland)',
+    country: 'CH',
+    countryName: 'Switzerland',
+    category: 'Cultural',
+    dateLabel: '3rd Monday in April',
+    description: 'Zurich’s beloved spring guild festival culminating in the burning of the Böögg snowman at Bellevue.',
+    regionalNote: 'Traditionally held on the third Monday of April in Zürich.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Happy Sechseläuten! Wishing you a sunny spring season in Zürich and bright celebrations ahead.',
+    alternateGreetings: [
+      'Frohes Sechseläuten! Farewell winter, hello bright Swiss spring!',
+    ],
+    computeDate: (y) => nthWeekdayOfMonth(y, 3, 1, 3),
+  },
+  {
+    id: 'ch-mothers-day',
+    name: 'Swiss Mother’s Day (Muttertag / Fête des Mères)',
+    country: 'CH',
+    countryName: 'Switzerland',
+    category: 'Family',
+    dateLabel: '2nd Sunday in May',
+    description: 'Honoring mothers across Switzerland in German, French, and Italian cantons with floral cards and family brunches.',
+    regionalNote: 'Celebrated on the second Sunday of May across all Swiss cantons.',
+    toolSlug: 'mothers-day-card-maker',
+    templateCategory: "Mother's Day",
+    defaultGreeting: 'Alles Liebe zum Muttertag! Bonne Fête des Mères! Buona Festa della Mamma! Thank you for everything.',
+    alternateGreetings: [
+      'Herzlichen Dank zum Muttertag — wishing the warmest day filled with alpine flowers and family love.',
+    ],
+    computeDate: (y) => nthWeekdayOfMonth(y, 4, 0, 2),
+  },
+  {
+    id: 'ch-swiss-national-day',
+    name: 'Swiss National Day (1. August)',
+    country: 'CH',
+    countryName: 'Switzerland',
+    category: 'National',
+    dateLabel: 'August 1',
+    description: 'Switzerland’s national holiday celebrating the 1291 Federal Charter with mountain bonfires, Lampion parades, and fireworks.',
+    regionalNote: 'Federal public holiday across all 26 Swiss cantons every August 1.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Happy 1st of August! Alles Gueti zum Nationalfeiertag! Joyeux 1er Août! Buon 1° Agosto!',
+    alternateGreetings: [
+      'Wishing you glowing paper lanterns, alpine fireworks, and a proud Swiss National Day!',
+      'Frohen 1. August! Celebrating unity, heritage, and bright summer skies across Switzerland.',
+    ],
+    computeDate: (y) => new Date(y, 7, 1),
+  },
+  {
+    id: 'ch-samichlaus',
+    name: 'Samichlaus & St. Nicholas Day (Switzerland)',
+    country: 'CH',
+    countryName: 'Switzerland',
+    category: 'Cultural',
+    dateLabel: 'December 6',
+    description: 'Beloved Swiss winter tradition featuring Samichlaus & Schmutzli, Grittibänz bread, mandarins, and warm candlelight wishes.',
+    regionalNote: 'Observed on December 6 throughout Switzerland (Saint-Nicolas in Romandy, San Nicolao in Ticino).',
+    toolSlug: 'christmas-card-maker',
+    templateCategory: 'Christmas',
+    defaultGreeting: 'Schöne Samichlaus! Joyeuse Saint-Nicolas! Wishing your family warm Grittibänz, laughter, and cozy winter evenings.',
+    alternateGreetings: [
+      'Warm Samichlaus blessings from Switzerland—may your boots be filled with sweet treats and cheer!',
+    ],
+    computeDate: (y) => new Date(y, 11, 6),
+  },
+  {
+    id: 'ch-christmas',
+    name: 'Weihnachten / Noël / Natale (Switzerland)',
+    country: 'CH',
+    countryName: 'Switzerland',
+    category: 'Seasonal',
+    dateLabel: 'December 25',
+    description: 'Festive Swiss holiday marked by Basel, Zürich, and Montreux Christmas markets, fondue dinners, and snowy Alpine cards.',
+    regionalNote: 'December 25 (plus Stephanstag Dec 26 in most cantons).',
+    toolSlug: 'christmas-card-maker',
+    templateCategory: 'Christmas',
+    defaultGreeting: 'Frohe Weihnachten! Joyeux Noël! Buon Natale! Wishing you peaceful alpine winter moments and warm gatherings.',
+    alternateGreetings: [
+      'Schöne Wiehnachte & gemütliche Festtage from our family to yours!',
+    ],
+    computeDate: (y) => new Date(y, 11, 25),
+  },
+
+  // NETHERLANDS
+  {
+    id: 'nl-new-year',
+    name: 'Nieuwjaarsdag (Netherlands New Year)',
+    country: 'NL',
+    countryName: 'Netherlands',
+    category: 'National',
+    dateLabel: 'January 1',
+    description: 'Dutch New Year celebration featuring oliebollen, New Year dips (Nieuwjaarsduik), and Gelukkig Nieuwjaar cards.',
+    regionalNote: 'Official public holiday across the Netherlands on January 1.',
+    toolSlug: 'new-year-card-maker',
+    templateCategory: 'New Year',
+    defaultGreeting: 'Gelukkig Nieuwjaar 2027! Wishing you radiant health, warmth, and wonderful memories in the year ahead.',
+    alternateGreetings: [
+      'De beste wensen voor 2027! Cheers to fresh beginnings, cozy oliebollen, and bright days ahead.',
+    ],
+    computeDate: (y) => new Date(y, 0, 1),
+  },
+  {
+    id: 'nl-easter',
+    name: 'Pasen (Dutch Easter Weekend)',
+    country: 'NL',
+    countryName: 'Netherlands',
+    category: 'Seasonal',
+    dateLabel: 'Spring Sunday & Monday',
+    description: 'Spring celebration across the Netherlands featuring family brunches, blooming tulips, and Eerste & Tweede Paasdag.',
+    regionalNote: 'Both Easter Sunday (Eerste Paasdag) and Easter Monday (Tweede Paasdag) are Dutch public holidays.',
+    toolSlug: 'easter-card-maker',
+    templateCategory: 'Easter',
+    defaultGreeting: 'Vrolijk Pasen! Wishing you sunlit spring tulips, joyful family brunches, and a bright Easter weekend.',
+    alternateGreetings: [
+      'Fijne Paasdagen! May spring flowers and warm company brighten your home.',
+    ],
+    computeDate: (y) => getEasterSunday(y),
+  },
+  {
+    id: 'nl-kings-day',
+    name: 'King’s Day (Koningsdag — Netherlands)',
+    country: 'NL',
+    countryName: 'Netherlands',
+    category: 'National',
+    dateLabel: 'April 27 (or April 26 if Sunday)',
+    description: 'The Netherlands’ iconic nationwide street party bathed in royal orange with canal parades, vrijmarkt markets, and live music.',
+    regionalNote: 'Celebrated every April 27 (or April 26 when April 27 falls on a Sunday).',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Fijne Koningsdag! Oranje boven! Wishing you sunny canal festivities, music, and golden Dutch celebration vibes.',
+    alternateGreetings: [
+      'Happy King’s Day! Dress in royal orange and celebrate Koningsdag with friends across the Netherlands!',
+    ],
+    computeDate: (y) => getDutchKingsDay(y),
+  },
+  {
+    id: 'nl-liberation-day',
+    name: 'Liberation Day (Bevrijdingsdag — Netherlands)',
+    country: 'NL',
+    countryName: 'Netherlands',
+    category: 'National',
+    dateLabel: 'May 5',
+    description: 'Dutch national celebration honoring freedom and peace since 1945 with Bevrijdingsfestivals across all 12 provinces.',
+    regionalNote: 'Observed annually every May 5 following Remembrance Day (Dodenherdenking) on May 4.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Fijne Bevrijdingsdag! Celebrating freedom, unity, and music across the Netherlands this May 5.',
+    alternateGreetings: [
+      'Happy Dutch Liberation Day — honoring peace, community, and shared freedom today and always.',
+    ],
+    computeDate: (y) => new Date(y, 4, 5),
+  },
+  {
+    id: 'nl-mothers-day',
+    name: 'Moederdag (Dutch Mother’s Day)',
+    country: 'NL',
+    countryName: 'Netherlands',
+    category: 'Family',
+    dateLabel: '2nd Sunday in May',
+    description: 'Dutch Mother’s Day celebrated with breakfast in bed, fresh spring tulips, and personalized Moederdag photo cards.',
+    regionalNote: 'Second Sunday of May across the Netherlands.',
+    toolSlug: 'mothers-day-card-maker',
+    templateCategory: "Mother's Day",
+    defaultGreeting: 'Fijne Moederdag! Bedankt voor al je liefde, warmte en steun elke dag weer.',
+    alternateGreetings: [
+      'Lieve mama, een hele fijne Moederdag gewenst met heel veel bloemen en gezelligheid!',
+    ],
+    computeDate: (y) => nthWeekdayOfMonth(y, 4, 0, 2),
+  },
+  {
+    id: 'nl-sinterklaas',
+    name: 'Sinterklaasavond (Pakjesavond — Netherlands)',
+    country: 'NL',
+    countryName: 'Netherlands',
+    category: 'Cultural',
+    dateLabel: 'December 5',
+    description: 'Cherished Dutch winter tradition filled with surprise gifts, humorous Sinterklaas poems, pepernoten, and chocolate letters.',
+    regionalNote: 'Pakjesavond is celebrated on the evening of December 5 across Dutch homes.',
+    toolSlug: 'greeting-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Fijne Sinterklaasavond! May your Pakjesavond sparkle with clever poems, sweet pepernoten, and warm surprises.',
+    alternateGreetings: [
+      'Veel plezier tijdens Pakjesavond! Wishing your family laughter, surprises, and cozy Dutch traditions.',
+    ],
+    computeDate: (y) => new Date(y, 11, 5),
+  },
+  {
+    id: 'nl-christmas',
+    name: 'Kerstmis (Christmas in the Netherlands)',
+    country: 'NL',
+    countryName: 'Netherlands',
+    category: 'Seasonal',
+    dateLabel: 'December 25–26',
+    description: 'Two-day Dutch Christmas celebration (Eerste & Tweede Kerstdag) featuring cozy candlelit dinners and kerstkaarten.',
+    regionalNote: 'Both December 25 and December 26 are official Dutch Christmas holidays.',
+    toolSlug: 'christmas-card-maker',
+    templateCategory: 'Christmas',
+    defaultGreeting: 'Fijne Kerstdagen en een Gelukkig Nieuwjaar! Wishing you cozy candlelight, love, and peace this Kerstmis.',
+    alternateGreetings: [
+      'Vrolijk Kerstfeest! Sending warm Dutch Christmas wishes from our home to yours.',
+    ],
+    computeDate: (y) => new Date(y, 11, 25),
+  },
+
+  // SWEDEN
+  {
+    id: 'se-nyarsdagen',
+    name: 'Nyårsdagen (Swedish New Year)',
+    country: 'SE',
+    countryName: 'Sweden',
+    category: 'National',
+    dateLabel: 'January 1',
+    description: 'Nordic New Year celebration marked by midnight fireworks, Tennyson’s New Year bells at Skansen, and Gott Nytt År cards.',
+    regionalNote: 'Official public holiday across Sweden on January 1.',
+    toolSlug: 'new-year-card-maker',
+    templateCategory: 'New Year',
+    defaultGreeting: 'Gott Nytt År 2027! Wishing you Nordic calm, sparkling health, and inspiring adventures in the new year.',
+    alternateGreetings: [
+      'God fortsättning & Gott Nytt År! May 2027 shine bright for you and everyone you love.',
+    ],
+    computeDate: (y) => new Date(y, 0, 1),
+  },
+  {
+    id: 'se-valborg',
+    name: 'Valborgsmässoafton (Walpurgis Night — Sweden)',
+    country: 'SE',
+    countryName: 'Sweden',
+    category: 'Cultural',
+    dateLabel: 'April 30',
+    description: 'Swedish spring arrival festival celebrated on April 30 with bonfires (majbrasor), student choirs, and warm welcomes to light.',
+    regionalNote: 'Observed on April 30 in university towns like Uppsala, Lund, Stockholm, and across Sweden.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Glad Valborg! Welcoming bright Swedish spring evenings, glowing bonfires, and joyous songs.',
+    alternateGreetings: [
+      'Happy Walpurgis Night! Here is to warmer days, choir songs, and radiant Nordic spring.',
+    ],
+    computeDate: (y) => new Date(y, 3, 30),
+  },
+  {
+    id: 'se-mothers-day',
+    name: 'Mors dag (Swedish Mother’s Day)',
+    country: 'SE',
+    countryName: 'Sweden',
+    category: 'Family',
+    dateLabel: 'Last Sunday in May',
+    description: 'Swedish Mother’s Day observed on the final Sunday of May with wildflower bouquets, fika, and heartfelt cards.',
+    regionalNote: 'Unlike the 2nd Sunday of May in North America, Sweden celebrates Mors dag on the last Sunday of May.',
+    toolSlug: 'mothers-day-card-maker',
+    templateCategory: "Mother's Day",
+    defaultGreeting: 'Grattis på Mors dag! Tack för all värme, omtanke och kärlek varje dag.',
+    alternateGreetings: [
+      'Glad Mors dag! Wishing you sunlit Nordic mornings, sweet fika, and endless appreciation.',
+    ],
+    computeDate: (y) => lastWeekdayOfMonth(y, 4, 0),
+  },
+  {
+    id: 'se-national-day',
+    name: 'Sveriges nationaldag (Swedish National Day)',
+    country: 'SE',
+    countryName: 'Sweden',
+    category: 'National',
+    dateLabel: 'June 6',
+    description: 'Sweden’s official National Day celebrating blue-and-yellow flags, summer sunshine, and national heritage.',
+    regionalNote: 'Public holiday across Sweden every June 6.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Glad Nationaldag! Grattis Sverige! Wishing you bright summer skies and joyful celebrations this June 6.',
+    alternateGreetings: [
+      'Happy Swedish National Day! Raising the blue-and-gold colors in celebration of summer and heritage.',
+    ],
+    computeDate: (y) => new Date(y, 5, 6),
+  },
+  {
+    id: 'se-midsommar',
+    name: 'Midsommar (Swedish Midsummer)',
+    country: 'SE',
+    countryName: 'Sweden',
+    category: 'Seasonal',
+    dateLabel: 'Saturday between June 20–26',
+    description: 'Sweden’s beloved summer solstice festival featuring wildflower crowns, maypoles (midsommarstång), strawberries, and endless twilight.',
+    regionalNote: 'Midsommarafton (Friday) & Midsommardagen (Saturday) are Sweden’s signature summer holidays.',
+    toolSlug: 'international-festival-card-maker',
+    templateCategory: 'International Festivals',
+    defaultGreeting: 'Glad Midsommar! Wishing you wildflower crowns, sunlit meadows, fresh strawberries, and unforgettable Nordic summer nights.',
+    alternateGreetings: [
+      'Happy Midsommar from Sweden! May endless summer light, music, and warm laughter surround you.',
+    ],
+    computeDate: (y) => getSwedishMidsommar(y),
+  },
+  {
+    id: 'se-lucia',
+    name: 'Luciadagen (Saint Lucia’s Day — Sweden)',
+    country: 'SE',
+    countryName: 'Sweden',
+    category: 'Cultural',
+    dateLabel: 'December 13',
+    description: 'Iconic Swedish candlelight procession celebrating light in midwinter with saffron Lussekatter buns, choirs, and Lucia wishes.',
+    regionalNote: 'Observed every December 13 across schools, churches, and town squares in Sweden.',
+    toolSlug: 'christmas-card-maker',
+    templateCategory: 'Christmas',
+    defaultGreeting: 'Glad Lucia! May warm candlelight, Lucia songs, and golden saffron buns brighten your winter morning.',
+    alternateGreetings: [
+      'Happy Saint Lucia’s Day! Sending light, warmth, and peaceful Nordic serenity across the winter dark.',
+    ],
+    computeDate: (y) => new Date(y, 11, 13),
+  },
+  {
+    id: 'se-jul',
+    name: 'Jul & Julafton (Swedish Christmas)',
+    country: 'SE',
+    countryName: 'Sweden',
+    category: 'Seasonal',
+    dateLabel: 'December 24–25',
+    description: 'Swedish Christmas season featuring Julafton family feasts, julbord, candlelit windows, and heartfelt God Jul cards.',
+    regionalNote: 'Sweden celebrates its main gift exchange on Julafton (Dec 24), followed by Juldagen (Dec 25) and Annandag jul (Dec 26).',
+    toolSlug: 'christmas-card-maker',
+    templateCategory: 'Christmas',
+    defaultGreeting: 'God Jul och Gott Nytt År! Wishing your family cozy candlelight, warm glögg, and joyful Swedish Christmas moments.',
+    alternateGreetings: [
+      'Riktigt God Jul! Sending warmest Nordic holiday cheer from our home to yours.',
+    ],
+    computeDate: (y) => new Date(y, 11, 25),
+  },
 ];
+
+export function getHolidayById(id: string): HolidayDefinition | undefined {
+  return INTERNATIONAL_HOLIDAYS.find((h) => h.id === id);
+}
 
 export interface ResolvedHoliday extends HolidayDefinition {
   nextDate: Date;

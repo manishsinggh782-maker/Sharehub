@@ -69,7 +69,7 @@ export default async function LocalizedFestivalsPage({
     url: `${SITE_URL}/${lang}/festivals`,
     inLanguage: lang,
     description:
-      'Live upcoming international holiday calendar, ready greetings, and custom card makers for USA, Canada, UK, Australia, New Zealand, Ireland, Germany, France, and Indonesia.',
+      'Live upcoming international holiday calendar, ready greetings, and custom card makers for USA, Canada, UK, Switzerland, Netherlands, Sweden, Australia, New Zealand, Ireland, Germany, France, and Indonesia.',
   };
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -99,7 +99,7 @@ export default async function LocalizedFestivalsPage({
 
       <AdBanner slot="festivals-top" variant="top" />
 
-      <FestivalStudioClient initialCountry="ALL" />
+      <FestivalStudioClient initialCountry="ALL" serverLang={lang} />
     </main>
   );
 }
