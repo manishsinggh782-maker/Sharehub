@@ -21,7 +21,9 @@ export async function generateMetadata({
   const seo = SEO_BY_LANG[lang];
 
   return {
-    title: seo.homeTitle,
+    title: {
+      absolute: seo.homeTitle,
+    },
     description: seo.homeDescription,
     keywords: seo.homeKeywords,
     alternates: buildLanguageAlternates('/', 'home'),

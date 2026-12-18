@@ -30,27 +30,55 @@ export interface ResolvedToolLocalization {
   keywords: string[];
 }
 
+const EN_SEASONAL_KEYWORDS: Record<string, string[]> = {
+  'new-year-card-maker': [
+    'Happy New Year 2027 greeting card maker',
+    'Happy New Year 2027 card maker free',
+    'New Year 2027 wishes cards',
+    'animated New Year 2027 GIF card',
+    'New Year Eve 2027 party invitation maker',
+    'printable Happy New Year 2027 PDF card',
+  ],
+  'christmas-card-maker': [
+    'Christmas Day greeting card maker',
+    'Merry Christmas card maker free',
+    'Christmas photo card maker online',
+    'printable Christmas greeting cards PDF',
+    'animated Merry Christmas GIF card',
+  ],
+  'boxing-day-card-maker': [
+    'Boxing Day greeting card maker',
+    'Happy Boxing Day cards UK Canada Australia NZ',
+    'December 26 Boxing Day invitation maker',
+    'St Stephens Day greeting card maker Ireland',
+  ],
+};
+
 export function getLocalizedToolMeta(
   tool: ToolDefinition,
   lang: SupportedLang
 ): ResolvedToolLocalization {
   if (lang === 'en') {
+    const seasonal = EN_SEASONAL_KEYWORDS[tool.slug] ?? [];
     return {
       name: tool.name,
       categoryLabel: tool.categoryLabel,
       shortDescription: tool.shortDescription,
       seoTitle: tool.seoTitle,
       seoDescription: tool.seoDescription,
-      keywords: [
-        tool.name,
-        `${tool.name} free`,
-        `${tool.name} online`,
-        tool.categoryLabel,
-        'ShareTara',
-        'sharetara.pdftara.com',
-        'no upload browser tool',
-        ...tool.useCases.slice(0, 3),
-      ],
+      keywords: Array.from(
+        new Set([
+          ...seasonal,
+          tool.name,
+          `${tool.name} free`,
+          `${tool.name} online`,
+          tool.categoryLabel,
+          'ShareTara',
+          'sharetara.pdftara.com',
+          'no upload browser tool',
+          ...tool.useCases.slice(0, 3),
+        ])
+      ),
     };
   }
 

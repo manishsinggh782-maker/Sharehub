@@ -2,7 +2,7 @@ export const SITE_URL = 'https://www.sharetara.pdftara.com';
 export const SITE_NAME = 'ShareTara';
 export const SITE_TAGLINE = 'Create. Customize. Share.';
 export const SITE_DESCRIPTION =
-  'Create, customize, and share international greeting cards, festival designs, social graphics, and 50+ browser-based utility tools with complete local privacy.';
+  'Create Happy New Year 2027, Christmas & festival greeting cards plus 50+ free browser-private creative tools with PNG & PDF export.';
 
 export interface CountryInfo {
   code: 'US' | 'CA' | 'GB' | 'AU' | 'NZ' | 'IE' | 'DE' | 'FR' | 'ID' | 'CH' | 'NL' | 'SE';

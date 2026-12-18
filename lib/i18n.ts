@@ -1258,211 +1258,193 @@ export interface LocalizedPageSeo {
 
 export const SEO_BY_LANG: Record<SupportedLang, LocalizedPageSeo> = {
   en: {
-    homeTitle: `${SITE_NAME} – International Creative Studio, Card Maker & 46+ Free Browser Tools`,
+    homeTitle: `${SITE_NAME} – Happy New Year 2027 & Card Maker Studio`,
     homeDescription:
-      'Design animated New Year 2027 & holiday greeting cards, edit 250+ multi-layer templates, create photo collages, generate QR codes, and use 46+ free browser-private tools with PNG, JPG, PDF & GIF export.',
+      'Create Happy New Year 2027, Christmas Day & Boxing Day cards, edit 290+ templates, and use 50+ free browser tools with PNG & PDF export.',
     homeKeywords: [
       'ShareTara',
+      'Happy New Year 2027 greeting card maker',
+      'Christmas Day card maker free',
+      'Boxing Day card maker online',
       'online greeting card maker',
-      'New Year 2027 card maker',
-      'Christmas card maker free',
       'animated envelope greeting card',
       'photo collage maker online',
       'image resizer no upload',
       'QR code generator free',
-      'fancy text generator',
-      'Discord name generator',
       'international holiday calendar',
       'editable card templates',
-      'browser utility tools',
-      'free online design studio',
       'download PNG JPG PDF GIF card',
     ],
-    studioTitle: `Greeting Card & Design Studio — Free Animated Card Maker`,
+    studioTitle: 'Free Greeting Card Maker & Photo Studio',
     studioDescription:
-      'Design animated tap-to-open greeting cards for New Year 2027, Christmas, Birthdays, and Weddings with 250+ editable layers, personal photo uploads, and PNG/JPG/PDF/GIF/Video export.',
+      'Design Happy New Year 2027, Christmas & Birthday cards with 290+ editable templates, personal photos, and PNG, PDF & GIF export.',
     studioKeywords: [
-      'greeting card studio',
+      'Happy New Year 2027 card studio',
+      'Christmas Day greeting card maker',
       'animated greeting card maker',
-      'New Year 2027 card editor',
       'digital card creator no watermark',
-      'editable holiday card layers',
       'PDF greeting card maker',
       'GIF card export online',
     ],
-    templatesTitle: '250+ Editable Card, Invitation & Holiday Templates',
+    templatesTitle: '290+ Editable Greeting Card Templates',
     templatesDescription:
-      'Browse 250+ customizable card templates for New Year 2027, Christmas, Birthday, Valentine’s Day, Boxing Day, Thanksgiving, Halloween, Easter, and Weddings.',
+      'Browse 290+ free card templates for New Year 2027, Christmas Day, Boxing Day, Birthdays, Valentine’s Day & Weddings.',
     templatesKeywords: [
+      'New Year 2027 card templates',
+      'Christmas card templates free',
+      'Boxing Day card templates',
       'editable card templates',
-      'New Year 2027 templates',
-      'Christmas invitation templates',
-      'birthday card templates free',
       'printable greeting card PDF',
-      'digital ecard templates',
     ],
-    festivalsTitle: 'International Festival & Public Holiday Card Studio',
+    festivalsTitle: 'International Festival Card Studio',
     festivalsDescription:
-      'Live countdowns and regional holiday card makers for USA, Canada, UK, Australia, New Zealand, Ireland, Germany, and France.',
+      'Live countdowns and festival card makers for USA, UK, Canada, Switzerland, Netherlands, Sweden, Australia, Germany & France.',
     festivalsKeywords: [
       'international holiday calendar',
-      'public holidays 2027 USA UK Canada Australia',
-      'ANZAC Day card maker',
-      'Boxing Day templates',
-      'Thanksgiving card creator',
-      'St Patricks Day card maker',
+      'New Year 2027 holiday cards',
+      'Christmas and Boxing Day cards',
+      'Swiss National Day cards',
+      'Dutch Koningsdag cards',
+      'Swedish Midsommar cards',
     ],
-    toolsTitle: 'All 46+ Free Browser Creative & Utility Tools',
+    toolsTitle: '50+ Free Online Creative & Utility Tools',
     toolsDescription:
-      'Explore 46+ browser-private tools: greeting card makers, photo collage, image resizer, image compressor, QR code generator, Discord fonts, word puzzles, and teacher worksheets.',
+      'Use 50+ browser-private tools: New Year 2027 & Christmas card makers, photo collage, image resizer, QR generator & puzzles.',
     toolsKeywords: [
       'browser utility tools',
       'free online creative tools',
       'image compressor no upload',
       'photo collage grid maker',
       'Discord timestamp builder',
-      'LinkedIn post formatter',
-      'teacher worksheet studio',
-      'word search puzzle generator',
+      'QR code generator free',
     ],
-    faqTitle: `Frequently Asked Questions (FAQ) — ${SITE_NAME}`,
+    faqTitle: 'Frequently Asked Questions (FAQ)',
     faqDescription:
-      'Answers about ShareTara New Year 2027 card maker, PNG/JPG/PDF/GIF exports, browser privacy, international calendars, and Google AdSense transparency.',
+      'Answers about ShareTara New Year 2027 card maker, PNG/JPG/PDF/GIF exports, browser privacy, and international holidays.',
     faqKeywords: [
       'ShareTara FAQ',
       'free card maker privacy',
       'how to export animated GIF card',
       'international holiday card dates',
-      'browser local image editing',
     ],
-    toolSuffix: 'Free Browser Tool (No Upload)',
-    toolFreeModifier: 'free online tool, no server upload, instant PNG JPG PDF download',
+    toolSuffix: 'Free Browser Tool',
+    toolFreeModifier: 'free online tool, no upload, instant PNG JPG PDF download',
   },
   fr: {
-    homeTitle: `${SITE_NAME} – Studio Créatif International, Cartes 2027 & 46+ Outils Gratuits`,
+    homeTitle: `${SITE_NAME} – Cartes Nouvel An 2027 & Studio Gratuit`,
     homeDescription:
-      'Créez des cartes animées du Nouvel An 2027 et de Noël, modifiez 250+ modèles, réalisez des collages photo, générez des QR codes et utilisez 46+ outils gratuits 100 % privés dans votre navigateur.',
+      'Créez des cartes Bonne Année 2027, Noël & Boxing Day, modifiez 290+ modèles et utilisez 50+ outils navigateur gratuits sans upload.',
     homeKeywords: [
       'ShareTara',
-      'créateur carte de vœux en ligne gratuit',
-      'carte Nouvel An 2027 animée',
-      'carte de Noël personnalisée PDF',
+      'créateur carte bonne année 2027',
+      'carte joyeux noël gratuite PDF',
+      'carte boxing day en ligne',
       'modèles cartes gratuits modifiables',
       'collage photo en ligne sans inscription',
-      'compresseur image navigateur',
       'générateur QR code gratuit',
-      'générateur texte stylé polices Unicode',
-      'créateur pseudo Discord',
-      'outils créatifs navigateur sans upload',
       'télécharger carte PNG JPG PDF GIF',
     ],
-    studioTitle: 'Studio Cartes de Vœux & Design Animé Gratuit',
+    studioTitle: 'Studio Cartes de Vœux & Design Gratuit',
     studioDescription:
-      'Concevez des cartes de vœux animées pour le Nouvel An 2027, Noël, anniversaires et mariages avec 250+ modèles et export PNG, JPG, PDF, GIF et Vidéo.',
+      'Concevez des cartes animées Bonne Année 2027, Noël et anniversaires avec 290+ modèles et export PNG, JPG, PDF ou GIF.',
     studioKeywords: [
       'studio carte de vœux en ligne',
-      'carte animée Nouvel An 2027',
-      'créer carte anniversaire photo gratuit',
+      'carte animée Bonne Année 2027',
+      'carte de Noël avec photo gratuit',
       'export PDF GIF carte vœux',
     ],
-    templatesTitle: '250+ Modèles de Cartes, Invitations & Fêtes Modifiables',
+    templatesTitle: '290+ Modèles de Cartes & Fêtes Gratuits',
     templatesDescription:
-      'Parcourez 250+ modèles personnalisables pour Nouvel An 2027, Noël, Anniversaire, Saint-Valentin, Pâques, Halloween et Mariage.',
+      'Parcourez 290+ modèles gratuits pour Bonne Année 2027, Noël, Boxing Day, Anniversaire, Saint-Valentin et Mariage.',
     templatesKeywords: [
-      'modèles cartes vœux gratuits',
-      'modèles Nouvel An 2027',
-      'carte Noël modifiable PDF',
+      'modèles Bonne Année 2027',
+      'modèles cartes Noël gratuits',
+      'carte vœux modifiable PDF',
       'modèles invitation anniversaire',
     ],
-    festivalsTitle: 'Studio des Fêtes & Jours Fériés Internationaux',
+    festivalsTitle: 'Studio des Fêtes & Calendrier Mondial',
     festivalsDescription:
-      'Comptes à rebours en direct et créateurs de cartes pour France, Canada, États-Unis, Royaume-Uni, Allemagne, Irlande et Australie.',
+      'Comptes à rebours et cartes de vœux pour France, Suisse, Canada, Belgique, USA, Royaume-Uni, Allemagne et Australie.',
     festivalsKeywords: [
       'calendrier fêtes internationales',
-      'jours fériés France Canada Europe',
-      'cartes fêtes de fin d’année',
-      'créateur cartes Noël et Pâques',
+      'cartes Bonne Année 2027',
+      'cartes Noël et 1er Août Suisse',
+      'créateur cartes fêtes gratuit',
     ],
-    toolsTitle: '46+ Outils Créatifs & Utilitaires Gratuits en Ligne',
+    toolsTitle: '50+ Outils Créatifs & Utilitaires Gratuits',
     toolsDescription:
-      'Découvrez 46+ outils locaux sans transfert serveur : cartes de vœux, collage photo, redimensionneur d’image, QR code, polices fantaisie et jeux.',
+      '50+ outils privés sans transfert serveur : cartes de vœux 2027, collage photo, redimensionneur d’image, QR code et jeux.',
     toolsKeywords: [
       'outils en ligne gratuits',
       'collage photo navigateur',
       'redimensionner image sans envoi',
       'générateur QR code WiFi URL',
-      'formateur post LinkedIn',
     ],
-    faqTitle: `Questions Fréquentes (FAQ) — ${SITE_NAME}`,
+    faqTitle: 'Questions Fréquentes (FAQ)',
     faqDescription:
-      'Tout savoir sur le créateur de cartes Nouvel An 2027, l’export GIF/PDF/PNG, la confidentialité locale et les calendriers internationaux.',
+      'Réponses sur nos cartes Bonne Année 2027, l’export GIF/PDF/PNG, la confidentialité locale et les calendriers mondiaux.',
     faqKeywords: [
       'ShareTara FAQ français',
       'confidentialité outil navigateur',
       'exporter carte GIF PDF',
       'cartes vœux gratuites sans filigrane',
     ],
-    toolSuffix: 'Outil Gratuit Sans Envoi Serveur',
+    toolSuffix: 'Outil Gratuit Sans Upload',
     toolFreeModifier: 'outil gratuit en ligne, sans inscription, confidentialité navigateur',
   },
   de: {
-    homeTitle: `${SITE_NAME} – Internationales Kreativ-Studio, Karten 2027 & 46+ Online-Tools`,
+    homeTitle: `${SITE_NAME} – Neujahr 2027 & Grußkarten Studio`,
     homeDescription:
-      'Erstellen Sie animierte Neujahr-2027- & Weihnachtskarten, bearbeiten Sie 250+ Vorlagen, gestalten Sie Fotocollagen und nutzen Sie 46+ kostenlose Browser-Tools ohne Server-Upload.',
+      'Erstellen Sie Neujahr-2027-, Weihnachts- & Boxing-Day-Karten mit 290+ Vorlagen und nutzen Sie 50+ Browser-Tools ohne Upload.',
     homeKeywords: [
       'ShareTara',
-      'Grußkarten kostenlos online gestalten',
-      'Neujahr 2027 Karte animiert',
-      'Weihnachtskarten selbst gestalten PDF',
+      'Frohes Neues Jahr 2027 Karten Generator',
+      'Weihnachtskarten kostenlos gestalten PDF',
+      '2 Weihnachtstag Boxing Day Karte',
       'Fotocollage online erstellen kostenlos',
       'Bilder verkleinern ohne Upload',
       'QR Code Generator kostenlos',
-      'Coole Schriftarten Generator Unicode',
-      'Discord Namen Generator',
-      'editierbare Kartenvorlagen',
-      'Browser Werkzeuge ohne Anmeldung',
       'Karte als PNG JPG PDF GIF speichern',
     ],
-    studioTitle: 'Grußkarten- & Design-Studio – Kostenloser Karten-Editor',
+    studioTitle: 'Grußkarten-Studio & Design-Editor',
     studioDescription:
-      'Gestalten Sie animierte Grußkarten für Neujahr 2027, Weihnachten, Geburtstag und Hochzeit mit 250+ Ebenen-Vorlagen und PNG/JPG/PDF/GIF/Video-Export.',
+      'Gestalten Sie animierte Neujahr-2027-, Weihnachts- & Geburtstagskarten mit 290+ Vorlagen sowie PNG-, PDF- und GIF-Export.',
     studioKeywords: [
       'Karten Studio online',
       'animierte Neujahrskarte 2027',
-      'Geburtstagskarte mit Foto gestalten',
+      'Weihnachtskarte mit Foto gestalten',
       'PDF GIF Karte exportieren',
     ],
-    templatesTitle: '250+ Editierbare Karten-, Einladungs- & Feiertags-Vorlagen',
+    templatesTitle: '290+ Editierbare Kartenvorlagen Gratis',
     templatesDescription:
-      'Entdecken Sie 250+ anpassbare Vorlagen für Neujahr 2027, Weihnachten, Geburtstag, Valentinstag, Ostern, Halloween und Hochzeit.',
+      'Entdecken Sie 290+ Vorlagen für Neujahr 2027, Weihnachten, 2. Weihnachtstag, Geburtstag, Valentinstag und Hochzeit.',
     templatesKeywords: [
-      'Kartenvorlagen kostenlos bearbeiten',
       'Neujahr 2027 Vorlagen',
       'Weihnachtskarten Vorlage PDF',
+      'Kartenvorlagen kostenlos bearbeiten',
       'Einladungskarten Vorlagen gratis',
     ],
-    festivalsTitle: 'Internationales Feiertags- & Festtagskarten-Studio',
+    festivalsTitle: 'Internationales Feiertags-Karten-Studio',
     festivalsDescription:
-      'Live-Countdowns und regionale Kartendesigner für Deutschland, Frankreich, Großbritannien, USA, Kanada, Australien und Irland.',
+      'Live-Countdowns und Kartenvorlagen für Deutschland, Schweiz, Niederlande, Schweden, USA, UK, Kanada und Australien.',
     festivalsKeywords: [
       'Feiertagskalender international',
-      'Feiertage Deutschland Europa USA',
-      'Silvester und Neujahr Karten',
-      'Weihnachten und Ostern Karten',
+      'Silvester Neujahr 2027 Karten',
+      'Weihnachten 1 August Schweiz Karten',
+      'Feiertage Deutschland Europa',
     ],
-    toolsTitle: 'Alle 46+ Kostenlosen Browser- & Kreativ-Tools',
+    toolsTitle: '50+ Kostenlose Browser- & Kreativ-Tools',
     toolsDescription:
-      '46+ datenschutzsichere Browser-Tools: Grußkarten-Editor, Fotocollage, Bildkomprimierung, QR-Code-Generator, Schrift-Tools und Rätsel.',
+      '50+ private Browser-Tools: Neujahr-2027- & Weihnachtskarten, Fotocollage, Bildkomprimierung, QR-Code und Rätsel.',
     toolsKeywords: [
       'kostenlose Online Tools Browser',
       'Bildkompressor ohne Upload',
       'Fotocollage Raster erstellen',
-      'Discord Zeitstempel Generator',
-      'Arbeitsblatt Generator Schule',
+      'QR Code Generator kostenlos',
     ],
-    faqTitle: `Häufig gestellte Fragen (FAQ) — ${SITE_NAME}`,
+    faqTitle: 'Häufig gestellte Fragen (FAQ)',
     faqDescription:
-      'Antworten zu Neujahr-2027-Karten, PNG/JPG/PDF/GIF-Export, lokalem Datenschutz im Browser und internationalen Feiertagen.',
+      'Antworten zu Neujahr-2027- & Weihnachtskarten, PNG/JPG/PDF/GIF-Export, lokalem Datenschutz und Feiertagskalender.',
     faqKeywords: [
       'ShareTara FAQ Deutsch',
       'Datenschutz Browser Tools',
@@ -1473,273 +1455,251 @@ export const SEO_BY_LANG: Record<SupportedLang, LocalizedPageSeo> = {
     toolFreeModifier: 'kostenlos online, kein Server-Upload, sofortiger Download',
   },
   es: {
-    homeTitle: `${SITE_NAME} – Estudio Creativo Internacional, Tarjetas 2027 y 46+ Herramientas`,
+    homeTitle: `${SITE_NAME} – Tarjetas Año Nuevo 2027 y Estudio`,
     homeDescription:
-      'Diseña tarjetas animadas de Año Nuevo 2027 y Navidad, edita 250+ plantillas, crea collages de fotos, genera códigos QR y usa 46+ herramientas web gratis sin subir archivos.',
+      'Crea tarjetas de Feliz Año Nuevo 2027, Navidad y Boxing Day con 290+ plantillas y usa 50+ herramientas gratis sin subir archivos.',
     homeKeywords: [
       'ShareTara',
-      'crear tarjetas de felicitación gratis',
-      'tarjetas Año Nuevo 2027 animadas',
-      'tarjetas de Navidad personalizadas PDF',
+      'tarjetas feliz año nuevo 2027 gratis',
+      'creador tarjetas de navidad PDF',
+      'tarjetas boxing day online',
       'hacer collage de fotos online gratis',
       'redimensionar imágenes sin subir archivos',
       'generador código QR gratis',
-      'generador de letras bonitas Unicode',
-      'generador nombres Discord',
-      'plantillas editables tarjetas',
-      'herramientas online navegador gratis',
       'descargar tarjeta PNG JPG PDF GIF',
     ],
-    studioTitle: 'Estudio de Tarjetas y Diseño — Editor Animado Gratis',
+    studioTitle: 'Estudio de Tarjetas y Diseño Gratis',
     studioDescription:
-      'Crea tarjetas animadas para Año Nuevo 2027, Navidad, cumpleaños y bodas con más de 250 plantillas editables y exportación PNG, JPG, PDF, GIF y Video.',
+      'Diseña tarjetas animadas de Año Nuevo 2027, Navidad y cumpleaños con 290+ plantillas y descarga en PNG, JPG, PDF o GIF.',
     studioKeywords: [
       'estudio tarjetas online',
-      'tarjeta animada Año Nuevo 2027',
-      'tarjeta cumpleaños foto gratis',
+      'tarjeta animada Feliz Año Nuevo 2027',
+      'tarjeta navidad foto gratis',
       'exportar tarjeta PDF GIF',
     ],
-    templatesTitle: '250+ Plantillas Editables de Tarjetas e Invitaciones',
+    templatesTitle: '290+ Plantillas Editables de Tarjetas',
     templatesDescription:
-      'Explora más de 250 plantillas editables para Año Nuevo 2027, Navidad, Cumpleaños, San Valentín, Pascua, Halloween y Bodas.',
+      'Explora 290+ plantillas gratis para Año Nuevo 2027, Navidad, Boxing Day, Cumpleaños, San Valentín, Pascua y Bodas.',
     templatesKeywords: [
-      'plantillas tarjetas editables gratis',
       'plantillas Año Nuevo 2027',
-      'plantillas invitaciones Navidad',
+      'plantillas tarjetas Navidad',
+      'plantillas tarjetas editables gratis',
       'tarjetas imprimibles PDF',
     ],
-    festivalsTitle: 'Estudio Internacional de Festividades y Feriados',
+    festivalsTitle: 'Estudio de Festividades Internacionales',
     festivalsDescription:
-      'Cuentas regresivas en vivo y creadores de tarjetas para EE. UU., Canadá, Reino Unido, Alemania, Francia, Irlanda, Australia y Nueva Zelanda.',
+      'Cuentas regresivas y tarjetas para EE. UU., Canadá, Reino Unido, Suiza, Países Bajos, Suecia, Alemania y Francia.',
     festivalsKeywords: [
       'calendario festivos internacionales',
-      'días festivos Estados Unidos Europa',
-      'creador tarjetas Acción de Gracias',
-      'tarjetas Halloween y Pascua',
+      'tarjetas Año Nuevo 2027',
+      'tarjetas Navidad y Boxing Day',
+      'creador tarjetas festivos',
     ],
-    toolsTitle: 'Todas las 46+ Herramientas Creativas y Utilidades Gratis',
+    toolsTitle: '50+ Herramientas Creativas Gratis Online',
     toolsDescription:
-      'Descubre 46+ herramientas privadas en navegador: creador de tarjetas, collage de fotos, compresor de imagen, QR, fuentes Unicode y juegos.',
+      '50+ herramientas privadas: tarjetas de Año Nuevo 2027 y Navidad, collage de fotos, compresor de imagen, QR y juegos.',
     toolsKeywords: [
       'herramientas web gratis',
       'compresor de imágenes sin servidor',
       'collage de fotos online',
-      'formateador publicaciones LinkedIn',
-      'generador sopas de letras',
+      'generador código QR gratis',
     ],
-    faqTitle: `Preguntas Frecuentes (FAQ) — ${SITE_NAME}`,
+    faqTitle: 'Preguntas Frecuentes (FAQ)',
     faqDescription:
-      'Respuestas sobre el creador de tarjetas Año Nuevo 2027, exportación GIF/PDF/PNG, privacidad local y calendarios internacionales.',
+      'Respuestas sobre tarjetas de Año Nuevo 2027, descarga GIF/PDF/PNG, privacidad en el navegador y calendarios globales.',
     faqKeywords: [
       'ShareTara FAQ español',
       'privacidad herramientas navegador',
       'descargar tarjeta GIF animada',
       'tarjetas digitales sin marca de agua',
     ],
-    toolSuffix: 'Herramienta Gratuita en Navegador',
+    toolSuffix: 'Herramienta Gratis Online',
     toolFreeModifier: 'herramienta gratis online, sin registros, sin subir archivos',
   },
   it: {
-    homeTitle: `${SITE_NAME} – Studio Creativo Internazionale, Biglietti 2027 e 46+ Strumenti`,
+    homeTitle: `${SITE_NAME} – Biglietti Capodanno 2027 e Studio`,
     homeDescription:
-      'Crea biglietti animati di Capodanno 2027 e Natale, modifica 250+ modelli, realizza collage fotografici, genera codici QR e usa 46+ strumenti gratuiti nel browser senza caricamenti.',
+      'Crea biglietti Buon Anno 2027, Natale e Santo Stefano con 290+ modelli e usa 50+ strumenti gratuiti nel browser senza upload.',
     homeKeywords: [
       'ShareTara',
-      'creare biglietti auguri gratis online',
-      'biglietto Capodanno 2027 animato',
-      'biglietti Natale personalizzati PDF',
+      'biglietti buon anno 2027 gratis',
+      'biglietti buon natale personalizzati PDF',
+      'biglietti santo stefano boxing day',
       'collage foto online gratis',
       'ridimensionare immagini senza upload',
       'generatore QR code gratis',
-      'generatore scritte belle Unicode',
-      'generatore nomi Discord',
-      'modelli modificabili biglietti',
-      'strumenti browser senza registrazione',
       'scaricare biglietto PNG JPG PDF GIF',
     ],
-    studioTitle: 'Studio Biglietti d’Auguri e Design — Editor Animato',
+    studioTitle: 'Studio Biglietti d’Auguri Animati Gratis',
     studioDescription:
-      'Crea biglietti d’auguri animati per Capodanno 2027, Natale, compleanni e matrimoni con oltre 250 modelli ed esportazione PNG, JPG, PDF, GIF e Video.',
+      'Crea biglietti animati per Capodanno 2027, Natale e compleanni con 290+ modelli ed esportazione in PNG, JPG, PDF e GIF.',
     studioKeywords: [
       'studio biglietti auguri online',
-      'biglietto animato Capodanno 2027',
-      'crea biglietto compleanno foto',
+      'biglietto animato Buon Anno 2027',
+      'crea biglietto natale foto',
       'esporta biglietto PDF GIF',
     ],
-    templatesTitle: '250+ Modelli Modificabili di Biglietti e Inviti',
+    templatesTitle: '290+ Modelli Biglietti Editabili Gratis',
     templatesDescription:
-      'Sfoglia oltre 250 modelli personalizzabili per Capodanno 2027, Natale, Compleanno, San Valentino, Pasqua, Halloween e Matrimoni.',
+      'Sfoglia 290+ modelli gratuiti per Capodanno 2027, Natale, Santo Stefano, Compleanno, San Valentino e Matrimoni.',
     templatesKeywords: [
-      'modelli biglietti auguri gratis',
       'modelli Capodanno 2027',
       'inviti Natale modificabili PDF',
+      'modelli biglietti auguri gratis',
       'biglietti stampabili gratis',
     ],
-    festivalsTitle: 'Studio Internazionale delle Festività',
+    festivalsTitle: 'Studio Festività e Ricorrenze Mondiali',
     festivalsDescription:
-      'Conto alla rovescia dal vivo e biglietti regionali per Europa, Italia, Francia, Germania, Regno Unito, USA, Canada e Australia.',
+      'Conto alla rovescia e biglietti regionali per Svizzera, Paesi Bassi, Svezia, Italia, Francia, Germania, UK, USA e Canada.',
     festivalsKeywords: [
       'calendario festività internazionali',
-      'feste Europa USA Canada',
-      'biglietti Natale e Pasqua',
+      'biglietti Capodanno 2027',
+      'biglietti Natale e Santo Stefano',
       'creatore biglietti festivi',
     ],
-    toolsTitle: 'Tutti i 46+ Strumenti Creativi e Utility Gratuiti',
+    toolsTitle: '50+ Strumenti Creativi e Utility Gratis',
     toolsDescription:
-      'Oltre 46 strumenti privati nel browser: biglietti d’auguri, collage foto, compressore immagini, QR code, font Unicode e giochi.',
+      'Oltre 50 strumenti privati nel browser: biglietti Capodanno 2027 e Natale, collage foto, compressore immagini e QR code.',
     toolsKeywords: [
       'strumenti creativi online gratis',
       'compressore immagini senza server',
       'collage foto griglia gratis',
-      'formattatore post LinkedIn',
-      'pagine da colorare digitali',
+      'generatore QR code gratis',
     ],
-    faqTitle: `Domande Frequenti (FAQ) — ${SITE_NAME}`,
+    faqTitle: 'Domande Frequenti (FAQ)',
     faqDescription:
-      'Risposte su biglietti di Capodanno 2027, export GIF/PDF/PNG, privacy locale nel browser e trasparenza pubblicitaria.',
+      'Risposte su biglietti Buon Anno 2027, esportazione GIF/PDF/PNG, privacy locale nel browser e festività internazionali.',
     faqKeywords: [
       'ShareTara FAQ italiano',
       'privacy strumenti browser',
       'esportare biglietto GIF animato',
       'biglietti auguri senza filigrana',
     ],
-    toolSuffix: 'Strumento Gratuito nel Browser',
+    toolSuffix: 'Strumento Gratis Online',
     toolFreeModifier: 'strumento online gratis, zero upload, privacy locale',
   },
   pt: {
-    homeTitle: `${SITE_NAME} – Estúdio Criativo Internacional, Cartões 2027 e 46+ Ferramentas`,
+    homeTitle: `${SITE_NAME} – Cartões Ano Novo 2027 e Estúdio`,
     homeDescription:
-      'Crie cartões animados de Ano Novo 2027 e Natal, edite 250+ modelos, faça colagens de fotos, gere QR codes e use 46+ ferramentas grátis direto no navegador sem envio de arquivos.',
+      'Crie cartões Feliz Ano Novo 2027, Natal e Boxing Day com 290+ modelos e use 50+ ferramentas grátis no navegador sem upload.',
     homeKeywords: [
       'ShareTara',
-      'criar cartões personalizados grátis online',
-      'cartão Ano Novo 2027 animado',
-      'cartão de Natal personalizado PDF',
+      'cartão feliz ano novo 2027 grátis',
+      'cartão de natal personalizado PDF',
+      'cartão boxing day online',
       'fazer colagem de fotos online grátis',
       'redimensionar imagem sem upload',
       'gerador QR code grátis',
-      'gerador letras diferentes Unicode',
-      'gerador nomes Discord',
-      'modelos editáveis de cartões',
-      'ferramentas online navegador grátis',
       'baixar cartão PNG JPG PDF GIF',
     ],
-    studioTitle: 'Estúdio de Cartões e Design — Editor Animado Grátis',
+    studioTitle: 'Estúdio de Cartões e Design Animado',
     studioDescription:
-      'Crie cartões animados para Ano Novo 2027, Natal, aniversários e casamentos com mais de 250 modelos editáveis e download PNG, JPG, PDF, GIF e Vídeo.',
+      'Crie cartões animados para Ano Novo 2027, Natal e aniversários com 290+ modelos editáveis e download em PNG, PDF e GIF.',
     studioKeywords: [
       'estúdio cartões online',
-      'cartão animado Ano Novo 2027',
-      'cartão aniversário com foto grátis',
+      'cartão animado Feliz Ano Novo 2027',
+      'cartão natal com foto grátis',
       'exportar cartão PDF GIF',
     ],
-    templatesTitle: '250+ Modelos Editáveis de Cartões e Convites',
+    templatesTitle: '290+ Modelos de Cartões Editáveis Grátis',
     templatesDescription:
-      'Explore mais de 250 modelos personalizáveis para Ano Novo 2027, Natal, Aniversário, Dia dos Namorados, Páscoa, Halloween e Casamento.',
+      'Explore 290+ modelos grátis para Ano Novo 2027, Natal, Boxing Day, Aniversário, Dia dos Namorados e Casamento.',
     templatesKeywords: [
-      'modelos de cartões grátis editáveis',
       'modelos Ano Novo 2027',
       'convites de Natal editáveis PDF',
+      'modelos de cartões grátis editáveis',
       'cartões digitais sem marca d’água',
     ],
-    festivalsTitle: 'Estúdio Internacional de Feriados e Festas',
+    festivalsTitle: 'Estúdio Internacional de Feriados',
     festivalsDescription:
-      'Contagens regressivas ao vivo e criadores de cartões para EUA, Canadá, Reino Unido, Alemanha, França, Irlanda, Austrália e Nova Zelândia.',
+      'Contagens regressivas e cartões para EUA, Canadá, Reino Unido, Suíça, Holanda, Suécia, Alemanha, França e Austrália.',
     festivalsKeywords: [
       'calendário feriados internacionais',
-      'feriados EUA Europa Canadá',
-      'cartões Natal e Ano Novo',
+      'cartões Feliz Ano Novo 2027',
+      'cartões Natal e Boxing Day',
       'criador cartões festivos',
     ],
-    toolsTitle: 'Todas as 46+ Ferramentas Criativas e Utilidades Grátis',
+    toolsTitle: '50+ Ferramentas Criativas Grátis Online',
     toolsDescription:
-      'Mais de 46 ferramentas locais no navegador: criador de cartões, colagem de fotos, compressor de imagem, QR code, fontes Unicode e jogos.',
+      'Mais de 50 ferramentas privadas: cartões de Ano Novo 2027 e Natal, colagem de fotos, compressor de imagem, QR code e jogos.',
     toolsKeywords: [
       'ferramentas web grátis',
       'compressor imagem sem servidor',
       'colagem de fotos grade grátis',
-      'formatador posts LinkedIn',
-      'gerador caça palavras',
+      'gerador QR code grátis',
     ],
-    faqTitle: `Perguntas Frequentes (FAQ) — ${SITE_NAME}`,
+    faqTitle: 'Perguntas Frequentes (FAQ)',
     faqDescription:
-      'Respostas sobre cartões de Ano Novo 2027, exportação GIF/PDF/PNG, privacidade no navegador e calendários internacionais.',
+      'Respostas sobre cartões Feliz Ano Novo 2027, download GIF/PDF/PNG, privacidade no navegador e feriados internacionais.',
     faqKeywords: [
       'ShareTara FAQ português',
       'privacidade ferramentas navegador',
       'baixar cartão GIF animado',
       'cartões grátis sem marca d’água',
     ],
-    toolSuffix: 'Ferramenta Grátis no Navegador',
+    toolSuffix: 'Ferramenta Grátis Online',
     toolFreeModifier: 'ferramenta grátis online, sem cadastro, sem upload',
   },
   id: {
-    homeTitle: `${SITE_NAME} – Studio Kreatif Internasional, Pembuat Kartu Ucapan & 50+ Alat Gratis`,
+    homeTitle: `${SITE_NAME} – Kartu Tahun Baru 2027 & Studio Gratis`,
     homeDescription:
-      'Buat kartu ucapan animasi Tahun Baru 2027, Natal, Idul Fitri, Imlek & festival internasional, edit 290+ templat, buat kolase foto & kode QR gratis 100% privat di browser.',
+      'Buat kartu Tahun Baru 2027, Natal, Boxing Day & Idul Fitri dengan 290+ templat serta 50+ alat browser gratis tanpa unggah.',
     homeKeywords: [
       'ShareTara',
-      'pembuat kartu ucapan online gratis',
-      'kartu ucapan Tahun Baru 2027 animasi',
-      'kartu ucapan Idul Fitri Lebaran gratis',
-      'kartu ucapan Imlek Tahun Baru Cina',
-      'pembuat kartu festival internasional',
+      'kartu ucapan selamat tahun baru 2027',
+      'pembuat kartu ucapan natal gratis',
+      'kartu boxing day 26 desember',
+      'kartu ucapan idul fitri lebaran gratis',
       'kolase foto online tanpa daftar',
-      'kompres ukuran foto tanpa upload',
       'buat kode QR gratis online',
-      'generator tulisan keren Unicode',
-      'pembuat nama Discord keren',
-      'templat kartu ucapan bisa diedit',
       'download kartu PNG JPG PDF GIF gratis',
     ],
-    studioTitle: 'Studio Kartu Ucapan & Desain — Editor Animasi Gratis',
+    studioTitle: 'Studio Kartu Ucapan & Editor Animasi',
     studioDescription:
-      'Desain kartu ucapan animasi Tahun Baru 2027, Natal, Lebaran, Ulang Tahun, dan Pernikahan dengan 290+ templat yang dapat diedit serta ekspor PNG, JPG, PDF, GIF & Video.',
+      'Desain kartu Tahun Baru 2027, Natal, Lebaran & Ulang Tahun dengan 290+ templat siap edit dan ekspor PNG, JPG, PDF, GIF.',
     studioKeywords: [
       'studio kartu ucapan online',
       'kartu animasi Tahun Baru 2027',
-      'buat kartu ulang tahun pakai foto gratis',
-      'kartu ucapan Lebaran Idul Fitri keren',
+      'pembuat kartu ucapan natal pakai foto',
       'ekspor kartu ucapan PDF GIF',
     ],
-    templatesTitle: '290+ Templat Kartu Ucapan, Undangan & Festival Bisa Diedit',
+    templatesTitle: '290+ Templat Kartu Ucapan Siap Edit',
     templatesDescription:
-      'Jelajahi 290+ templat siap edit untuk Tahun Baru 2027, Natal, Idul Fitri, Imlek, Ulang Tahun, Valentine, Halloween, Paskah, dan Pernikahan.',
+      'Jelajahi 290+ templat gratis untuk Tahun Baru 2027, Natal, Boxing Day, Idul Fitri, Imlek, Ulang Tahun & Pernikahan.',
     templatesKeywords: [
-      'templat kartu ucapan gratis',
       'templat Tahun Baru 2027',
       'desain kartu Natal dan Lebaran PDF',
+      'templat kartu ucapan gratis',
       'templat undangan pernikahan digital',
     ],
-    festivalsTitle: 'Studio Festival & Hari Raya Internasional + Pembuat Kartu',
+    festivalsTitle: 'Studio Festival & Hari Raya Dunia',
     festivalsDescription:
-      'Hitung mundur hari besar, ucapan salam siap pakai, dan pembuat kartu untuk Indonesia, AS, Kanada, Inggris, Australia, Selandia Baru, Irlandia, Jerman & Prancis.',
+      'Hitung mundur, ucapan salam & pembuat kartu untuk Indonesia, Swiss, Belanda, Swedia, AS, Inggris, Kanada & Australia.',
     festivalsKeywords: [
       'kalender festival internasional 2027',
-      'hari libur nasional Indonesia dan dunia',
-      'pembuat kartu festival internasional',
-      'ucapan Idul Fitri Natal Tahun Baru',
+      'kartu ucapan tahun baru 2027',
+      'pembuat kartu natal dan lebaran',
+      'ucapan festival dunia gratis',
     ],
-    toolsTitle: 'Semua 50+ Alat Kreatif & Utilitas Browser Gratis',
+    toolsTitle: '50+ Alat Kreatif & Utilitas Browser Gratis',
     toolsDescription:
-      'Gunakan 50+ alat privat di browser: pembuat kartu ucapan, kolase foto, pengubah ukuran gambar, kode QR, font Unicode, dan lembar kerja guru.',
+      '50+ alat privat di browser: pembuat kartu Tahun Baru 2027 & Natal, kolase foto, kompresor gambar, QR code & lembar kerja.',
     toolsKeywords: [
       'alat online gratis tanpa upload',
       'kompres foto JPG PNG lokal',
       'pembuat kolase foto grid',
       'pembuat barcode QR code WiFi URL',
-      'generator teka teki kata',
     ],
-    faqTitle: `Pertanyaan yang Sering Diajukan (FAQ) — ${SITE_NAME}`,
+    faqTitle: 'Pertanyaan Umum (FAQ)',
     faqDescription:
-      'Jawaban mengenai pembuat kartu Tahun Baru 2027, ekspor GIF/PDF/PNG, privasi lokal browser, dan kalender festival internasional.',
+      'Jawaban seputar kartu Tahun Baru 2027, ekspor GIF/PDF/PNG, privasi lokal browser, dan kalender festival internasional.',
     faqKeywords: [
       'ShareTara FAQ Indonesia',
       'privasi editor foto browser',
       'cara download kartu GIF animasi',
       'kartu ucapan gratis tanpa watermark',
     ],
-    toolSuffix: 'Alat Browser Gratis Tanpa Upload',
+    toolSuffix: 'Alat Browser Gratis',
     toolFreeModifier: 'alat gratis online, tanpa daftar, privasi penuh di browser',
   },
 };
@@ -1753,6 +1713,50 @@ const TOOL_TITLE_PREFIX: Record<SupportedLang, string> = {
   pt: 'Grátis online:',
   id: 'Gratis online:',
 };
+
+/**
+ * Ensures page title (before `| ShareTara` 12-char template) stays <= 46 chars
+ * so the rendered <title> never exceeds 58 chars and avoids truncation on Google & Bing.
+ */
+export function fitSerpTitle(raw: string, maxLen = 46): string {
+  const clean = raw.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+
+  // Try splitting cleanly at em-dash / en-dash / colon if first segment fits cleanly
+  for (const sep of [' — ', ' – ', ' - ', ': ']) {
+    const idx = clean.indexOf(sep);
+    if (idx >= 18 && idx <= maxLen) {
+      return clean.slice(0, idx).trim();
+    }
+  }
+
+  // Strip parenthetical suffix if present
+  const noParen = clean.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  if (noParen.length <= maxLen) return noParen;
+
+  const sliced = noParen.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const cut = lastSpace >= 20 ? sliced.slice(0, lastSpace) : sliced;
+  return cut.replace(/[\s,–—-]+$/, '').trim();
+}
+
+/**
+ * Ensures meta description stays <= 146 chars at a clean word or sentence boundary
+ * so search snippets never break mid-word on Google or Bing.
+ */
+export function fitSerpDescription(raw: string, maxLen = 146): string {
+  const clean = raw.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastPeriod = sliced.lastIndexOf('. ');
+  if (lastPeriod >= 95) {
+    return clean.slice(0, lastPeriod + 1).trim();
+  }
+  const lastSpace = sliced.lastIndexOf(' ');
+  const cut = lastSpace >= 80 ? sliced.slice(0, lastSpace) : sliced;
+  return `${cut.replace(/[\s.,;:\-–]+$/, '')}.`;
+}
 
 export function localizedPath(basePath: string, lang: SupportedLang): string {
   const clean = basePath.startsWith('/') ? basePath : `/${basePath}`;
@@ -1808,8 +1812,8 @@ export function buildToolLocalizedSeo(tool: ToolDefinition, lang: SupportedLang)
       name: meta.name,
       categoryLabel: meta.categoryLabel,
       shortDescription: meta.shortDescription,
-      title: meta.seoTitle,
-      description: meta.seoDescription,
+      title: fitSerpTitle(meta.seoTitle),
+      description: fitSerpDescription(meta.seoDescription),
       keywords: Array.from(
         new Set([
           ...meta.keywords,
@@ -1836,8 +1840,8 @@ export function buildToolLocalizedSeo(tool: ToolDefinition, lang: SupportedLang)
     name: meta.name,
     categoryLabel: meta.categoryLabel,
     shortDescription: meta.shortDescription,
-    title: meta.seoTitle,
-    description: meta.seoDescription,
+    title: fitSerpTitle(meta.seoTitle),
+    description: fitSerpDescription(meta.seoDescription),
     keywords,
   };
 }

@@ -4,7 +4,7 @@ import { ContactForm } from '@/components/contact-form';
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: `Contact ${SITE_NAME} — Support, Feedback & Template Requests`,
+  title: 'Contact Support & Template Feedback',
   description: `Get in touch with the ${SITE_NAME} team for bug reports, international holiday requests, accessibility feedback, or partnership inquiries.`,
   alternates: {
     canonical: `${SITE_URL}/contact`,

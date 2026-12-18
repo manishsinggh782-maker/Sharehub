@@ -3,8 +3,8 @@ import { LegalPageLayout } from '@/components/legal-page-layout';
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: `Privacy Policy — ${SITE_NAME}`,
-  description: `Read ${SITE_NAME}'s Google AdSense compliant privacy policy. Creative editing runs 100% locally in your browser without file uploads, with clear cookie and opt-out controls.`,
+  title: 'Privacy Policy',
+  description: `Read ${SITE_NAME}'s AdSense-compliant privacy policy. Creative editing runs locally in your browser without file uploads.`,
   alternates: {
     canonical: `${SITE_URL}/privacy-policy`,
   },

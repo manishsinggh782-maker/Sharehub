@@ -5,11 +5,27 @@ import { INTERNATIONAL_HOLIDAYS } from '@/data/holidays';
 import { isSupportedLang, SUPPORTED_LANGUAGES } from '@/lib/i18n';
 import { buildFestivalMetadata, FestivalDetailView } from '@/components/festivals/festival-detail-view';
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 86400;
+
+const PRIORITY_SLUGS = new Set(
+  INTERNATIONAL_HOLIDAYS.filter(
+    (h) =>
+      h.toolSlug === 'new-year-card-maker' ||
+      h.toolSlug === 'christmas-card-maker' ||
+      h.toolSlug === 'boxing-day-card-maker' ||
+      h.country === 'CH' ||
+      h.country === 'NL' ||
+      h.country === 'SE'
+  ).map((h) => h.id)
+);
 
 export function generateStaticParams() {
   return SUPPORTED_LANGUAGES.flatMap((lang) =>
-    INTERNATIONAL_HOLIDAYS.map((h) => ({ lang, slug: h.id }))
+    INTERNATIONAL_HOLIDAYS.filter((h) => PRIORITY_SLUGS.has(h.id)).map((h) => ({
+      lang,
+      slug: h.id,
+    }))
   );
 }
 

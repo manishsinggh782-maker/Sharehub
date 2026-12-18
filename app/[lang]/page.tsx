@@ -34,7 +34,9 @@ export async function generateMetadata({
   }
 
   return {
-    title: seo.homeTitle,
+    title: {
+      absolute: seo.homeTitle,
+    },
     description: seo.homeDescription,
     keywords: seo.homeKeywords,
     alternates: {

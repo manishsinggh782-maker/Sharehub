@@ -131,9 +131,9 @@ export const DESIGN_TOOLS: ToolDefinition[] = [
     'Christmas',
     {
       popular: true,
-      seoTitle: 'Christmas Card Maker – Free Printable & Digital Holiday Cards',
+      seoTitle: 'Christmas Day Greeting Card Maker Free',
       seoDescription:
-        'Create custom Christmas greeting cards with your family photos, festive typography, and 40 editable templates. Download PNG, JPG, or PDF privately.',
+        'Create custom Merry Christmas photo cards & wishes with 40 editable templates. Free PNG, JPG, PDF & GIF download.',
       about: [
         'ShareTara’s Christmas Card Maker gives families across the United States, Canada, the UK, Ireland, Australia, New Zealand, Germany, and France an effortless way to craft print-ready and digital holiday greetings.',
         'Choose from 40 curated Christmas layouts spanning Nordic minimalism, classic crimson velvet, evergreen gold, and modern photo-spotlight frames. Every text block, border, snowflake motif, and photo slot can be repositioned or customized right in your browser.',
@@ -201,9 +201,9 @@ export const DESIGN_TOOLS: ToolDefinition[] = [
     'New Year',
     {
       popular: true,
-      seoTitle: 'New Year Card Maker – Custom 2027 Celebration Cards',
+      seoTitle: 'Happy New Year 2027 Greeting Card Maker',
       seoDescription:
-        'Design New Year’s Eve invitations and Happy New Year greeting cards with 25 editable templates. Download PNG, PDF, or animated GIF locally.',
+        'Make Happy New Year 2027 greeting cards, countdown invites & animated GIFs with 25 editable gold templates. Free PNG & PDF.',
       about: [
         'Welcome the coming year with crisp, celebratory greeting cards and New Year’s Eve party invitations designed for international audiences.',
         'Whether you are hosting a Hogmanay gathering in Edinburgh, a harbor fireworks watch party in Sydney, or sending client appreciation cards in Toronto or New York, our 25 New Year layouts give you instant editorial polish.',
@@ -270,9 +270,9 @@ export const DESIGN_TOOLS: ToolDefinition[] = [
     'Boxing Day',
     {
       recentlyAdded: true,
-      seoTitle: 'Boxing Day Card Maker – UK, Canada, Australia & NZ Cards',
+      seoTitle: 'Boxing Day Greeting Card Maker Online',
       seoDescription:
-        'Create custom Boxing Day cards, December 26 family gathering invites, and retail graphics with 15 editable templates.',
+        'Create free Boxing Day cards & Dec 26 family or sports invites for UK, Canada, Australia & NZ with 15 editable templates.',
       about: [
         'Built specifically for communities across the United Kingdom, Canada, Australia, New Zealand, and Ireland (St. Stephen’s Day), our Boxing Day Card Maker celebrates the relaxed warmth of December 26.',
         'From cozy British racing-green fireplace themes to bright coastal Australian summer palettes, each of the 15 templates can be tailored for family visits, sporting watch parties, or post-Christmas retail greetings.',
@@ -818,9 +818,9 @@ export const DESIGN_TOOLS: ToolDefinition[] = [
     {
       popular: true,
       recentlyAdded: true,
-      seoTitle: 'International Festival Card Maker – Free Global Holiday Cards & Wishes',
+      seoTitle: 'International Festival Card Maker Free',
       seoDescription:
-        'Create personalized greeting cards for international festivals, national days, Bastille Day, Canada Day, Australia Day, German Unity Day, and Indonesia Independence Day with ready greetings and 15 templates.',
+        'Design custom cards for global national days and cultural festivals with 20 editable templates and PNG, PDF & GIF export.',
       about: [
         'ShareTara’s International Festival Card Maker brings together 15 multi-layer editable templates and pre-written greetings for major public holidays and cultural celebrations around the world—including the US, Canada, UK, Ireland, Australia, New Zealand, Germany, France, and Indonesia.',
         'Pick a celebration template, insert an authentic local or international greeting in one click from the Wishes tab, upload your community or family photo, and export lossless PNG, JPG, printable PDF, animated celebration GIF, or video.',

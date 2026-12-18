@@ -4,8 +4,8 @@ import { LegalPageLayout } from '@/components/legal-page-layout';
 import { INTERNATIONAL_COUNTRIES, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: `About ${SITE_NAME} — International Creative Studio & Utility Tools`,
-  description: `Learn about ${SITE_NAME} (${SITE_TAGLINE}): an international browser-based greeting card studio, festival calendar, and 46+ privacy-first utility tools.`,
+  title: 'About Us — Creative Studio & Utility Tools',
+  description: `Learn about ${SITE_NAME} (${SITE_TAGLINE}): an international browser greeting card studio, festival calendar & 50+ privacy-first tools.`,
   alternates: {
     canonical: `${SITE_URL}/about`,
   },

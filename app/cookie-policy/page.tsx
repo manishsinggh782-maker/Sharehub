@@ -3,8 +3,8 @@ import { LegalPageLayout } from '@/components/legal-page-layout';
 import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: `Cookie Policy — ${SITE_NAME}`,
-  description: `Understand how ${SITE_NAME} uses local browser storage for your drafts and manages third-party Google AdSense advertising cookies with clear opt-out controls.`,
+  title: 'Cookie Policy',
+  description: `Understand how ${SITE_NAME} uses local browser storage for your drafts and manages third-party advertising cookies.`,
   alternates: {
     canonical: `${SITE_URL}/cookie-policy`,
   },
