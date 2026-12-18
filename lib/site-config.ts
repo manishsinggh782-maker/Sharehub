@@ -3,6 +3,10 @@ export const SITE_NAME = 'ShareTara';
 export const SITE_TAGLINE = 'Create. Customize. Share.';
 export const SITE_DESCRIPTION =
   'Create Happy New Year 2027, Christmas & festival greeting cards plus 50+ free browser-private creative tools with PNG & PDF export.';
+export const ADSENSE_PUBLISHER_ID = 'pub-4129411618696895';
+export const ADSENSE_CLIENT =
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || `ca-${ADSENSE_PUBLISHER_ID}`;
+export const ADSENSE_SLOT = process.env.NEXT_PUBLIC_ADSENSE_SLOT?.trim() || '9551281171';
 
 export interface CountryInfo {
   code: 'US' | 'CA' | 'GB' | 'AU' | 'NZ' | 'IE' | 'DE' | 'FR' | 'ID' | 'CH' | 'NL' | 'SE';

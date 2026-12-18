@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
 import { BrandLogo } from '@/components/brand-logo';
+import { GdprBadge } from '@/components/gdpr-badge';
 import { useLanguage } from '@/components/language-provider';
 import { LANGUAGE_LIST, localizedPath } from '@/lib/i18n';
 import { INTERNATIONAL_COUNTRIES, LEGAL_LINKS, SITE_TAGLINE } from '@/lib/site-config';
@@ -163,8 +164,13 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center dark:border-slate-800 dark:text-slate-400">
-          <p>© {currentYear} ShareTara (www.sharetara.pdftara.com). {t.footer.rightsReserved}</p>
-          <p>{t.footer.zeroUploads}</p>
+          <div className="space-y-1">
+            <p>© {currentYear} ShareTara (www.sharetara.pdftara.com). {t.footer.rightsReserved}</p>
+            <p>{t.footer.zeroUploads}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <GdprBadge />
+          </div>
         </div>
       </div>
     </footer>
