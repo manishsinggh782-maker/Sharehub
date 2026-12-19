@@ -218,6 +218,13 @@ export const IT_TOOL_SEO: Record<string, LocalizedToolEntry> = {
     shortDescription: 'Cerca, filtra e copia in un clic centinaia di emoji con codici Unicode.',
     keywords: ['emoji copia e incolla', 'ricerca emoji online', 'tastiera emoji web', 'codici unicode emoji'],
   },
+  'bold-text-generator': {
+    name: 'Generatore di Testo in Grassetto',
+    seoTitle: 'Testo in Grassetto Copia e Incolla',
+    seoDescription: 'Trasforma il testo in grassetto, corsivo e grassetto corsivo Unicode. Copia e incolla gratis su LinkedIn, Instagram e X.',
+    shortDescription: 'Crea testo in grassetto, corsivo e sottolineato pronto da copiare.',
+    keywords: ['testo in grassetto copia e incolla', 'generatore grassetto linkedin', 'corsivo instagram copia incolla', 'font grassetto unicode'],
+  },
   'fancy-text-generator': {
     name: 'Generatore di Scritte Particolari',
     seoTitle: 'Generatore Font e Scritte Particolari Unicode Copia e Incolla',
@@ -571,6 +578,13 @@ export const PT_TOOL_SEO: Record<string, LocalizedToolEntry> = {
     shortDescription: 'Pesquise, filtre e copie em um clique centenas de emojis Unicode.',
     keywords: ['emojis para copiar e colar', 'buscador de emojis', 'teclado emoji online', 'códigos unicode emoji'],
   },
+  'bold-text-generator': {
+    name: 'Gerador de Texto em Negrito',
+    seoTitle: 'Texto em Negrito Copiar e Colar Grátis',
+    seoDescription: 'Converta texto normal em negrito, itálico e negrito itálico Unicode. Copie e cole grátis no LinkedIn, Instagram e X.',
+    shortDescription: 'Crie texto em negrito, itálico e sublinhado pronto para copiar e colar.',
+    keywords: ['gerador de texto em negrito', 'letras em negrito copiar e colar', 'gerador de texto itálico', 'negrito linkedin instagram'],
+  },
   'fancy-text-generator': {
     name: 'Gerador de Letras Diferentes',
     seoTitle: 'Gerador de Fontes e Letras Diferentes Unicode Copiar e Colar',
@@ -923,6 +937,13 @@ export const ID_TOOL_SEO: Record<string, LocalizedToolEntry> = {
     seoDescription: 'Cari, saring per kategori, dan salin ratusan emoji dalam satu klik lengkap dengan titik kode Unicode dan pratinjau ukuran besar.',
     shortDescription: 'Cari, saring, dan salin ratusan emoji Unicode dalam satu klik.',
     keywords: ['emoji salin dan tempel', 'cari emoji online', 'papan emoji web', 'daftar simbol emoji'],
+  },
+  'bold-text-generator': {
+    name: 'Generator Tulisan Tebal (Bold)',
+    seoTitle: 'Tulisan Tebal (Bold) Salin & Tempel',
+    seoDescription: 'Ubah teks biasa jadi huruf tebal (bold), miring (italic) & bergaris bawah Unicode. Salin gratis untuk LinkedIn, IG & X.',
+    shortDescription: 'Buat tulisan tebal, miring, dan bold italic siap salin untuk IG & LinkedIn.',
+    keywords: ['generator tulisan tebal', 'huruf bold salin tempel', 'font miring italic instagram', 'teks tebal linkedin', 'generator font keren'],
   },
   'fancy-text-generator': {
     name: 'Generator Tulisan & Font Keren',

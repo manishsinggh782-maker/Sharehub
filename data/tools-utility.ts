@@ -68,6 +68,74 @@ export const UTILITY_TOOLS: ToolDefinition[] = [
   },
 
   {
+    slug: 'bold-text-generator',
+    name: 'Bold Text Generator',
+    shortDescription: 'Generate copy-and-paste bold, italic & bold-italic Unicode fonts with live LinkedIn & Instagram previews.',
+    category: 'text-formatting',
+    categoryLabel: 'Text & Social Formatting',
+    iconName: 'Type',
+    mode: 'utility',
+    popular: true,
+    recentlyAdded: true,
+    seoTitle: 'Bold Text Generator – Copy & Paste Fonts',
+    seoDescription:
+      'Convert plain text to bold, italic & bold italic Unicode fonts. Copy & paste for LinkedIn, Instagram, X & Discord free.',
+    about: [
+      'ShareTara’s Bold Text Generator converts everyday text into crisp, copy-and-paste Unicode bold, italic, bold-italic, underlined, strikethrough, and boxed styles that actually render inside LinkedIn posts, Instagram bios, X threads, Facebook captions, Discord display names, and WhatsApp messages.',
+      'Unlike basic font converters, you can highlight individual words directly inside the composer to mix normal, bold, italic, and underlined text in a single block—and preview the exact result inside live LinkedIn, Instagram Bio, and X mockups before you copy.',
+    ],
+    howToUseIntro: 'Create mixed bold and italic copy-and-paste text in seconds.',
+    steps: [
+      'Type or paste your message into the composer—or click a quick preset like LinkedIn Hook or Instagram Bio.',
+      'Optional: highlight specific words and tap Bold, Italic, B+I, Underline, or Strike in the toolbar to mix formatting.',
+      'Browse 26 Unicode font styles filtered by Bold, Bold Italic, Italic, Underline & Strike, or Boxed & Framed.',
+      'Tap Preview to inspect your text inside a realistic LinkedIn, Instagram Bio, or X card.',
+      'Click Copy (or Copy All / Download TXT) and paste directly into any social app or chat.',
+    ],
+    features: [
+      '26 copy-and-paste Unicode bold, italic, bold-italic, double-struck, fraktur, boxed & framed styles',
+      'Inline mixed-word formatter to bold or italicize selected words inside one paragraph',
+      'Live LinkedIn Post, Instagram Bio (150-char meter), and X Post previews',
+      'Browser-saved Favorite styles, Recent Copies tray, Copy All & TXT download',
+    ],
+    useCases: [
+      'Highlighting opening hooks and key takeaways inside LinkedIn posts',
+      'Making bold, clean Instagram bios and TikTok display names that stand out',
+      'Formatting bold italic emphasis inside X threads, Facebook posts & comments',
+      'Creating underlined section headers and crossed-out sale prices in chats',
+    ],
+    examples: [
+      'Bold Sans for LinkedIn hook: "𝗦𝘁𝗼𝗽 𝘀𝗰𝗿𝗼𝗹𝗹𝗶𝗻𝗴 — 𝟯 𝗹𝗲𝘀𝘀𝗼𝗻𝘀 𝗳𝗼𝗿 𝟮𝟬𝟮𝟳"',
+      'Bold Italic Sans emphasis: "𝘽𝙤𝙡𝙙 𝙄𝙩𝙖𝙡𝙞𝙘 𝙃𝙚𝙖𝙙𝙡𝙞𝙣𝙚"',
+      'Bold + Strikethrough promo: "𝗕̶$̶𝟰̶𝟵̶ → 𝗕𝗼𝗹𝗱 $𝟮𝟵 𝗢𝗻𝗹𝘆"',
+    ],
+    faqs: [
+      {
+        question: 'How does a bold text generator copy and paste work without HTML?',
+        answer: 'It swaps standard ASCII letters with official Mathematical Alphanumeric Unicode characters (like 𝗦, 𝐁, 𝘽) that platforms treat as regular text, so bold formatting survives pasting anywhere.',
+      },
+      {
+        question: 'Does this bold text generator work on LinkedIn and Instagram?',
+        answer: 'Yes. Bold Sans, Bold Serif, Italic Sans, and Bold Italic paste cleanly into LinkedIn posts, comments, headlines, Instagram bios, captions, X, Facebook, TikTok, and Discord.',
+      },
+      {
+        question: 'Can I make only certain words bold instead of the whole sentence?',
+        answer: 'Yes. Highlight any word or phrase in the input composer and click Bold, Italic, B+I, Underline, or Strike in the inline toolbar—or click Plain to reset it.',
+      },
+      {
+        question: 'Is there an italic text generator included too?',
+        answer: 'Yes. Switch to the Italic or Bold Italic tabs to generate Italic Sans, Italic Serif, Calligraphy Italic, Bold Italic Sans, Bold Italic Serif, and Bold Cursive Script.',
+      },
+      {
+        question: 'Are bold Unicode fonts good for accessibility and SEO?',
+        answer: 'Use Unicode bold sparingly for headlines or short accents—screen readers read mathematical symbols differently, so keep body paragraphs and website headings in regular text.',
+      },
+    ],
+    privacyNote: 'Every text conversion, favorite style, and recent copy stays 100% inside your browser.',
+    relatedToolSlugs: ['fancy-text-generator', 'linkedin-post-formatter', 'instagram-bio-maker', 'symbol-copy-and-paste'],
+  },
+
+  {
     slug: 'fancy-text-generator',
     name: 'Fancy Text Generator',
     shortDescription: 'Transform normal text into 16+ copy-ready Unicode serif, script, bold, and monospace styles.',
@@ -130,7 +198,7 @@ export const UTILITY_TOOLS: ToolDefinition[] = [
       },
     ],
     privacyNote: 'All Unicode text conversion happens locally in your browser.',
-    relatedToolSlugs: ['instagram-bio-maker', 'linkedin-post-formatter', 'gaming-nickname-generator', 'symbol-copy-and-paste'],
+    relatedToolSlugs: ['bold-text-generator', 'instagram-bio-maker', 'linkedin-post-formatter', 'gaming-nickname-generator'],
   },
 
   {
@@ -195,7 +263,7 @@ export const UTILITY_TOOLS: ToolDefinition[] = [
       },
     ],
     privacyNote: 'Your profile drafts remain strictly in browser memory.',
-    relatedToolSlugs: ['fancy-text-generator', 'invisible-text-generator', 'instagram-story-maker', 'symbol-copy-and-paste'],
+    relatedToolSlugs: ['bold-text-generator', 'fancy-text-generator', 'invisible-text-generator', 'instagram-story-maker'],
   },
 
   {

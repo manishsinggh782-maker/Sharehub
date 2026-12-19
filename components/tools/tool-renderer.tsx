@@ -15,6 +15,7 @@ import {
   SymbolCopyTool,
   XFormatterTool,
 } from '@/components/tools/text-social-tools';
+import { BoldTextGeneratorTool } from '@/components/tools/bold-text-tool';
 import {
   DigitalColoringBookTool,
   GamingNicknameTool,
@@ -69,6 +70,8 @@ export function ToolRenderer({
   switch (tool.slug) {
     case 'emoji-explorer':
       return <EmojiExplorerTool />;
+    case 'bold-text-generator':
+      return <BoldTextGeneratorTool />;
     case 'fancy-text-generator':
       return <FancyTextTool />;
     case 'instagram-bio-maker':

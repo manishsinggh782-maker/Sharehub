@@ -90,6 +90,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href={localizedPath('/tools/bold-text-generator', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  Bold Text Generator
+                </Link>
+              </li>
+              <li>
                 <Link href={localizedPath('/tools/fancy-text-generator', lang)} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   Fancy Text Generator
                 </Link>

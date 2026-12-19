@@ -31,6 +31,28 @@ export interface ResolvedToolLocalization {
 }
 
 const EN_SEASONAL_KEYWORDS: Record<string, string[]> = {
+  'bold-text-generator': [
+    'bold text generator',
+    'bold text generator copy and paste',
+    'italic text generator',
+    'bold text generator linkedin',
+    'bold text generator instagram',
+    'bold text font',
+    'bold italic text generator',
+    'bold text',
+    'text generator',
+    'font generator',
+    'fancy text generator',
+    'underline text generator copy and paste',
+  ],
+  'fancy-text-generator': [
+    'fancy text generator',
+    'font generator',
+    'text generator copy and paste',
+    'bold text generator',
+    'italic text generator',
+    'stylish font copy and paste',
+  ],
   'new-year-card-maker': [
     'Happy New Year 2027 greeting card maker',
     'Happy New Year 2027 card maker free',

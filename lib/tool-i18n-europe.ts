@@ -287,6 +287,13 @@ export const FR_TOOL_SEO: Record<string, LocalizedToolEntry> = {
     shortDescription: 'Recherchez, filtrez et copiez en un clic des centaines d’émojis Unicode.',
     keywords: ['émojis copier coller', 'clavier emoji en ligne', 'recherche emoji unicode', 'copier emoji rapide'],
   },
+  'bold-text-generator': {
+    name: 'Générateur de Texte en Gras',
+    seoTitle: 'Texte en Gras Copier-Coller — Générateur',
+    seoDescription: 'Convertissez votre texte en gras, italique et gras italique Unicode. Copier-coller gratuit pour LinkedIn, Instagram et X.',
+    shortDescription: 'Créez du texte en gras, italique et souligné prêt à copier pour LinkedIn et Instagram.',
+    keywords: ['texte en gras copier coller', 'générateur texte en gras linkedin', 'texte italique instagram', 'police gras unicode', 'générateur de police'],
+  },
   'fancy-text-generator': {
     name: 'Générateur de Polices & Texte Stylé',
     seoTitle: 'Générateur de Texte Stylé & Polices Unicode Copier-Coller',
@@ -640,6 +647,13 @@ export const DE_TOOL_SEO: Record<string, LocalizedToolEntry> = {
     shortDescription: 'Hunderte Emojis nach Thema suchen, filtern und per Klick kopieren.',
     keywords: ['emojis kopieren und einfügen', 'emoji suche online', 'unicode emoji liste', 'emoji tastatur web'],
   },
+  'bold-text-generator': {
+    name: 'Fette Schrift Generator',
+    seoTitle: 'Fette Schrift Generator — Copy & Paste',
+    seoDescription: 'Erstellen Sie fett, kursiv & fett-kursive Unicode-Schriften zum Kopieren für LinkedIn, Instagram, X und Discord.',
+    shortDescription: 'Text sofort in fette, kursive & unterstrichene Unicode-Schriften umwandeln.',
+    keywords: ['fette schrift generator', 'text fett kopieren und einfügen', 'kursive schrift generator', 'linkedin fett schreiben', 'instagram schrift fett'],
+  },
   'fancy-text-generator': {
     name: 'Schriftgenerator & Coole Schriften',
     seoTitle: 'Schriftgenerator für Instagram & Discord — Unicode Copy & Paste',
@@ -992,6 +1006,13 @@ export const ES_TOOL_SEO: Record<string, LocalizedToolEntry> = {
     seoDescription: 'Busca, filtra por categoría y copia con un clic cientos de emojis con su código Unicode y vista previa instantánea.',
     shortDescription: 'Busca, filtra y copia con un clic cientos de emojis con datos Unicode.',
     keywords: ['emojis para copiar y pegar', 'buscador de emojis', 'teclado emoji online', 'códigos unicode emoji'],
+  },
+  'bold-text-generator': {
+    name: 'Generador de Letras en Negrita',
+    seoTitle: 'Texto en Negrita Copiar y Pegar Gratis',
+    seoDescription: 'Convierte texto normal a negrita, cursiva y negrita cursiva Unicode. Copia y pega gratis en LinkedIn, Instagram y X.',
+    shortDescription: 'Crea texto en negrita, cursiva y subrayado listo para copiar en redes.',
+    keywords: ['generador texto en negrita', 'letras en negrita copiar y pegar', 'generador de cursiva', 'negrita linkedin instagram', 'conversor fuentes'],
   },
   'fancy-text-generator': {
     name: 'Generador de Letras Raras y Bonitas',
