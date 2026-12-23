@@ -103,6 +103,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ];
     }),
 
+    // Dedicated high-intent guide pages
+    {
+      url: `${SITE_URL}/cm-kamal-yojana-2026`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+
     // Policy & info pages
     ...LEGAL_LINKS.filter((link) => !hubSet.has(link.href)).map((link) => ({
       url: `${SITE_URL}${link.href}`,

@@ -133,6 +133,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/cm-kamal-yojana-2026"
+                  className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                >
+                  CM Kamal Yojana 2026
+                </Link>
+              </li>
             </ul>
             <div className="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800/70 space-y-3">
               <div>
