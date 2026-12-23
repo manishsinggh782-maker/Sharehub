@@ -49,6 +49,7 @@ export function SiteHeader() {
     { label: t.nav.studio, href: '/studio' },
     { label: t.nav.templates, href: '/templates' },
     { label: t.nav.festivals, href: '/festivals' },
+    { label: 'CM Kamal 2026', href: '/cm-kamal-yojana-2026' },
     { label: t.nav.faq, href: '/faq' },
     { label: t.nav.about, href: '/about' },
   ];
@@ -84,11 +85,11 @@ export function SiteHeader() {
     href === '/' ? basePathname === '/' : basePathname.startsWith(href);
 
   const navTarget = (href: string) =>
-    href === '/about' ? '/about' : localizedPath(href, lang);
+    href === '/about' || href === '/cm-kamal-yojana-2026' ? href : localizedPath(href, lang);
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0b0d14]/95">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 sm:gap-6 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Brand Wordmark */}
         <Link
           href={homeHref}
@@ -99,7 +100,7 @@ export function SiteHeader() {
         </Link>
 
         {/* Zone 2: Single-line navigation links */}
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5">
           {navItems.map((item) => {
             const active = isNavItemActive(item.href);
             return (

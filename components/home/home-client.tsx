@@ -32,6 +32,7 @@ import { useLanguage } from '@/components/language-provider';
 import { ToolCard } from '@/components/tool-card';
 import { TemplateThumbnail } from '@/components/studio/template-thumbnail';
 import { AdBanner } from '@/components/ad-banner';
+import { CmKamalFeaturedCard } from '@/components/cm-kamal-featured-card';
 import { cn } from '@/lib/utils';
 
 const SSR_SAFE_BASELINE_DATE = new Date(2026, 11, 17);
@@ -59,6 +60,19 @@ const HOME_FAQS = [
   },
 ];
 
+const CM_KAMAL_SEARCH_TOKENS = [
+  'cm kamal',
+  'kamal',
+  'yojana',
+  'yojna',
+  'mahila',
+  'atmanirbhar',
+  'up scheme',
+  '20000',
+  'official website',
+  'eligibility',
+];
+
 export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
   const { lang, setLang, t: contextCopy } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
@@ -84,6 +98,12 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
 
   const popularTools = useMemo(() => getPopularTools(), []);
   const recentTools = useMemo(() => getRecentlyAddedTools(), []);
+
+  const matchesCmKamalSearch = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return false;
+    return CM_KAMAL_SEARCH_TOKENS.some((tok) => tok.includes(q) || q.includes(tok));
+  }, [searchQuery]);
 
   const filteredTools = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -327,6 +347,9 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
       <div className="mx-auto max-w-7xl space-y-16 px-4 pt-10 sm:px-6 lg:px-8">
         <AdBanner slot="home-top" variant="top" />
 
+        {/* 2B. FEATURED GOVERNMENT SCHEME PORTAL GUIDE — CM KAMAL YOJANA 2026 */}
+        <CmKamalFeaturedCard variant="full" />
+
         {/* 3. SEARCH ALL TOOLS */}
         <section id="search-tools" className="space-y-6">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -384,15 +407,18 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
           </div>
 
           {(searchQuery.trim() !== '' || selectedCategory !== 'all') && (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {filteredTools.map((tool) => (
-                <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />
-              ))}
-              {filteredTools.length === 0 && (
-                <p className="col-span-full rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-[#131622]">
-                  {t.home.noMatch}
-                </p>
-              )}
+            <div className="space-y-4">
+              {matchesCmKamalSearch && <CmKamalFeaturedCard variant="compact" />}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {filteredTools.map((tool) => (
+                  <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />
+                ))}
+                {filteredTools.length === 0 && !matchesCmKamalSearch && (
+                  <p className="col-span-full rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-[#131622]">
+                    {t.home.noMatch}
+                  </p>
+                )}
+              </div>
             </div>
           )}
         </section>
@@ -415,6 +441,7 @@ export function HomeClient({ initialLang }: { initialLang?: SupportedLang }) {
               {t.home.viewAllTools}
             </Link>
           </div>
+          <CmKamalFeaturedCard variant="compact" />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {popularTools.map((tool) => (
               <ToolCard key={tool.slug} tool={tool} serverLang={activeLang} />

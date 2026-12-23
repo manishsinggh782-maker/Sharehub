@@ -4,11 +4,25 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { ALL_TOOLS, TOOL_CATEGORIES, type ToolCategoryId } from '@/data/tools';
 import { ToolCard } from '@/components/tool-card';
+import { CmKamalFeaturedCard } from '@/components/cm-kamal-featured-card';
 import { useLanguage } from '@/components/language-provider';
 import { getLocalizedToolMeta } from '@/lib/tool-i18n';
 import { CATEGORY_LABELS_BY_LANG } from '@/lib/tool-i18n-europe';
 import { UI_COPY, type SupportedLang } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
+
+const CM_KAMAL_SEARCH_TOKENS = [
+  'cm kamal',
+  'kamal',
+  'yojana',
+  'yojna',
+  'mahila',
+  'atmanirbhar',
+  'up scheme',
+  '20000',
+  'official website',
+  'eligibility',
+];
 
 export function ToolsDirectory({
   initialQuery = '',
@@ -31,6 +45,12 @@ export function ToolsDirectory({
 
   const getCategoryLabel = (catId: ToolCategoryId, fallback: string) =>
     activeLang === 'en' ? fallback : CATEGORY_LABELS_BY_LANG[activeLang]?.[catId] ?? fallback;
+
+  const matchesCmKamal = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return false;
+    return CM_KAMAL_SEARCH_TOKENS.some((tok) => tok.includes(q) || q.includes(tok));
+  }, [query]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -101,6 +121,7 @@ export function ToolsDirectory({
 
       {cat === 'all' && query.trim() === '' ? (
         <div className="space-y-12">
+          <CmKamalFeaturedCard variant="compact" />
           {TOOL_CATEGORIES.map((category) => {
             const list = ALL_TOOLS.filter((tItem) => tItem.category === category.id);
             return (
@@ -123,10 +144,13 @@ export function ToolsDirectory({
           })}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {filtered.map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} serverLang={serverLang} />
-          ))}
+        <div className="space-y-4">
+          {matchesCmKamal && <CmKamalFeaturedCard variant="compact" />}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {filtered.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} serverLang={serverLang} />
+            ))}
+          </div>
         </div>
       )}
     </div>

@@ -306,6 +306,7 @@ export default function CmKamalYojanaPage() {
         {/* Jump Links */}
         <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
           <a href="#overview" className="hover:text-indigo-600 dark:hover:text-indigo-400">Overview Table</a>
+          <a href="#about-scheme" className="hover:text-indigo-600 dark:hover:text-indigo-400">About Scheme</a>
           <a href="#benefits" className="hover:text-indigo-600 dark:hover:text-indigo-400">Benefits &amp; Installments</a>
           <a href="#eligibility" className="hover:text-indigo-600 dark:hover:text-indigo-400">Eligibility Checker</a>
           <a href="#documents" className="hover:text-indigo-600 dark:hover:text-indigo-400">Documents Checklist</a>
@@ -354,6 +355,62 @@ export default function CmKamalYojanaPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      {/* About CM Kamal Yojana 2026 */}
+      <section id="about-scheme" className="mt-12 scroll-mt-24 space-y-5">
+        <div className="space-y-2">
+          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
+            About CM Kamal Yojana 2026 (Scheme Details &amp; Covered Businesses)
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            The <strong className="text-slate-900 dark:text-white">Mukhyamantri Karmasheel Atmanirbhar Mahila Labh Yojana (CM KAMAL Yojana)</strong> is a flagship women empowerment and self-employment mission introduced by the <strong className="text-slate-900 dark:text-white">Government of Uttar Pradesh</strong>. Its core goal is to move eligible rural and urban women from financial dependency toward sustainable micro-entrepreneurship by combining direct seed capital (Rs. 20,000 DBT grant), practical sector training, and affordable expansion credit (Rs. 5–10 lakh loans).
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111420]">
+            <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+              Popular Self-Employment Trades Covered
+            </h3>
+            <ul className="mt-3 grid grid-cols-1 gap-2 text-sm text-slate-600 sm:grid-cols-2 dark:text-slate-400">
+              <li>• Tailoring &amp; Boutique Studio</li>
+              <li>• Grocery / Kirana Retail Store</li>
+              <li>• Dairy Farming &amp; Livestock</li>
+              <li>• Food Processing &amp; Homemade Snacks</li>
+              <li>• Handloom, Embroidery &amp; Crafts</li>
+              <li>• Beauty Parlour &amp; Wellness Care</li>
+              <li>• Stationery &amp; Photocopy Center</li>
+              <li>• Local Tiffin &amp; Catering Service</li>
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111420]">
+            <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+              How Verification &amp; Status Tracking Work
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              <li>
+                <strong className="text-slate-900 dark:text-white">1. Aadhaar e-KYC &amp; Voter Verification:</strong> Residency and identity are validated directly through Aadhaar OTP and UP Voter ID / UP Family ID records.
+              </li>
+              <li>
+                <strong className="text-slate-900 dark:text-white">2. DBT Bank Transfer:</strong> Both Rs. 10,000 installments are credited directly into the beneficiary&apos;s NPCI/Aadhaar-seeded bank account.
+              </li>
+              <li>
+                <strong className="text-slate-900 dark:text-white">3. Live Application Status:</strong> Track approval stages using your SMS application number directly on{' '}
+                <a
+                  href={OFFICIAL_PORTAL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-indigo-600 underline underline-offset-4 dark:text-indigo-400"
+                >
+                  cmkamal.up.gov.in
+                </a>
+                .
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
